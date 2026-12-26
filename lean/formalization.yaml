@@ -1,0 +1,250 @@
+version: v0.4
+project:
+  name: >-
+    Multipole Sum Rules and Finite-Size Stefan-Boltzmann Bounds from Passive Scattering and Airy Estimates (Theorems 1-3)
+  description: >-
+    Four compared core theorems (Theorems 1 to 3) from a Lean 4 formalization of the source paper on
+    material-independent finite-size Stefan-Boltzmann ceilings from causality and passivity (the library also proves
+    Lemma 1 unconditionally and conditional library versions of Theorem 4, Corollary 4.1, and Theorem 5 outside the
+    comparison). All spherical Hankel functions, exterior wave impedances, Planck kernels, and variational ceilings
+    are defined concretely in Lean; Chu-Grosswald Hurwitz stability and exterior positive-realness, Watson's strict
+    Bessel modulus inequality, and the Ohmic-sphere Mie admittance asymptotics are proved unconditionally from
+    scratch. (1) theorem_1_multipole_causal_sum_rule: given the Herglotz-Nevanlinna integral representation
+    (HerglotzNevanlinnaInput), proves a.e. contractivity, the exact nonlinear multipole causal sum rules <= pi/l for
+    emissivity and absorptivity, linear corollaries <= 2*pi/l, and global nonreciprocal Kirchhoff balance for both
+    abstract passive boundary-port loads (PassiveBodyInput, assuming Youla/Wohlers contraction data and the WOT
+    r -> 1^- scattering limit) and physical three-dimensional passive body data in B_R (PhysicalBodyInput, assuming
+    for every eps > 0 Youla/Wohlers contraction data on B_{R+eps} whose scattering operator is the same S after
+    rescaling, enclosing_scat, and unregularized boundary fields satisfying the exact coupled scattering equations
+    HasEllipticRegBdry, from which Lean proves convergence of the r -> 1^- scattering matrix elements and the
+    eps -> 0^+ Fatou passage), together with exact sharpness shown for an abstract PassiveBodyInput resistive-shell
+    load. (2) theorem_2_nonmagnetic_te_causal_law: given HerglotzNevanlinnaInput and NonMagneticBodyInput (assuming
+    Youla/Wohlers passivity, HasEllipticRegBdry, an exact real coupled TE solution at every positive Laplace
+    frequency s > 0, the tested real-Laplace Maxwell energy identity, vacuum orthogonality, and interior vacuum VSW
+    energy diagonalization maxwell_energy, and an abstract form-domain permittivity energy with
+    epsEnergy s E >= ||E||^2 for all s > 0, the counterpart of (eps + eps^T)/2 >= I, intended to include regular
+    media and singular PEC inclusions with no material or PEC instance built in Lean), proves the tightened TE
+    causal bound <= pi/(2l+1) (with the vacuum variational inequality and r -> 1^- convergence proved as internal
+    steps), plus full TM and TE feasibility for enclosing-sphere non-magnetic body data in B_R
+    (PhysicalNonMagneticBodyInput, assuming a common S across B_{R+eps} via enclosing_scat and proved via the
+    B_{R+eps} Fatou passage), together with, given HerglotzNevanlinnaInput, the exact sharpness integral limit
+    pi/(2l+1) as sigma -> infinity for the scalar Ohmic-sphere Mie admittance formula ohmicMieTEAdmittance (without
+    exhibiting a NonMagneticBodyInput witness). (3) theorem_3_unconditional: uses no external cited inputs; proves
+    the exact closed-form convex optimization, unique Lagrange multiplier, continuity, compact support, a.e.
+    uniqueness, universal FDT power ceilings for any feasible spectra IsFeasibleSpectrum (Theorems 1 and 2 yield
+    this feasibility under HerglotzNevanlinnaInput and the body inputs; the combined power bound for a body is not a
+    separate Lean theorem), explicit geometric series convergence C * q^n in the compared statement for PsiGen (with
+    polynomial-times-geometric tail control and summability proved in Theorem3Core.lean for both PsiGen and
+    PsiNonMag), continuity and strict positivity of PsiGen and PsiNonMag, the exact M_5 equation, exact small-xi
+    asymptotics Psi(xi) = c*xi + O(xi^3) as xi -> 0^+ (the dimensional R^3 T^5 power forms follow by substitution;
+    Lambert W_0 notation and decimals are omitted), and universal critical no-super-Planckian radii. (4)
+    theorem_3_universal_stefan_boltzmann_law: given Olver's uniform turning-point Airy modulus estimate
+    (OlverAiryInput, DLMF 10.20.4-6), proves global boundedness of PsiGen and PsiNonMag on (0, infinity) and exact
+    macroscopic Airy-caustic recovery with coefficient C_Airy.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, physics.optics, cond-mat.stat-mech]
+  msc2020: [78A45, 80A21, 78A40, 30E20]
+sources:
+- title: "Causality and Passivity Cap Total Far-Field Thermal Radiation Below 4.39 Times the Bounding-Sphere Blackbody Limit"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25644380
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25644380
+  relationship: formalizes
+  note: >-
+    Preprint. 10.5281/zenodo.25644380 is the concept DOI for all versions. Theorem numbers follow version 1.
+    Theorems 1 to 3 (four declarations) are compared in RegistryChallenge.lean; the library also proves Lemma 1
+    unconditionally and conditional library versions of Theorem 4, Corollary 4.1, and Theorem 5 outside the
+    comparison (see WHAT_TO_READ.md for their extra hypotheses).
+- title: "Sum rules and constraints on passive systems"
+  authors: [Anders Bernland, Annemarie Luger, Mats Gustafsson]
+  id: 10.1088/1751-8113/44/14/145205
+  type: paper
+  location: https://doi.org/10.1088/1751-8113/44/14/145205
+  relationship: uses
+  note: >-
+    Supplies the Herglotz-Nevanlinna integral representation and boundary inversion theorem encapsulated in
+    HerglotzNevanlinnaInput.
+- title: "Bounded real scattering matrices and the foundations of linear passive network theory"
+  authors: [D. C. Youla, L. J. Castriota, H. J. Carlin]
+  id: 10.1109/TCT.1959.1086518
+  type: paper
+  location: https://doi.org/10.1109/TCT.1959.1086518
+  relationship: uses
+  note: >-
+    Supplies the holomorphic bounded-real passive reflection contraction framework encapsulated in
+    PassiveContractionData.
+- title: "Distribution theory as the basis of generalized passive-network analysis"
+  authors: [M. R. Wohlers, E. J. Beltrami]
+  id: 10.1109/TCT.1965.1082428
+  type: paper
+  location: https://doi.org/10.1109/TCT.1965.1082428
+  relationship: uses
+  note: >-
+    Supplies the Hilbert-space passive boundary-port contraction framework encapsulated in PassiveContractionData.
+- title: "Inverse Acoustic and Electromagnetic Scattering Theory"
+  authors: [David Colton, Rainer Kress]
+  type: book
+  location: https://doi.org/10.1007/978-3-030-30351-8
+  relationship: uses
+  note: >-
+    Theorem 6.6 motivates the existence of unregularized boundary fields satisfying the coupled scattering equations
+    encapsulated in HasEllipticRegBdry and real_coupled_sol.
+- title: "Finite Element Methods for Maxwell's Equations"
+  authors: [Peter Monk]
+  type: book
+  location: https://doi.org/10.1093/acprof:oso/9780198508885.001.0001
+  relationship: uses
+  note: >-
+    Theorem 3.31 (p. 62) and Theorem 3.50 motivate the tested real-Laplace Maxwell energy identity, vacuum
+    orthogonality, and boundary-field solvability encapsulated in HasEllipticRegBdry, NonMagneticBodyInput, and
+    NonMagStaticInput.
+- title: "Classical Electrodynamics"
+  authors: [John David Jackson]
+  type: book
+  location: https://www.wiley.com/en-us/Classical+Electrodynamics%2C+3rd+Edition-p-9780471309321
+  relationship: uses
+  note: >-
+    Third edition, sections 1.8, 4.1, 4.7, 5.6, and 9.7 motivate the interior vacuum VSW energy diagonalization,
+    unevaluated Green's first identities, dipole boundary decomposition, and magnetostatic identities encapsulated in
+    NonMagneticBodyInput, StaticPolarizabilityInput, and NonMagStaticInput.
+- title: "NIST Digital Library of Mathematical Functions"
+  contributors:
+  - name: "F. W. J. Olver"
+    role: editor
+  type: reference
+  location: https://dlmf.nist.gov/10.20
+  relationship: uses
+  note: >-
+    Edited by F. W. J. Olver et al. Sections 10.20.2, 10.20.4-6, and 9.7.5-8 (uniform turning-point Airy expansions
+    for Bessel functions) motivate the pointwise modulus specialization encapsulated in OlverAiryInput.
+- title: "Physical limitations on broadband scattering by heterogeneous obstacles"
+  authors: [Christian Sohl, Mats Gustafsson, Gerhard Kristensson]
+  id: 10.1088/1751-8113/40/36/015
+  type: paper
+  location: https://doi.org/10.1088/1751-8113/40/36/015
+  relationship: uses
+  note: >-
+    Equation (2.8) (pp. 11168-11169) supplies the unmixed electric/magnetic directional extinction sum rule;
+    PurcellSohlInput.dir_sum_rule extends it with both magnetoelectric cross terms as an explicit directional input
+    from the source paper for library-proved Theorem 4.
+- title: "Inequalities for electric and elastic polarization tensors with applications to random composites"
+  authors: [Robert Lipton]
+  id: 10.1016/0022-5096(93)90001-V
+  type: paper
+  location: https://doi.org/10.1016/0022-5096(93)90001-V
+  relationship: uses
+  note: >-
+    Supplies the electrostatic trace inequality encapsulated in LiptonTraceInput for library-proved Corollary 4.1.
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Multipole Sum Rules and Finite-Size Stefan-Boltzmann Bounds from Passive Scattering and Airy Estimates (Theorems 1-3)
+  abstract: >-
+    Machine-checked proofs of Theorems 1 to 3 (four compared declarations) together with library proofs of Lemma 1
+    (unconditional) and conditional library versions of Theorem 4, Corollary 4.1, and Theorem 5 of the source paper.
+    Given Herglotz-Nevanlinna representation, passive contraction data, a common scattering operator S across
+    enclosing spheres B_{R+eps}, unregularized coupled boundary-field solvability, tested real-Laplace Maxwell
+    energy and vacuum orthogonality identities with epsEnergy s E >= ||E||^2, and DLMF 10.20.4-6 turning-point Airy
+    estimates, proves exact nonlinear multipole causal sum rules for the abstract and enclosing-sphere passive body
+    data listed (with r -> 1^- limits and B_{R+eps} Fatou passages proved in Lean; sharpness shown for an abstract
+    resistive-shell load and, given HerglotzNevanlinnaInput, for the scalar Ohmic Mie admittance formula), exact
+    closed-form Planck-weighted convex optimization, small-xi asymptotics Psi(xi) = c*xi + O(xi^3) as xi -> 0^+
+    (the dimensional R^3 T^5 power forms follow by substitution) with critical radii, global boundedness of the
+    universal ceilings PsiGen and PsiNonMag, and exact macroscopic Airy-caustic recovery.
+status:
+  scope: >-
+    The four compared theorems cover Theorems 1, 2, and 3 of version 1 of the paper (with the parts noted below
+    omitted). Outside the comparison, the library proves Lemma 1 unconditionally and conditional versions of
+    Theorem 4, Corollary 4.1, and Theorem 5 (taking OlverAiryInput for large-xi limits in Theorems 4 and 5, the
+    directional extinction sum rule PurcellSohlInput.dir_sum_rule, uniform finite-multipole L -> infinity
+    convergence of the directional VSW optical theorem, supplied orientation moments with vanishing mixed moment and
+    supplied normalized incident-wave covariance, unevaluated Green's first identities at s > 0 with dipole boundary
+    decomposition from which Lean evaluates the sphere integral 4*pi*R^3 - alpha(s)_{ii}, form-domain magnetostatic
+    equations, Lipton's electrostatic trace inequality LiptonTraceInput in Corollary 4.1, IsFeasibleSpectrum where
+    stated, HasGlobalKirchhoff in Theorem 5(i), and the resulting nonlinear Purcell budgets where stated), audited
+    by PrintAxioms.lean and scripts/check.sh. Omissions include numerical values (global peak constants 4.39, 3.16,
+    4.03, 2.71, decimal approximation C_Airy ~ 0.309215, and Table 1 landmarks), physical realization of the Ohmic
+    sharpness limit as a NonMagneticBodyInput witness, the paper's parenthetical sufficient condition
+    (eps + eps^T)/2 >= I from positive-realness plus vacuum limit (TeX line 320, outside the formal proof), a
+    separate compared geometric bound C * q^n for PsiNonMag (Theorem3Core.lean proves polynomial-times-geometric
+    control and summability for both PsiGen and PsiNonMag), separate dimensional R^3 T^5 power statements and
+    Lambert W_0 notation u_5 = 5 + W_0(-5 e^{-5}) (the formal Psi slopes give the power forms by substitution),
+    full quadratic-form polarizability comparisons beyond diagonal/trace caps, derivation of the orientation- and
+    parity-averaged two-body exchange formula from helicity amplitudes (and Theorem 5(ii) asks only 0 < d in the
+    algebraic formula, whereas the paper applies it in the physical far-field regime with d large compared with both
+    R_1 + R_2 and the thermal wavelength at T_1), and numerical Mie and tabulated-material benchmarks.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The physical-body inputs assume passive contraction data (PassiveContractionData), a common scattering operator
+    S across every enclosing sphere B_{R+eps} after rescaling (enclosing_scat), existence of unregularized boundary
+    fields satisfying the coupled scattering equations (HasEllipticRegBdry), real coupled TE solutions at s > 0
+    (real_coupled_sol), the tested real-Laplace Maxwell energy identity, vacuum orthogonality, and interior vacuum
+    VSW mode-energy sum (maxwell_energy), and epsEnergy s E >= ||E||^2 for all s > 0 (intended to include PEC, with
+    no PEC or material instance built). None of these is derived in Lean from (H1)-(H2) or from Maxwell's
+    equations, and the paper's parenthetical remark deriving (eps + eps^T)/2 >= I from positive-realness plus the
+    vacuum limit (TeX line 320) is outside the formal proof. Theorem 1 sharpness is proved for an abstract
+    PassiveBodyInput resistive shell; Theorem 2 Part (ii), given HerglotzNevanlinnaInput, proves the exact Mie
+    sharpness integral limit pi/(2l+1) for the scalar formula ohmicMieTEAdmittance without exhibiting a
+    NonMagneticBodyInput witness. Theorem 3 Part (i) states the FDT power ceilings for any feasible spectra
+    IsFeasibleSpectrum; Theorems 1 and 2 give this feasibility under HerglotzNevanlinnaInput and the body inputs,
+    and the combined power bound for a body is not a separate Lean statement. In Theorem 3(ii), the compared explicit
+    geometric bound C * q^n is stated for PsiGen (Theorem3Core.lean proves polynomial-times-geometric control and
+    summability for both PsiGen and PsiNonMag); in Theorem 3(iii), the two slopes of Psi are formal (their
+    dimensional R^3 T^5 power forms follow by substitution), while Lambert W_0 notation and decimals (0.309215 and
+    peaks 4.39, 3.16, 4.03, 2.71) are omitted. In library-only Theorem 5(ii), the algebraic formula takes 0 < d
+    rather than enforcing the physical far-field regime with d large compared with both R_1 + R_2 and the thermal
+    wavelength at T_1. WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: FiniteStefanBoltzmann
+  statements:
+  - source: "Theorem 1, Section 3. Given HerglotzNevanlinnaInput (Bernland-Luger-Gustafsson 2011a), for abstract PassiveBodyInput loads (Youla/Wohlers + WOT r -> 1^- limit) and enclosing-sphere 3D PhysicalBodyInput data in B_R (assuming for every eps > 0 Youla/Wohlers contraction data on B_{R+eps} whose scattering operator is the same S after rescaling, enclosing_scat, and unregularized boundary fields satisfying the exact coupled scattering equations HasEllipticRegBdry, from which Lean proves convergence of the r -> 1^- scattering matrix elements and the B_{R+eps} Fatou passage): a.e. contractivity, nonlinear sum rules <= pi/l and linear corollaries <= 2*pi/l for emissivity and absorptivity, and global Kirchhoff balance, plus exact sharpness shown only for an abstract PassiveBodyInput resistive shell."
+    lean: FiniteStefanBoltzmann.theorem_1_multipole_causal_sum_rule
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2, Section 3. Given HerglotzNevanlinnaInput and NonMagneticBodyInput (assuming Youla/Wohlers passivity, HasEllipticRegBdry, exact real coupled TE solutions at every s > 0, the tested Maxwell energy identity, vacuum orthogonality, and interior vacuum VSW energy diagonalization maxwell_energy, and an abstract permittivity energy with epsEnergy s E >= ||E||^2 for all s > 0, intended to include regular media and singular PEC inclusions with no instance built): tightened TE causal bound <= pi/(2l+1) (the vacuum variational inequality and r -> 1^- limit are steps of the proof), plus full TM and TE feasibility for enclosing-sphere PhysicalNonMagneticBodyInput data in B_R (with common S via enclosing_scat and the B_{R+eps} Fatou passage), and, given HerglotzNevanlinnaInput, the exact Ohmic-sphere Mie sharpness integral limit pi/(2l+1) as sigma -> infinity for the scalar formula ohmicMieTEAdmittance."
+    lean: FiniteStefanBoltzmann.theorem_2_nonmagnetic_te_causal_law
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3 Parts (i)-(iii), Section 4. No external cited inputs; FDT power ceilings take per-channel feasibility IsFeasibleSpectrum (Theorems 1 and 2 yield this feasibility under HerglotzNevanlinnaInput and the body inputs; the combined power bound for a body is not a separate Lean theorem). Exact closed-form convex optimization, unique Lagrange multiplier, continuity, compact support, a.e. uniqueness, universal power ceilings for feasible spectra, explicit geometric series convergence C * q^n in the compared statement for PsiGen (polynomial-times-geometric control and summability proved in Theorem3Core.lean for both PsiGen and PsiNonMag), continuity and positivity of PsiGen and PsiNonMag, exact M_5 equation, small-xi asymptotics Psi(xi) = c*xi + O(xi^3) as xi -> 0^+ (dimensional R^3 T^5 power forms follow by substitution; Lambert W_0 and decimals omitted), and critical radii xi_crit > 0."
+    lean: FiniteStefanBoltzmann.theorem_3_unconditional
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3 Part (iv) and global boundedness, Section 4. Given OlverAiryInput (DLMF 10.20.4-6), global boundedness of PsiGen and PsiNonMag on (0, infinity) and exact macroscopic Airy-caustic recovery (Psi(xi) - 1)/(xi^(-2/3) (ln xi)^(2/3)) -> C_Airy."
+    lean: FiniteStefanBoltzmann.theorem_3_universal_stefan_boltzmann_law
+    module: RegistryChallenge
+    status: proved

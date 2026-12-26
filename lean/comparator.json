@@ -1,0 +1,17 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "FiniteStefanBoltzmann.theorem_1_multipole_causal_sum_rule",
+    "FiniteStefanBoltzmann.theorem_2_nonmagnetic_te_causal_law",
+    "FiniteStefanBoltzmann.theorem_3_unconditional",
+    "FiniteStefanBoltzmann.theorem_3_universal_stefan_boltzmann_law"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
