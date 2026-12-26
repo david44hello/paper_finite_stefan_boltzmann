@@ -1,0 +1,28 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import FiniteStefanBoltzmann
+
+#check @FiniteStefanBoltzmann.lemma_1_hankel_properties
+#print axioms FiniteStefanBoltzmann.lemma_1_hankel_properties
+
+#check @FiniteStefanBoltzmann.theorem_1_multipole_causal_sum_rule
+#print axioms FiniteStefanBoltzmann.theorem_1_multipole_causal_sum_rule
+
+#check @FiniteStefanBoltzmann.theorem_2_nonmagnetic_te_causal_law
+#print axioms FiniteStefanBoltzmann.theorem_2_nonmagnetic_te_causal_law
+
+#check @FiniteStefanBoltzmann.theorem_3_unconditional
+#print axioms FiniteStefanBoltzmann.theorem_3_unconditional
+
+#check @FiniteStefanBoltzmann.theorem_3_universal_stefan_boltzmann_law
+#print axioms FiniteStefanBoltzmann.theorem_3_universal_stefan_boltzmann_law
+
+#check @FiniteStefanBoltzmann.theorem_4_purcell_unified_law
+#print axioms FiniteStefanBoltzmann.theorem_4_purcell_unified_law
+
+#check @FiniteStefanBoltzmann.corollary_4_1_thinfilm_ceiling
+#print axioms FiniteStefanBoltzmann.corollary_4_1_thinfilm_ceiling
+
+#check @FiniteStefanBoltzmann.theorem_5_nonequilibrium_and_twobody
+#print axioms FiniteStefanBoltzmann.theorem_5_nonequilibrium_and_twobody
