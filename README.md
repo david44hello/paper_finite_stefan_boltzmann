@@ -1,0 +1,25 @@
+# Causality and Passivity Cap Total Far-Field Thermal Radiation Below 4.39 Times the Bounding-Sphere Blackbody Limit
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2026-12-26)  
+**Permanent record:** https://mathpreprints.org/VMGFP.XKFXJ  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25644381  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25644380
+
+## Abstract
+
+The Stefan–Boltzmann law caps the total thermal power radiated by a macroscopic body of convex surface area A at temperature T by σ A T⁴, but it fails for wavelength-scale and subwavelength bodies, where resonant multipoles exceed geometric cross sections and earlier single-frequency analyses concluded that finite passive bodies admit no material-independent upper bound on far-field thermal emission. We prove that relativistic causality and electromagnetic passivity alone impose an exact, material-independent, universal ceiling on the total broadband thermal radiation power emitted into vacuum by any passive, causal, linear, time-invariant three-dimensional body enclosed in a sphere of radius R at uniform temperature T, regardless of spatial inhomogeneity, anisotropy, magnetism, nonlocality, nanostructuring, or nonreciprocity. Using a hybrid vector-spherical-harmonic immittance formulation and a Cayley-transform reflection operator, we prove an exact nonlinear Herglotz–Kramers–Kronig sum rule for every multipole channel α = (ℓ, m, p) (ℓ ≥ 1, p ∈ {TM, TE}), ∫₀^∞ |h_ℓ^(1)(x)|² (1 - √(1 - e_α(x))) dx ≤ π/ℓ (x = ωR/c), together with the identical bound for absorptivity a_α(x) without assuming reciprocity, and a strictly tighter full-wave bound ≤ π/(2ℓ+1) on every TE channel of any non-bianisotropic, non-magnetic (μ ≡ μ₀) passive body with (1/2)(ε(s) + ε(s)ᵀ) ≽ I on s > 0; both constants are analytically sharp as boundary-port limits. Exact convex optimization against the Planck spectrum proves a universal finite-size Stefan–Boltzmann law P_rad(T) ≤ 4π R² σ T⁴ Ψ(ξ) in the single dimensionless variable ξ = R k_B T / (ħ c) ∈ (0, ∞). The universal function Ψ(ξ) establishes: (i) a global super-Planckian ceiling Ψ_gen(ξ) ≤ Ψ_max^gen ≈ 4.389 (≤ 4.39) for general passive bodies and Ψ_{μ=1}(ξ) ≤ Ψ_max^{μ=1} ≈ 3.154 (≤ 3.16) for such non-magnetic bodies (tightening to ≤ 4.03 and ≤ 2.71, respectively, for spatially causal non-bianisotropic bodies with relativistic front speed ≤ c and electrically/magnetically passive response (1/2)(ε(s)+ε(s)ᵀ) ≽ I, (1/2)(μ(s)+μ(s)ᵀ) ≽ I on s > 0), refuting unbounded broadband far-field thermal emission; (ii) an exact subwavelength R³ T⁵ law below a universal critical radius ξ_crit where broadband super-Planckian emission relative to the bounding sphere is strictly impossible; and (iii) exact macroscopic recovery Ψ(ξ) = 1 + C_Airy ξ^(-2/3) (ln ξ)^(2/3) (1 + o(1)) as ξ → ∞ with C_Airy = (15/π⁴) 2^(-2/3) Γ(10/3) ζ(10/3) ≈ 0.3092. Combining these multipole laws with an exact nonlinear extension of the Purcell–Sohl–Gustafsson–Kristensson static-polarizability sum rule yields a unified all-scale ceiling that also caps arbitrarily slender geometries such as nanoribbons via their static polarizability, and extends to radiative thermal conductance, entropy production, and orientation- and parity-averaged (or achiral) two-body heat exchange in the far-field single-scattering regime. Single-body ceilings are tested against full-wave Mie calculations (ξ ≲ 9), passive dispersive synthesis, tabulated optical constants (SiC, SiO₂, Si₃N₄, Au, Ag, W, and interstellar dust-grain models), and scale comparisons with published super-Planckian thermal-emission studies.
+
+## Contents
+
+- `paper/finite_stefan_boltzmann_law.pdf`: the paper (v1, 26 pages).
+- `paper/finite_stefan_boltzmann_law.tex`: its LaTeX source.
+- `paper/fig1_universal_curves.pdf, paper/fig2_multipole_saturation.pdf, paper/fig3_real_materials_experiments.pdf, paper/fig4_airy_asymptotics_two_body.pdf`: the figures.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->
