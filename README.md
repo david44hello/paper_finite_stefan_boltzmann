@@ -1,9 +1,9 @@
 # Causality and Passivity Cap Total Far-Field Thermal Radiation Below 4.39 Times the Bounding-Sphere Blackbody Limit
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-26)  
+**Version:** `v2` (2026-12-26)  
 **Permanent record:** https://mathpreprints.org/VMGFP.XKFXJ  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25644381  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25651595  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25644380
 
 ## Abstract
@@ -14,13 +14,19 @@ The Stefan–Boltzmann law caps the total thermal power radiated by a macroscopi
 
 Lean 4 source: https://github.com/david44hello/paper_finite_stefan_boltzmann/tree/main/lean (see the [claim map](lean/CLAIM_MAP.tsv) and [proof guide](lean/WHAT_TO_READ.md)). Lean 4 and a separate local run of `nanoda` 0.4.32 checked the full proof library. The four statements checked by `lake comparator` concern Theorems 1–3. The library has eight mapped declarations and no custom axioms. Two need no outside theorem input. They cover Lemma 1 and the optimization, continuity and small-size estimates of Theorem 3 for feasible spectra. The other six take explicit inputs. These include two short steps of this paper, preservation of real power under the hybrid port exchange and the orientation averages, including cancellation of the mixed moment. Other inputs include the Herglotz representation, passive scattering and boundary data, tested field and vacuum identities in hybrid coordinates, the permittivity bound and Airy estimates. Sharpness concerns an abstract resistive load and the scalar Ohmic sphere formula. Theorem 4, Corollary 4.1 and Theorem 5 have [conditional results](lean/README.md) outside the comparison. Inputs include a directional extinction inequality with mixed terms, essentially uniform optical cutoff convergence in orientation for almost every positive frequency, static field identities and limits, a trace bound and, where needed, spectral feasibility, Kirchhoff balance and nonlinear budgets. The conductance derivative holds at fixed emissivity and absorptivity spectra. The library gives the ordinary bath bound in both directions and the unified Purcell flux bound for the hotter body radiating into a cooler bath. It omits the reverse unified bound, the general unified conductance ceiling and its large-size limit. The optical tail argument, numerical peaks 4.39, 3.16, 4.03 and 2.71, material benchmarks, construction of physical bodies from Maxwell’s equations, full matrix polarizability comparisons and derivation of the two-body far-field formula from scattering amplitudes remain outside Lean.
 
+Theorem numbers as in version 2 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_finite_stefan_boltzmann/
+
 ## Contents
 
-- `paper/finite_stefan_boltzmann_law.pdf`: the paper (v1, 26 pages).
-- `paper/finite_stefan_boltzmann_law.tex`: its LaTeX source.
+- `paper/finite_stefan_boltzmann_law_v2.pdf`: the paper (v2, 26 pages).
+- `paper/finite_stefan_boltzmann_law_v2.tex`: its LaTeX source.
 - `paper/fig1_universal_curves.pdf, paper/fig2_multipole_saturation.pdf, paper/fig3_real_materials_experiments.pdf, paper/fig4_airy_asymptotics_two_body.pdf`: the figures.
 - `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
@@ -32,11 +38,11 @@ Lean 4 source: https://github.com/david44hello/paper_finite_stefan_boltzmann/tre
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 01:28:23 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981628** (`2026-12-26 01:58:56 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_finite_stefan_boltzmann/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_finite_stefan_boltzmann/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-26 01:28:23 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981628** (`2026-12-26 01:58:56 UTC`)
 
-- **`v1.01`** — [`timestamps/v1.01/TIMESTAMP_PROOF.md`](timestamps/v1.01/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1.01/SHA256SUMS.txt`](timestamps/v1.01/SHA256SUMS.txt) (26 files: lean/) | RFC 3161 (DigiCert): `2026-12-26 08:05:03 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-26 08:05 UTC`)
+- **`v1.01`** — [`timestamps/v1.01/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_finite_stefan_boltzmann/blob/main/timestamps/v1.01/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1.01/SHA256SUMS.txt`](https://github.com/david44hello/paper_finite_stefan_boltzmann/blob/main/timestamps/v1.01/SHA256SUMS.txt) (26 files: lean/) | RFC 3161 (DigiCert): `2026-12-26 08:05:03 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-26 08:05 UTC`)
 
-- **`v1.02`** — [`timestamps/v1.02/TIMESTAMP_PROOF.md`](timestamps/v1.02/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1.02/SHA256SUMS.txt`](timestamps/v1.02/SHA256SUMS.txt) (26 files: lean/) | RFC 3161 (DigiCert): `2026-12-26 09:18:41 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-26 09:18 UTC`)
+- **`v1.02`** — [`timestamps/v1.02/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_finite_stefan_boltzmann/blob/main/timestamps/v1.02/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1.02/SHA256SUMS.txt`](https://github.com/david44hello/paper_finite_stefan_boltzmann/blob/main/timestamps/v1.02/SHA256SUMS.txt) (26 files: lean/) | RFC 3161 (DigiCert): `2026-12-26 09:18:41 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-26 09:18 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
