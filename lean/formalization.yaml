@@ -21,7 +21,8 @@ project:
     load. (2) theorem_2_nonmagnetic_te_causal_law: given HerglotzNevanlinnaInput and NonMagneticBodyInput (assuming
     Youla/Wohlers passivity, HasEllipticRegBdry, an exact real coupled TE solution at every positive Laplace
     frequency s > 0, the tested real-Laplace Maxwell energy identity, vacuum orthogonality, and interior vacuum VSW
-    energy diagonalization maxwell_energy, and an abstract form-domain permittivity energy with
+    energy diagonalization maxwell_energy (in hybrid coordinates with real power preserved and v_alpha = j_alpha
+    for the real TE data), and an abstract form-domain permittivity energy with
     epsEnergy s E >= ||E||^2 for all s > 0, the counterpart of (eps + eps^T)/2 >= I, intended to include regular
     media and singular PEC inclusions with no material or PEC instance built in Lean), proves the tightened TE
     causal bound <= pi/(2l+1) (with the vacuum variational inequality and r -> 1^- convergence proved as internal
@@ -179,13 +180,21 @@ status:
     The four compared theorems cover Theorems 1, 2, and 3 of version 1 of the paper (with the parts noted below
     omitted). Outside the comparison, the library proves Lemma 1 unconditionally and conditional versions of
     Theorem 4, Corollary 4.1, and Theorem 5 (taking OlverAiryInput for large-xi limits in Theorems 4 and 5, the
-    directional extinction sum rule PurcellSohlInput.dir_sum_rule, uniform finite-multipole L -> infinity
-    convergence of the directional VSW optical theorem, supplied orientation moments with vanishing mixed moment and
+    directional extinction inequality PurcellSohlInput.dir_sum_rule including both mixed terms, essential-uniform
+    convergence in orientation of the directional VSW extinction cutoffs at almost every positive wavenumber,
+    supplied orientation moments with vanishing mixed moment and
     supplied normalized incident-wave covariance, unevaluated Green's first identities at s > 0 with dipole boundary
     decomposition from which Lean evaluates the sphere integral 4*pi*R^3 - alpha(s)_{ii}, form-domain magnetostatic
     equations, Lipton's electrostatic trace inequality LiptonTraceInput in Corollary 4.1, IsFeasibleSpectrum where
     stated, HasGlobalKirchhoff in Theorem 5(i), and the resulting nonlinear Purcell budgets where stated), audited
-    by PrintAxioms.lean and scripts/check.sh. Omissions include numerical values (global peak constants 4.39, 3.16,
+    by PrintAxioms.lean and scripts/check.sh. Two short steps of the paper are supplied as inputs, real-power
+    invariance under the hybrid port exchange in Theorem 2 and the orientation averages in Theorem 4.
+    The optical cutoff argument is outside Lean. Theorem 5(i) fixes both spectra for the derivative and proves
+    the ordinary bath power bound in both directions, the forward entropy bound and the forward unified power
+    bound. The unified conductance results are the small-size slope at Pi = 4*pi for the non-magnetic budget
+    and a linear bound at all sizes under the 2*pi budget. The reverse unified bath bound, a separate unified
+    entropy bound, the general unified conductance ceiling and its large-size limit are outside Lean.
+    Omissions include numerical values (global peak constants 4.39, 3.16,
     4.03, 2.71, decimal approximation C_Airy ~ 0.309215, and Table 1 landmarks), physical realization of the Ohmic
     sharpness limit as a NonMagneticBodyInput witness, the paper's parenthetical sufficient condition
     (eps + eps^T)/2 >= I from positive-realness plus vacuum limit (TeX line 320, outside the formal proof), a
@@ -210,7 +219,8 @@ fidelity:
     S across every enclosing sphere B_{R+eps} after rescaling (enclosing_scat), existence of unregularized boundary
     fields satisfying the coupled scattering equations (HasEllipticRegBdry), real coupled TE solutions at s > 0
     (real_coupled_sol), the tested real-Laplace Maxwell energy identity, vacuum orthogonality, and interior vacuum
-    VSW mode-energy sum (maxwell_energy), and epsEnergy s E >= ||E||^2 for all s > 0 (intended to include PEC, with
+    VSW mode-energy sum (maxwell_energy, including preservation of the real power pairing in hybrid coordinates
+    and the TE mode identification), and epsEnergy s E >= ||E||^2 for all s > 0 (intended to include PEC, with
     no PEC or material instance built). None of these is derived in Lean from (H1)-(H2) or from Maxwell's
     equations, and the paper's parenthetical remark deriving (eps + eps^T)/2 >= I from positive-realness plus the
     vacuum limit (TeX line 320) is outside the formal proof. Theorem 1 sharpness is proved for an abstract
@@ -236,7 +246,7 @@ alignment:
     lean: FiniteStefanBoltzmann.theorem_1_multipole_causal_sum_rule
     module: RegistryChallenge
     status: proved
-  - source: "Theorem 2, Section 3. Given HerglotzNevanlinnaInput and NonMagneticBodyInput (assuming Youla/Wohlers passivity, HasEllipticRegBdry, exact real coupled TE solutions at every s > 0, the tested Maxwell energy identity, vacuum orthogonality, and interior vacuum VSW energy diagonalization maxwell_energy, and an abstract permittivity energy with epsEnergy s E >= ||E||^2 for all s > 0, intended to include regular media and singular PEC inclusions with no instance built): tightened TE causal bound <= pi/(2l+1) (the vacuum variational inequality and r -> 1^- limit are steps of the proof), plus full TM and TE feasibility for enclosing-sphere PhysicalNonMagneticBodyInput data in B_R (with common S via enclosing_scat and the B_{R+eps} Fatou passage), and, given HerglotzNevanlinnaInput, the exact Ohmic-sphere Mie sharpness integral limit pi/(2l+1) as sigma -> infinity for the scalar formula ohmicMieTEAdmittance."
+  - source: "Theorem 2, Section 3. Given HerglotzNevanlinnaInput and NonMagneticBodyInput (assuming Youla/Wohlers passivity, HasEllipticRegBdry, exact real coupled TE solutions at every s > 0, the tested Maxwell energy identity, vacuum orthogonality, and interior vacuum VSW energy diagonalization maxwell_energy (including real-power invariance in the hybrid coordinates and v_alpha = j_alpha for the real TE data), and an abstract permittivity energy with epsEnergy s E >= ||E||^2 for all s > 0, intended to include regular media and singular PEC inclusions with no instance built): tightened TE causal bound <= pi/(2l+1) (the vacuum variational inequality and r -> 1^- limit are steps of the proof), plus full TM and TE feasibility for enclosing-sphere PhysicalNonMagneticBodyInput data in B_R (with common S via enclosing_scat and the B_{R+eps} Fatou passage), and, given HerglotzNevanlinnaInput, the exact Ohmic-sphere Mie sharpness integral limit pi/(2l+1) as sigma -> infinity for the scalar formula ohmicMieTEAdmittance."
     lean: FiniteStefanBoltzmann.theorem_2_nonmagnetic_te_causal_law
     module: RegistryChallenge
     status: proved
