@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you cite this preprint, please use the metadata below."
-title: "Causality and Passivity Cap Total Far-Field Thermal Radiation Below 4.39 Times the Bounding-Sphere Blackbody Limit"
+title: "No Passive Body Radiates More Than 4.39 Times as Much as Its Enclosing Blackbody Sphere"
 type: article
 authors:
   - family-names: "Goel"
     given-names: "Dave"
     orcid: "https://orcid.org/0009-0008-7568-1943"
-version: "v2"
-date-released: 2026-12-26
+version: "v3"
+date-released: 2026-12-29
 doi: "10.5281/zenodo.25644380"
 repository-code: "https://github.com/david44hello/paper_finite_stefan_boltzmann"

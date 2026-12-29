@@ -1,0 +1,1593 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{bm,graphicx,array}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={No Passive Body Radiates More Than 4.39 Times as Much as Its Enclosing Blackbody Sphere},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}[theorem]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newtheorem{openquestion}{Open Question}[section]
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Cp}{\mathbb{C}_+}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\kB}{k_{\mathrm{B}}}
+\newcommand{\Prad}{P_{\mathrm{rad}}}
+\newcommand{\PSB}{P_{\mathrm{SB}}}
+\newcommand{\Pnet}{P_{\mathrm{net}}}
+\newcommand{\Grad}{G_{\mathrm{rad}}}
+\newcommand{\GSB}{G_{\mathrm{SB}}}
+\newcommand{\bS}{\mathbf{S}}
+\newcommand{\bI}{\mathbf{I}}
+\newcommand{\bW}{\mathbf{W}}
+\newcommand{\bY}{\mathbf{Y}}
+\newcommand{\bM}{\mathbf{M}}
+\newcommand{\bR}{\mathbf{R}}
+\newcommand{\bD}{\mathbf{D}}
+\newcommand{\bH}{\mathbf{H}}
+\newcommand{\bGamma}{\mathbf{\Gamma}}
+\newcommand{\bE}{\mathbf{E}}
+\newcommand{\be}{\mathbf{e}}
+\newcommand{\bw}{\mathbf{w}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bj}{\mathbf{j}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bi}{\mathbf{i}}
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\hatr}{\hat{\mathbf{r}}}
+\newcommand{\hatk}{\hat{\mathbf{k}}}
+\newcommand{\hate}{\hat{\mathbf{e}}}
+\newcommand{\hath}{\hat{\mathbf{h}}}
+\newcommand{\beps}{\boldsymbol{\varepsilon}}
+\newcommand{\bmu}{\boldsymbol{\mu}}
+\newcommand{\balpha}{\boldsymbol{\alpha}}
+\newcommand{\Hhat}{\hat{H}}
+
+\title[A Limit of 4.39 on the Thermal Emission of Passive Bodies]{No Passive Body Radiates More Than 4.39 Times as Much as Its Enclosing Blackbody Sphere}
+\author{Dave Goel}
+\email{david44hello@gmail.com}
+\subjclass[2020]{Primary 78A45; Secondary 80A21, 78A40, 30E20}
+\keywords{Stefan--Boltzmann law, thermal radiation, super-Planckian emission, causality sum rules, Herglotz--Nevanlinna functions, passivity, fluctuational electrodynamics}
+
+\makeatletter\setlength{\@fptop}{0pt}\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{0.6\baselineskip}{-0.5em}{\normalfont\bfseries}}\makeatother
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25644381}{December 26, 2026, 01:28 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/VMGFP.XKFXJ}{mathpreprints.org/VMGFP.XKFXJ}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+The Stefan--Boltzmann law limits the heat that a body much larger than the thermal wavelength can radiate. Smaller bodies can radiate
+more than a blackbody of their size, and it was open whether a single limit holds for every size and every material. We prove that one
+does. Whatever its material, a linear, time-invariant, causal and passive body at uniform temperature radiates into empty space at most
+$4.39$ times as much power as an enclosing black sphere at the same temperature. The limit is a universal function of the radius of this
+sphere in units of the thermal wavelength, and $4.39$ is its computed maximum. If no signal in the body travels faster than light,
+as in every real body, the number drops to $4.03$. For small bodies the limit becomes proportional to the radius, like the one that Purcell found in 1969 for small
+non-magnetic grains. For large bodies it tends to $1$, the value of the Stefan--Boltzmann law. The proof uses causality, which ties the
+emission at one frequency to the emission at all others, separately for each multipole.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/VMGFP.XKFXJ}{mathpreprints.org/VMGFP.XKFXJ} and \href{https://github.com/david44hello/paper_finite_stefan_boltzmann/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 01:28 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25644381}{doi:10.5281/zenodo.25644381} (latest \href{https://doi.org/10.5281/zenodo.25644380}{25644380}) \textperiodcentered{} \href{https://github.com/david44hello/paper_finite_stefan_boltzmann/tree/v1}{GitHub v1}
+\item \textbf{2026-12-26, 09:55 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25651595}{doi:10.5281/zenodo.25651595} \textperiodcentered{} \href{https://github.com/david44hello/paper_finite_stefan_boltzmann/tree/v2}{GitHub v2}
+\item \textbf{2026-12-29, 02:35 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25735898}{doi:10.5281/zenodo.25735898} \textperiodcentered{} \href{https://github.com/david44hello/paper_finite_stefan_boltzmann/tree/v3}{GitHub v3}
+\end{itemize}}
+\footnotetext[2]{Lean 4 source: \url{https://github.com/david44hello/paper_finite_stefan_boltzmann/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+\suppressfloats[t]
+
+\begin{figure}[tp!]
+\centering
+\includegraphics[width=0.95\textwidth]{fig1_front.pdf}
+\caption{Total power radiated by a body inside a sphere of radius $R$, divided by the power of a black sphere of that radius. (a)~Previously known: the
+Stefan--Boltzmann law for large bodies, and Purcell's limit \cite{Purcell1969} for small non-magnetic grains. The dotted line
+continues it with the sum rule of Sohl, Gustafsson and Kristensson \cite{Sohl2007}. (b)~This paper: the
+thick curve is the limit $\Psi$ of Theorem~\ref{thm:psi} for every passive body. The dash-dotted curve is the limit of
+Theorem~\ref{thm:purcell} for non-magnetic bodies in which no signal travels faster than light. Circles are the ideal passive loads of
+Section~\ref{sec:numerics}. They are circuits on the sphere and not bodies of this second kind, so they may lie above Purcell's
+limit. Dots are computed values for silicate grains \cite{Draine1984,Laor1993}. The numbers $4.39$ and $2.71$ are
+rounded upward.}
+\label{fig:front}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Numerical values of the limits. For small $\xi$ each limit is the slope times $\xi$. It reaches $1$ at $\xi_{\mathrm{crit}}$, that is, at
+the radius $R_{\mathrm{crit}}$ if $T = 300\,\mathrm{K}$, and it has its maximum $\Psi_{\max}$ at $\xi_{\mathrm{peak}}$. The critical values
+are rounded downward. ``Non-magnetic'' is defined in Section~\ref{sec:setup}, and ``no signal faster than light'' stands for the hypothesis
+(H4) of Theorem~\ref{thm:purcell}. Purcell gives the slope as $20$.}
+\label{tab:landmarks}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Bodies & Slope & $\xi_{\mathrm{crit}}$ & $R_{\mathrm{crit}}$ & $\xi_{\mathrm{peak}}$ & $\Psi_{\max}$ \\
+\midrule
+Small non-magnetic grains, Purcell \cite{Purcell1969} & $20.5134$ & $0.04874$ & $372.0\,\mathrm{nm}$ & --- & --- \\
+\midrule
+Every passive body (Theorem~\ref{thm:psi}) & $61.5401$ & $0.01649$ & $125.9\,\mathrm{nm}$ & $0.1622$ & $4.3893$ \\
+\quad the same without the square root & $61.5401$ & $0.01634$ & $124.7\,\mathrm{nm}$ & $0.1641$ & $5.6578$ \\
+Non-magnetic (Theorem~\ref{thm:psi}) & $41.0267$ & $0.02516$ & $192.1\,\mathrm{nm}$ & $0.1877$ & $3.1544$ \\
+No signal faster than light (Theorem~\ref{thm:purcell}) & $41.0267$ & $0.02477$ & $189.1\,\mathrm{nm}$ & $0.2107$ & $4.0246$ \\
+Both conditions (Theorem~\ref{thm:purcell}) & $20.5134$ & $0.05086$ & $388.2\,\mathrm{nm}$ & $0.3076$ & $2.7011$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A large body of convex surface area $A$ at temperature $T$ radiates at most the power $\sigma A T^4$ into empty space, where
+$\sigma = \pi^2 \kB^4/(60\hbar^3c^2)$. This is the Stefan--Boltzmann law \cite{Stefan1879,Boltzmann1884}, which follows from
+Planck's distribution \cite{Planck1900} when the body is much larger than the thermal wavelength
+$\lambda_T = \hbar c/(\kB T)$, about $7.6\,\mu\mathrm{m}$ at room temperature.
+
+Smaller bodies can do better. A particle of size comparable to $\lambda_T$ has resonances, and near a resonance it absorbs and
+emits over an area larger than its geometric cross section. In computed tables for interstellar dust \cite{Draine1984,Laor1993},
+for example, a silicate grain of radius $7\,\mu\mathrm{m}$ at $200\,\mathrm{K}$ emits $1.47$ times the power of a black sphere of
+the same radius. Such \emph{super-Planckian} emission has been studied for some time \cite{Simovski2015,Maslovski2014,Biehs2016}. The heat exchanged
+between two small bodies is a different quantity, which can exceed the blackbody value by orders of magnitude because small bodies can
+emit in preferred directions \cite{FernandezHurtado2018}. Such an excess has been measured between thin membranes \cite{Thompson2018}.
+
+In their review of radiative heat transfer, Cuevas and Garc{\'i}a-Vidal call it a fundamental question whether an object can exceed the
+limits of Planck's law in the far field \cite{Cuevas2018}. The answer matters for radiative cooling, thermophotovoltaic cells
+\cite{Cuevas2018} and interstellar dust \cite{Cuevas2019}. \emph{Is there a limit on the total power that a finite body can radiate,
+whatever it is made of?} Miller and Monticone list eighteen open questions on fundamental limits that they consider particularly
+important \cite{MillerMonticone2026}. Question~8 asks whether the limits on absorptivity and emissivity that follow from passivity alone
+can be made tighter when the material and the volume of the body are restricted. Our results are a step in this direction, for
+integrals over all frequencies.
+
+For small bodies a limit has been known since 1969. Purcell \cite{Purcell1969} showed that the extinction of a small non-magnetic
+grain, integrated over all wavelengths, is fixed by its static polarizability. He concluded that a small sphere of radius $r$,
+whatever its composition, has an effective emissivity of at most about $20\,r/\lambda_T$. With the later sum rule of Sohl, Gustafsson
+and Kristensson \cite{Sohl2007}, the same argument covers non-magnetic bodies of every size and shape, but the resulting limit still
+grows in proportion to the radius and leaves open whether a single limit holds for all sizes.
+
+For bodies comparable to $\lambda_T$ the known arguments seemed to exclude a limit. The radiation field outside a sphere of radius $R$ around the body
+splits into multipoles $\alpha = (\ell,m,p)$, and each of them carries an emissivity $e_\alpha$ between $0$ and $1$. Passivity
+does not prevent a resonator with very small losses from reaching $e_\alpha = 1$ in many multipoles at the same frequency, and
+there are infinitely many of them. Maslovski and Simovski concluded that the emission of a sphere of fixed radius has no upper
+limit at a given wavelength \cite{Maslovski2014}, and Biehs and Ben-Abdallah that there is in principle none for the flux from
+systems of finite size \cite{Biehs2016}. These arguments treat each frequency by itself and do not use causality.
+
+We show that causality limits the total power. Let the body fit inside a sphere of radius $R$, and set
+\[
+\xi = \frac{R}{\lambda_T} = \frac{R\,\kB T}{\hbar c}.
+\]
+If the body is linear, time-invariant, causal and passive, then
+\begin{equation}\label{eq:intro_law}
+\Prad(T) \le 4\pi R^2\sigma T^4\,\Psi(\xi)
+\end{equation}
+with a universal function $\Psi$ of this one variable (Theorem~\ref{thm:psi}). The body may be inhomogeneous, anisotropic,
+magnetic, nonlocal or nonreciprocal. We prove that $\Psi$ is bounded, and numerical quadrature gives a maximum of
+$4.389$ near $\xi = 0.16$ (Figure~\ref{fig:front}). For small $\xi$ the function falls linearly, as in Purcell's limit, but now for every passive body and with a larger
+constant. In particular, a
+body with $R \le 125\,\mathrm{nm}$ at $300\,\mathrm{K}$ never radiates more than the black sphere around it. For large $\xi$ the
+function tends to $1$, the value of the Stefan--Boltzmann law, and we find the leading correction to this limit.
+
+\subsection*{The idea of the proof}
+Causality links what a body does at one frequency to what it does at all others. We use this link in each multipole separately.
+
+Outside the sphere there is only vacuum, and there a multipole of degree $\ell$ behaves like a known electrical circuit, as Chu
+observed \cite{Chu1948}. In the variable $x = \omega R/c$ its resistance is
+\[
+R_{\mathrm{ext},\ell}(x) = \frac{1}{x^2\,|h_\ell^{(1)}(x)|^2},
+\]
+where $h_\ell^{(1)}$ is the spherical Hankel function, and at low frequency its impedance grows like $\ell/s$ with $s = -\ii x$.
+We connect this circuit to the body and look at the response $y_\alpha(s)$ of the whole, which is an admittance for a TM multipole. Since the body is passive, it can only
+add to the impedance on the positive real axis, and therefore $0 \le y_\alpha(s) \le s/\ell$ to leading order as $s \to 0^+$.
+Since the body is causal, $y_\alpha$ is holomorphic for $\RePart s > 0$. The slope of such a function at $s=0$ is a sum of nonnegative
+contributions from all frequencies, each with the weight $x^{-2}$. This is what the Herglotz--Nevanlinna representation says. The bound
+on the slope is therefore also a bound on an integral over all frequencies, as in Bode's resistance integral theorem for electrical
+networks \cite{Bode1945},
+\[
+\int_0^\infty \frac{\RePart y_\alpha(-\ii x)}{x^2}\,\dd x \le \frac{\pi}{2\ell}.
+\]
+It remains to relate $y_\alpha$ to the emissivity. Let $u = R_{\mathrm{ext},\ell}(x)\RePart y_\alpha(-\ii x)$. An incoming wave of power $1$
+delivers the power $4u$ to the circuit. At least $4u^2$ of this power is reradiated by the resistance $R_{\mathrm{ext},\ell}$, so the body
+absorbs at most $4u-4u^2$. The emissivity obeys the same bound, $e_\alpha \le 4u - 4u^2$, which gives $1-\sqrt{1-e_\alpha} \le 2u$. The square
+root thus accounts for the reradiated power. Without it, the computed maximum of $\Psi$ would be $5.66$ and not $4.39$. Together the two
+estimates prove the sum rule
+\begin{equation}\label{eq:intro_sumrule}
+\int_0^\infty \bigl|h_\ell^{(1)}(x)\bigr|^2\Bigl(1-\sqrt{1-e_\alpha(x)}\Bigr)\,\dd x \le \frac{\pi}{\ell}
+\end{equation}
+of Theorem~\ref{thm:general}, in which the constant $\pi/\ell$ is sharp for every $\ell$.
+
+The sum rule explains why the total power is finite. Suppose that a multipole is perfectly black, $e_\alpha = 1$, on an interval
+that ends at $x_0$. Since $|h_\ell^{(1)}|^2$ decreases, \eqref{eq:intro_sumrule} shows that the length of this interval is at most
+$\pi/(\ell\,|h_\ell^{(1)}(x_0)|^2)$. For $x_0$ well below $\ell$ this length is extremely small. A high multipole can therefore be
+black at a low frequency, but only in a very narrow band, and at high frequencies the Planck distribution leaves almost nothing to
+radiate. Maximizing the power under \eqref{eq:intro_sumrule}, one multipole at a time, gives the function $\Psi$.
+
+\subsection*{Further results}
+Two refinements use more information about the body, and the method extends to other quantities.
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+\item For non-magnetic bodies without magnetoelectric coupling whose permittivity satisfies $\frac12(\beps(s)+\beps(s)^T)\succeq\bI$ for $s>0$, the constant in the
+TE multipoles improves from $\pi/\ell$ to $\pi/(2\ell+1)$, which is again sharp (Theorem~\ref{thm:nonmag}). The computed maximum of
+$\Psi$ drops to $3.154$.
+\item No signal inside a real body travels faster than light. The limits above do not use this, and ideal circuits on the sphere can
+violate it, because they connect distant points of the sphere at once. With this condition we can add the sum rule of Purcell \cite{Purcell1969} and of Sohl, Gustafsson and
+Kristensson \cite{Sohl2007}, in a slightly stronger form (Theorem~\ref{thm:purcell}). The computed maximum is then $4.025$, whatever the material, and $2.701$ for non-magnetic
+bodies. So for real bodies the number is $4.03$, whereas $4.39$ needs only passivity and causality. For small non-magnetic bodies the
+limit follows Purcell's line, and for large ones it tends to $1$. It also controls thin films and ribbons, whose volume is much
+smaller than that of the enclosing sphere (Corollary~\ref{cor:thinfilm}).
+\item The same method limits the thermal conductance and the entropy production of a body in a heat bath, and the heat exchange of
+two distant bodies averaged over rotations and reflections (Theorem~\ref{thm:twobody}).
+\end{itemize}
+
+\subsection*{Related work}
+Molesky, Jin, Venkataram and Rodriguez \cite{Molesky2019} bound the thermal radiation of an arbitrary body at one frequency in terms
+of its material. Their bound holds from small to large sizes and reaches the limit of ray optics, but it grows without limit, though
+slowly, when the losses of the material vanish. Further papers treat heat transfer and finite bandwidth
+\cite{MillerMonticone2026,Shim2019,Molesky2020,Venkataram2020}. In the direction of Question~8 of \cite{MillerMonticone2026},
+Theorem~\ref{thm:general} adds causality and the radius of the enclosing sphere to passivity, and Theorem~\ref{thm:nonmag} and
+Corollary~\ref{cor:thinfilm} also use the material. Closest to our method are Zhang, Monticone and Miller
+\cite{Zhang2023}. They derive from causality and passivity a limit on the near-field heat transfer per unit area between two bodies
+on the two sides of a plane, and it does not depend on the material. We study the far field of a body of finite size.
+
+Sum rules that follow from causality have long been used to limit antennas, matching networks and scatterers
+\cite{Purcell1969,Sohl2007,Chu1948,Bode1945,Fano1950,Bernland2011a,Han2026}. Our estimate for the response of a single multipole is
+Bode's theorem \cite{Bode1945}, applied to Chu's circuit. We extend it to bodies that couple the multipoles, and we derive from it a
+limit on the emissivity. Closest to \eqref{eq:intro_sumrule} is the work of Bernland,
+Gustafsson and Nordebo \cite{Bernland2011b}, who first limited the absorption in a single multipole of an arbitrary passive body.
+Their weight is the same for all multipoles, so the limits do not add up to a finite total. In \eqref{eq:intro_sumrule} the weight
+$|h_\ell^{(1)}|^2$ grows so fast with $\ell$ that they do. Kriman, Shlivinski and Hadad \cite{Kriman2026} also adapt the weight to
+the multipole, for conducting spheres with a coating. Their bound depends on the coating and, beyond the lowest order, on a
+conjecture.
+
+The number $4.39$ is an upper limit, and the best constant is not known. Explicit passive loads on the sphere reach $3.86$
+(Section~\ref{sec:numerics}), and we return to this gap in Section~\ref{sec:scope}. The constant in the sum rule of each
+multipole is sharp. This does not mean that a body attains $\Psi$.
+
+Section~\ref{sec:setup} fixes the notation. Sections~\ref{sec:multipole} and \ref{sec:psi} prove the sum rules and the limit for one
+body, Section~\ref{sec:purcell} adds the static polarizability, and Section~\ref{sec:twobody} treats conductance and two bodies.
+Section~\ref{sec:numerics} compares the limits with computed and measured data. The longer proofs are in the appendices.
+
+\section{Setting and Notation}\label{sec:setup}
+
+We fix the units, the thermal size $\xi$ of a body, and the class of bodies to which the theorems apply.
+
+We work in SI units ($\varepsilon_0$, $\mu_0$, $c = (\varepsilon_0\mu_0)^{-1/2}$, $\eta_0 = \sqrt{\mu_0/\varepsilon_0}$) with time-harmonic convention $\ee^{-\ii\omega t}$. For matrices and operators in the real-orthonormal basis of vector spherical harmonics, $^*$ denotes entrywise complex conjugation, $^T$ the transpose and $^\dagger$ the Hermitian adjoint. A star on $e$, $r$ or $\lambda$ marks an optimal choice. For a bounding sphere $B_R = \{\br \in \R^3 : |\br| < R\}$ of radius $R > 0$, define the dimensionless frequency and right-half-plane Laplace variable
+\begin{equation}\label{eq:xs}
+x := \frac{\omega R}{c} = k R, \qquad s := -\ii x \in \Cp := \{s \in \C : \RePart s > 0\}.
+\end{equation}
+At uniform absolute temperature $T > 0$, let $k_T := \kB T/(\hbar c)$ be the thermal wavenumber and define the single dimensionless thermal size parameter
+\begin{equation}\label{eq:xi}
+\xi := k_T R = \frac{R \kB T}{\hbar c} \in (0,\infty).
+\end{equation}
+The Planck modal energy $\Theta(\omega,T) := \hbar\omega/(\ee^{\hbar\omega/(\kB T)} - 1)$ equals $(\hbar c/R)\,w_\xi(x)$, where $w_\xi(x) := x/(\ee^{x/\xi} - 1) \in (0,\xi)$. A black sphere of radius $R$ radiates the power $\PSB(R,T) := 4\pi R^2 \sigma T^4 = \frac{\pi^3}{15}\frac{\hbar c^2}{R^2}\xi^4$.
+
+For each integer $\ell \ge 1$, let $h_\ell^{(1)}(x) := j_\ell(x) + \ii y_\ell(x)$ be the spherical Hankel function of the first kind and $\Hhat_\ell^{(1)}(x) := x\,h_\ell^{(1)}(x)$ the Riccati--Hankel function. The spherical Bessel Wronskian $j_\ell y_\ell' - j_\ell' y_\ell = x^{-2}$ implies
+\begin{equation}\label{eq:wronskian}
+\ImPart\!\left([\Hhat_\ell^{(1)}(x)]^*\,(\Hhat_\ell^{(1)})'(x)\right) = 1 \qquad \forall x > 0.
+\end{equation}
+By Rayleigh's finite positive expansion \cite{Bernland2011b,DLMF},
+\begin{equation}\label{eq:rayleigh}
+x^2 \bigl|h_\ell^{(1)}(x)\bigr|^2 = \bigl|\Hhat_\ell^{(1)}(x)\bigr|^2 = \sum_{k=0}^{\ell} \frac{(2k)!(\ell+k)!}{2^{2k}(k!)^2(\ell-k)!}\,x^{-2k} = 1 + \frac{\ell(\ell+1)}{2x^2} + \dots + \frac{((2\ell-1)!!)^2}{x^{2\ell}},
+\end{equation}
+which yields the following elementary properties used throughout the proofs.
+
+\begin{lemma}[Properties of $|h_\ell^{(1)}(x)|^2$]\label{lem:hankel}
+For every integer $\ell \ge 1$ and every $x > 0$: (i) $x^2|h_\ell^{(1)}(x)|^2 \ge 1$; (ii) $|h_\ell^{(1)}(x)|^2$ is strictly positive and strictly decreasing on $(0,\infty)$; (iii) $|h_\ell^{(1)}(x)|^2 = ((2\ell-1)!!)^2 x^{-2\ell-2}(1 + O(x^2))$ as $x \to 0^+$ and $|h_\ell^{(1)}(x)|^2 = x^{-2}(1 + O(x^{-2}))$ as $x \to \infty$.
+\end{lemma}
+
+
+
+\paragraph{The class $\mathcal{P}(B_R)$.}
+A body $\mathcal{B} \in \mathcal{P}(B_R)$ is any linear, time-invariant, causal, passive electromagnetic scatterer and thermal emitter supported in $\overline{B_R}$ surrounded by free space ($\varepsilon = \varepsilon_0$, $\mu = \mu_0$ for $|\br| > R$). Specifically, we allow arbitrary spatial inhomogeneity, anisotropy, magnetic response, spatial dispersion (nonlocality), bianisotropy, and nonreciprocity. An incoming multipole wave with amplitudes $\mathbf{a}$ leaves the sphere as an outgoing wave with amplitudes $\mathbf{b} = \bS\mathbf{a}$. We assume that this scattering problem has a unique solution, and that the same holds for every $s \in \Cp$. We choose the phases so that the scattering matrix $\bS$ is the identity when there is no body. We assume (H1)--(H3). Theorem~\ref{thm:purcell} and the results that build on it also use (H4).
+\begin{itemize}[labelindent=0pt,labelwidth=2.1em,labelsep=0.5em,leftmargin=2.6em,align=left,itemsep=1pt]
+\item[\textbf{(H1)}] \emph{Exterior vacuum:} Source-free vacuum Maxwell equations hold for $|\br| > R$.
+\item[\textbf{(H2)}] \emph{Causality and passivity:} For every causal square-integrable tangential boundary excitation supported on $t \ge 0$, the cumulative electromagnetic energy entering $B_R$ up to any time $\tau > 0$ satisfies $\mathcal{E}_{\mathrm{in}}(\tau) := -\int_0^\tau \oint_{\partial B_R} (\bE(\br,t)\times\bH(\br,t))\cdot\hatr\,\dd A\,\dd t \ge 0$. In words: up to any time, the body has returned at most the energy that it has received. For a linear body this contains causality, because a body cannot respond before it has received energy.
+\item[\textbf{(H3)}] \emph{Local thermal equilibrium:} When $\mathcal{B}$ is held at uniform temperature $T$ in vacuum, its total far-field thermal radiation power is given by the scattering-matrix fluctuation--dissipation formula \cite{Kruger2012,Miller2017}
+\begin{equation}\label{eq:fdt}
+\Prad(T) = \int_0^\infty \frac{\dd\omega}{2\pi}\,\Theta(\omega,T)\sum_{\alpha} e_\alpha\!\left(\frac{\omega R}{c}\right),
+\end{equation}
+where $\alpha = (\ell,m,p)$ indexes orthonormal vector spherical harmonic channels ($\ell \ge 1$, $|m| \le \ell$, $p \in \{\mathrm{TM},\mathrm{TE}\}$), $\bS(x)$ is the vacuum-referenced scattering matrix, $e_\alpha(x) := (\bI - \bS(x)\bS(x)^\dagger)_{\alpha\alpha} \in [0,1]$ is the outgoing channel emissivity, and $a_\alpha(x) := (\bI - \bS(x)^\dagger\bS(x))_{\alpha\alpha} \in [0,1]$ is the incoming channel absorptivity. For nonreciprocal bodies, $e_\alpha(x)$ and $a_\alpha(x)$ may differ channel-by-channel, while $\sum_\alpha e_\alpha(x) = \sum_\alpha a_\alpha(x)$ holds for almost every $x > 0$ (proved in Theorem~\ref{thm:general}, Step~7).
+\item[\textbf{(H4)}] \emph{Relativistic front-speed causality inside $B_R$:} No electromagnetic signal propagates faster than $c$ inside $B_R$, so for every incident plane wave $(\hatk,\hate)$ the forward scattering amplitude $f(\hatk,\hate;k)$ is holomorphic in $\ImPart k > 0$ with $k^{-2}f(\hatk,\hate;k) \to 0$ as $|k|\to\infty$ in $\ImPart k \ge 0$ \cite{Sohl2007} (this includes perfect conductors and optically opaque bodies, where $k^{-1}f \to \ii R^2/2$).
+\end{itemize}
+
+\paragraph{Ideal loads on the sphere.}
+Besides bodies we consider ideal passive loads on $\partial B_R$, for example a separate electrical network for each multipole. They satisfy (H1)--(H3) and Theorems~\ref{thm:general}--\ref{thm:psi}, but not necessarily (H4). For such a load we also assume that its scattering matrix is a limit of damped ones: if we replace its reflection operator $\bGamma_L$ by $r\bGamma_L$ with $r < 1$, the scattering matrices converge in the weak operator topology as $r \uparrow 1$, for almost every $x > 0$ (Appendix~\ref{app:general}, Steps~3 and~7). Every load of finite order has this property.
+
+\paragraph{Non-magnetic bodies.}
+Some results need more information about the material. Let $\beps(s)$ and $\bmu(s)$ be the relative permittivity and permeability, as operators on $L^2(B_R;\C^3)$. We call $\mathcal{B} \in \mathcal{P}(B_R)$ \emph{non-magnetic} if it has no magnetoelectric coupling, if $\mu \equiv \mu_0$ inside $B_R$, and if
+\begin{equation}\label{eq:eps_condition}
+\tfrac{1}{2}\bigl(\beps(s)+\beps(s)^T\bigr) \succeq \bI \qquad \text{for every real } s > 0.
+\end{equation}
+This condition holds if the electric response is passive by itself and becomes that of vacuum at high frequency. Explicitly, $\RePart\langle\mathbf{w}, s\beps(s)\mathbf{w}\rangle \ge 0$ for all $\mathbf{w} \in L^2(B_R;\C^3)$ and $s \in \Cp$, that is, $s\beps(s)$ is positive-real on $\Cp$, and $\langle\mathbf{w}, \beps(s)\mathbf{w}\rangle \to \|\mathbf{w}\|^2$ as $s \to +\infty$. The condition thus covers all locally passive media, including inhomogeneous, anisotropic and nonreciprocal ones, as well as conductors, London superconductors, and nonlocal media with a passive electric response. It excludes the description of a paramagnet by a nonlocal permittivity that contains a curl operator, as in the formulation of Landau and Lifshitz \cite{Landau1984}.
+
+\section{Sum Rules for Single Multipoles}\label{sec:multipole}
+
+How much can one multipole emit, over all frequencies together? The next theorem answers this for every passive body. The weight $|h_\ell^{(1)}(x)|^2$ is very large when $x$ is well below $\ell$, so a multipole can emit there only in a narrow band.
+
+\begin{theorem}[Sum rule for single multipoles]\label{thm:general}
+Let $\mathcal{B} \in \mathcal{P}(B_R)$, that is, let $\mathcal{B}$ be a linear, time-invariant, causal and passive body inside $B_R$. Then for every multipole $\alpha = (\ell,m,p)$ with $\ell \ge 1$, $|m| \le \ell$ and $p \in \{\mathrm{TM},\mathrm{TE}\}$:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt]
+\item $0 \le e_\alpha(x) \le 1$ and $0 \le a_\alpha(x) \le 1$ for almost every $x > 0$;
+\item the emissivity and the absorptivity satisfy
+\begin{equation}\label{eq:thm1}
+\int_0^\infty \bigl|h_\ell^{(1)}(x)\bigr|^2 \Bigl(1 - \sqrt{1 - e_\alpha(x)}\Bigr)\,\dd x \le \frac{\pi}{\ell},
+\qquad
+\int_0^\infty \bigl|h_\ell^{(1)}(x)\bigr|^2 \Bigl(1 - \sqrt{1 - a_\alpha(x)}\Bigr)\,\dd x \le \frac{\pi}{\ell};
+\end{equation}
+\item $\int_0^\infty |h_\ell^{(1)}(x)|^2 e_\alpha(x)\,\dd x \le 2\pi/\ell$ and $\int_0^\infty |h_\ell^{(1)}(x)|^2 a_\alpha(x)\,\dd x \le 2\pi/\ell$;
+\item the constants $\pi/\ell$ and $2\pi/\ell$ are sharp. Ideal loads that act on each multipole separately, with a constant impedance $R_0$ (TM) or admittance $R_0$ (TE), approach both as $R_0 \to \infty$.
+\end{enumerate}
+\end{theorem}
+
+Part~(iii) follows from part~(ii), because $1 - \sqrt{1-e} \ge e/2$ for $0 \le e \le 1$.
+
+We first prove the bound \eqref{eq:thm1} in the simplest case, where the body acts on each multipole separately, as a sphere made of
+uniform isotropic layers does. This case contains the whole idea. The general proof is in Appendix~\ref{app:general}, and so is the proof that the constants are sharp.
+
+\begin{proof}[Proof of \textup{(ii)} for a body that does not couple the multipoles]
+Outside the sphere, an outgoing TM multipole of degree $\ell$ has the normalized wave impedance \cite{Chu1948}
+\[
+Z_\ell^{\mathrm{TM}}(s) = -\frac{\frac{\dd}{\dd s}\bigl[\Hhat_\ell^{(1)}(\ii s)\bigr]}{\Hhat_\ell^{(1)}(\ii s)}, \qquad \RePart s > 0.
+\]
+This is a rational function of $s$, real for $s>0$, with positive real part for $\RePart s > 0$. It satisfies
+$Z_\ell^{\mathrm{TM}}(s) = \ell/s + O(s)$ as $s \to 0^+$, and on the imaginary axis \eqref{eq:wronskian} gives
+\[
+\RePart Z_\ell^{\mathrm{TM}}(-\ii x) = \frac{1}{x^2\,|h_\ell^{(1)}(x)|^2} =: R_{\mathrm{ext},\ell}(x).
+\]
+By duality, the wave admittance of the outgoing TE multipole is the same function.
+
+Let $W_{L,\alpha}(s)$ be the impedance of the body in the channel $\alpha$ if $p=\mathrm{TM}$, and its admittance if $p=\mathrm{TE}$. Since
+the body is passive and causal, $W_{L,\alpha}$ is holomorphic with $\RePart W_{L,\alpha} \ge 0$ for $\RePart s > 0$, and it is real for
+$s>0$. Body and vacuum together have the response
+\[
+y_\alpha(s) = \frac{1}{W_{L,\alpha}(s) + Z_\ell^{\mathrm{TM}}(s)},
+\]
+which is holomorphic with $\RePart y_\alpha \ge 0$ for $\RePart s>0$. For $s > 0$ both terms in the denominator are nonnegative, and so
+$0 \le y_\alpha(s) \le 1/Z_\ell^{\mathrm{TM}}(s)$. The Herglotz--Nevanlinna representation \cite{Bernland2011a} of $y_\alpha$ therefore gives
+\begin{equation}\label{eq:simple_herglotz}
+\frac{2}{\pi}\int_0^\infty \frac{\RePart y_\alpha(-\ii x)}{x^2}\,\dd x \le \limsup_{s\to0^+}\frac{y_\alpha(s)}{s}
+\le \lim_{s\to0^+}\frac{1}{s\,Z_\ell^{\mathrm{TM}}(s)} = \frac{1}{\ell}.
+\end{equation}
+
+In the variable $1/x$ this is Bode's resistance integral theorem \cite[(13--12)]{Bode1945} for a network with the parallel
+capacitance $\ell$. It remains to compare $y_\alpha$ with the emissivity. In this case the channel has one scattering coefficient $S$, with
+$|S| = |2R_{\mathrm{ext},\ell}\,y_\alpha - 1|$ and $e_\alpha = a_\alpha = 1 - |S|^2$. We set $u = R_{\mathrm{ext},\ell}\RePart y_\alpha(-\ii x)$.
+Since $\RePart W_{L,\alpha} \ge 0$, we have $|S| \le 1$, which is (i). Moreover, $1 - e_\alpha = |S|^2 \ge (1-2u)^2$, and hence $1 - \sqrt{1-e_\alpha} \le 2u$. Since
+$|h_\ell^{(1)}(x)|^2\,u(x) = x^{-2}\RePart y_\alpha(-\ii x)$, we obtain from \eqref{eq:simple_herglotz}
+\[
+\int_0^\infty \bigl|h_\ell^{(1)}(x)\bigr|^2\Bigl(1-\sqrt{1-e_\alpha(x)}\Bigr)\,\dd x
+\le 2\int_0^\infty \frac{\RePart y_\alpha(-\ii x)}{x^2}\,\dd x \le \frac{\pi}{\ell}. \qedhere
+\]
+\end{proof}
+
+A general body couples the multipoles, and then $W_{L,\alpha}$ becomes an operator that acts on all of them and need not exist, for example
+for a perfect conductor. Appendix~\ref{app:general} works with a reflection operator in its place and shows that the same estimate holds
+for the diagonal element $y_\alpha$ that belongs to the channel $\alpha$.
+
+Miller, Zhu and Fan \cite{Miller2017} found that the emissivities and absorptivities of all channels have the same sum, even for
+nonreciprocal bodies. Step~7 in Appendix~\ref{app:general} proves this for infinitely many multipoles, where it does not follow from
+$\|\bS\| \le 1$ alone.
+
+In part~(iv), $W_{L,\alpha}(s) = R_0$ is the same constant at every frequency. When $R_0$ is large, this load
+absorbs little at each frequency, but it does so over the whole spectrum. Almost no power is reradiated, so $1-\sqrt{1-e_\alpha}$ is close to
+$e_\alpha/2$, and both constants are approached in the limit. The load is ideal, because behind a real resistive layer there is also the field
+inside the sphere. The constants are nevertheless sharp for bodies as well. A uniform sphere with $\varepsilon(s) = 1+1/s$ and
+$\mu(s) = 1+b/s$ reaches them in the TM multipoles as $b \to \infty$ (Step~8 in Appendix~\ref{app:general}).
+
+For non-magnetic bodies the constant can be improved in half of the multipoles, the TE multipoles. The estimate \eqref{eq:simple_herglotz} uses only the vacuum outside the sphere. At low frequency the interior of a non-magnetic body responds to a TE field at least as strongly as vacuum does. This adds a second term, and $1/\ell$ becomes $1/(\ell+(\ell+1)) = 1/(2\ell+1)$.
+
+\begin{theorem}[TE multipoles of non-magnetic bodies]\label{thm:nonmag}
+Let $\mathcal{B} \in \mathcal{P}(B_R)$ be non-magnetic, as defined in Section~\ref{sec:setup}. Then for every TE multipole $\alpha = (\ell,m,\mathrm{TE})$ with $\ell \ge 1$ and $|m| \le \ell$,
+\begin{equation}\label{eq:thm2}
+\begin{gathered}
+\int_0^\infty \bigl|h_\ell^{(1)}(x)\bigr|^2 \Bigl(1 - \sqrt{1 - e_{\ell,m,\mathrm{TE}}(x)}\Bigr)\,\dd x \le \frac{\pi}{2\ell + 1}, \\
+\int_0^\infty \bigl|h_\ell^{(1)}(x)\bigr|^2 \Bigl(1 - \sqrt{1 - a_{\ell,m,\mathrm{TE}}(x)}\Bigr)\,\dd x \le \frac{\pi}{2\ell + 1}.
+\end{gathered}
+\end{equation}
+The constant $\pi/(2\ell+1)$ is sharp for every $\ell \ge 1$. Uniform non-magnetic spheres with $\varepsilon(s) = 1 + \sigma/s$ approach it as $\sigma \to \infty$.
+\end{theorem}
+
+\begin{proof}\renewcommand{\qedsymbol}{}
+\textbf{Step 1 (An energy identity for real $s$).}
+Rescale lengths by $R$ ($B_R \mapsto B_1$) and set $\varepsilon_0 = \mu_0 = c = 1$. At real $s > 0$, Maxwell's equations inside $B_1$ with $\mu \equiv 1$ read $\nabla\times\bE = -s\bH$ and $\nabla\times\bH = s\,\beps(s)\bE$, yielding $\nabla\times(\nabla\times\bE) + s^2 \beps(s)\bE = \mathbf{0}$. For any real tangential electric boundary trace $\bv = \bE_{\mathrm{tan}}|_{\partial B_1}$, testing with the real weak solution $\bE \in H(\operatorname{curl}, B_1)$ and integrating by parts gives
+\[
+\int_{B_1}\!\left(|\nabla\times\bE|^2 + s^2\,\bE^T \beps(s)\bE\right)\dd V = \oint_{\partial B_1}\!\bigl(\bE\times(\nabla\times\bE)\bigr)\cdot\hatr\,\dd A = -s\oint_{\partial B_1}(\bE\times\bH)\cdot\hatr\,\dd A = s\,\bv^T \bY_L(s)\bv,
+\]
+where $\bi_L = \bY_L(s)\bv$ is the interior Dirichlet-to-Neumann admittance map.
+
+\textbf{Step 2 (Comparison with vacuum).}
+Because $\bE$ is real on $s > 0$, the antisymmetric (nonreciprocal) part of $\beps(s)$ drops out of $\bE^T\beps(s)\bE$, and $\frac{1}{2}(\beps(s)+\beps(s)^T) \succeq \bI$ yields
+\begin{align*}
+s\,\bv^T \bY_L(s)\bv &\ge \int_{B_1}\!\left(|\nabla\times\bE|^2 + s^2|\bE|^2\right)\dd V \\
+&\ge \inf_{\substack{\tilde{\bE}\in H(\operatorname{curl},B_1)\\ \tilde{\bE}_{\mathrm{tan}}|_{\partial B_1}=\bv}} \int_{B_1}\!\left(|\nabla\times\tilde{\bE}|^2 + s^2|\tilde{\bE}|^2\right)\dd V = s\,\bv^T \bY_{\mathrm{vac}}(s)\bv.
+\end{align*}
+In the basis of vector spherical harmonics, $\bY_{\mathrm{vac}}(s)$ is diagonal with positive entries, and on every TE port of degree $\ell$,
+\[
+Y_{\mathrm{vac},\ell}^{\mathrm{TE}}(s) = \frac{1}{s}\frac{\frac{\dd}{\dd s}[s\,i_\ell(s)]}{i_\ell(s)} = \frac{\ell + 1}{s} + O(s) \qquad (s \to 0^+),
+\]
+where $i_\ell(s) = \sqrt{\pi/(2s)}\,I_{\ell+1/2}(s)$ is the modified spherical Bessel function of the first kind.
+
+For a TE multipole the interior admittance of the body is thus at least that of vacuum, and at low frequency it adds
+$(\ell+1)/s$ to the exterior admittance $\ell/s$. We carry this out in Steps 3 and 4 of this proof, at the end of
+Appendix~\ref{app:general}, and show there that the constant is sharp.
+\end{proof}
+
+The TM multipoles of a non-magnetic body do not obey the smaller constant. Remark~\ref{rem:diamag} in Appendix~\ref{app:general} gives
+examples, and it treats superconductors.
+
+\section{The Limit for Bodies of Every Size}\label{sec:psi}
+
+We now ask for the largest total power. For each multipole we look for the spectrum that emits the most heat at temperature $T$ and still obeys the sum rule. The best spectrum uses the frequencies at which the Planck distribution is large compared with the weight $|h_\ell^{(1)}|^2$, and it vanishes outside a bounded band (Figure~\ref{fig:saturation}). Then we add up the multipoles.
+
+\begin{theorem}[Limit for bodies of every size]\label{thm:psi}
+Let $\mathcal{B} \in \mathcal{P}(B_R)$ be held at uniform temperature $T > 0$ in vacuum, and let $\xi = R\kB T/(\hbar c)$. Set $B_{\ell,\mathrm{TM}} = \pi/\ell$ for every body, $B_{\ell,\mathrm{TE}} = \pi/\ell$ for a general body, and $B_{\ell,\mathrm{TE}} = \pi/(2\ell+1)$ for a non-magnetic one. In these two cases we write $\Psi_{\mathrm{gen}}$ and $\Psi_{\mu=1}$ for the function $\Psi$ below.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+\item \textbf{Total power.} The radiated power satisfies
+\begin{equation}\label{eq:psi_law}
+\Prad(T) \le 4\pi R^2 \sigma T^4\,\Psi(\xi), \qquad
+\Psi(\xi) := \frac{15}{2\pi^4 \xi^4}\sum_{\ell=1}^{\infty}(2\ell+1)\Bigl(I_\ell(\xi; B_{\ell,\mathrm{TM}}) + I_\ell(\xi; B_{\ell,\mathrm{TE}})\Bigr),
+\end{equation}
+where $I_\ell(\xi;B)$ is the largest value of $\int_0^\infty w_\xi(x)\,e(x)\,\dd x$ among all measurable $e : (0,\infty) \to [0,1]$ with $\int_0^\infty |h_\ell^{(1)}|^2(1-\sqrt{1-e})\,\dd x \le B$. For $B = B_{\ell,p}$ it is attained only by the continuous spectrum
+\begin{equation}\label{eq:opt_e}
+e_{\ell,p}^*(x) = \left[1 - \left(\frac{\lambda_{\ell,p}\,\bigl|h_\ell^{(1)}(x)\bigr|^2}{2 w_\xi(x)}\right)^2\right]_+, \qquad [y]_+ := \max(y,0),
+\end{equation}
+which vanishes outside a bounded interval. There is exactly one number $\lambda_{\ell,p} > 0$ for which this spectrum satisfies the constraint with equality.
+\item \textbf{Boundedness.} The series in \eqref{eq:psi_law} converges exponentially for every $\xi > 0$, and both $\Psi_{\mathrm{gen}}$ and $\Psi_{\mu=1}$ are continuous and bounded on $(0,\infty)$.
+\item \textbf{Small bodies.} Let $M_5 := \max_{u>0} u^5/(\ee^u - 1) \approx 21.201436$. As $\xi \to 0^+$,
+\begin{equation}\label{eq:small_xi}
+\Psi_{\mathrm{gen}}(\xi) = \frac{90 M_5}{\pi^3}\,\xi + O(\xi^3) \approx 61.5401\,\xi,
+\qquad
+\Psi_{\mu=1}(\xi) = \frac{60 M_5}{\pi^3}\,\xi + O(\xi^3) \approx 41.0267\,\xi.
+\end{equation}
+Hence there is a number $\xi_{\mathrm{crit}} > 0$, the same for all bodies, such that $\Prad(T) < 4\pi R^2\sigma T^4$ whenever $\xi < \xi_{\mathrm{crit}}$.
+\item \textbf{Large bodies.} As $\xi \to \infty$, both $\Psi_{\mathrm{gen}}$ and $\Psi_{\mu=1}$ satisfy
+\begin{equation}\label{eq:large_xi}
+\Psi(\xi) = 1 + C_{\mathrm{Airy}}\,\xi^{-2/3}(\ln\xi)^{2/3}\bigl(1 + o(1)\bigr),
+\qquad
+C_{\mathrm{Airy}} := \frac{15}{\pi^4} 2^{-2/3}\Gamma\!\left(\frac{10}{3}\right)\zeta\!\left(\frac{10}{3}\right) \approx 0.309215.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The maximum $M_5$ is attained at $u_5 = 5 + W_0(-5\ee^{-5}) \approx 4.965114$, where $W_0$ is the principal branch of the Lambert function. In physical units part~(iii) says that $\Prad(T) \le 6M_5R^3(\kB T)^5/(\hbar^4c^3)\,(1+O(\xi^2))$ for a small general body, and the same with $4M_5$ for a non-magnetic one.
+
+The theorem shows that $\Psi$ is bounded without giving its maximum. Numerical quadrature
+(Section~\ref{sec:numerics}) gives $\Psi_{\max}^{\mathrm{gen}} \approx 4.3893$ for general passive bodies and $\Psi_{\max}^{\mu=1} \approx 3.1544$ in the non-magnetic class. When we write $4.39$, we mean the first value rounded upward.
+Elementary estimates in Appendix~\ref{app:psi} show that $\Psi_{\mathrm{gen}}(\xi) < 4.39$ for $\xi \le 0.07$ and for $\xi \ge 5$, so the number $4.39$
+needs quadrature only between these sizes. Explicit loads reach $3.8649$, which is $88.1\%$ of the general limit (Table~\ref{tab:realizability}).
+
+For small non-magnetic grains Purcell \cite{Purcell1969} found the law $R^3T^5$ of part~(iii) in 1969. Part~(iii) shows that it holds
+for every passive body in the limit of small size, with a larger constant.
+
+The correction in part~(iv) comes from multipoles whose degree $\ell$ is slightly larger than $x$. In geometric optics such a wave misses the
+sphere, yet it still reaches the sphere by tunneling, and the sum rule allows a multipole to be black down to the frequency $x$ with
+$\ell - x \approx (\ell/2)^{1/3}(\frac14\ln\ell)^{2/3}$. The sphere thus acts as if its radius were larger by a fraction of the order
+$x^{-2/3}(\ln x)^{2/3}$. Remark~\ref{rem:airy_te} in Appendix~\ref{app:psi} explains why the correction is the same in both classes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_multipole_saturation.pdf}
+\caption{The optimal spectra $e_{\ell,p}^*(x)$ of \eqref{eq:opt_e} at $\xi = 0.16$ for $\ell = 1, 2, 3$ in the general class, and for $\ell = 1$ in the TE multipoles of the non-magnetic class. The gray area is the Planck weight $w_\xi(x)$ on a different scale.}
+\label{fig:saturation}
+\end{figure}
+
+\begin{proof}\renewcommand{\qedsymbol}{}
+We give Steps 1 and 2 here, which contain the optimization. Steps 3 to 5 are in Appendix~\ref{app:psi}. They prove
+that the series converges, parts (iii) and (iv), and that $\Psi$ is bounded.
+
+\textbf{Step 1 (Dimensionless variables).}
+Changing variables $\omega = c x/R$ in \eqref{eq:fdt} yields $\Prad(T) = \frac{\hbar c^2}{2\pi R^2}\sum_\alpha \int_0^\infty w_\xi(x) e_\alpha(x)\,\dd x$. Dividing by $\PSB(R,T) = \frac{\pi^3}{15}\frac{\hbar c^2}{R^2}\xi^4$ produces the prefactor $\frac{15}{2\pi^4\xi^4}$ in \eqref{eq:psi_law}.
+
+\textbf{Step 2 (The optimal spectrum of one multipole).}
+Fix $\ell \ge 1$, $\xi > 0$, and $B > 0$, and substitute $r(x) := \sqrt{1 - e(x)} \in [0,1]$, so $e = 1 - r^2$ and $1 - \sqrt{1 - e} = 1 - r$. The channel problem becomes
+\[
+I_\ell(\xi;B) = \sup_{r:(0,\infty)\to[0,1]}\left\{\int_0^\infty w_\xi(x)(1-r(x)^2)\,\dd x \;\Big|\; \int_0^\infty |h_\ell^{(1)}(x)|^2(1-r(x))\,\dd x \le B\right\}.
+\]
+Because $\int_0^\infty |h_\ell^{(1)}(x)|^2\,\dd x = +\infty$ (Lemma~\ref{lem:hankel}(iii)), the constraint is binding. For any $\lambda > 0$, the pointwise concave maximizer of $w_\xi(x)(1-r^2) - \lambda |h_\ell^{(1)}(x)|^2(1-r)$ over $r \in [0,1]$ is $r_\lambda(x) := \min(1, \lambda |h_\ell^{(1)}(x)|^2 / (2 w_\xi(x)))$. Let $g_\ell(x) := 2 w_\xi(x)/|h_\ell^{(1)}(x)|^2$; since $g_\ell(x) \to 0$ at both $0^+$ and $+\infty$, $M_{\ell,\xi} := \max_{x>0} g_\ell(x) \in (0,\infty)$. The constraint integral $G(\lambda) := \int_0^\infty |h_\ell^{(1)}(x)|^2(1-r_\lambda(x))\,\dd x$ vanishes for $\lambda \ge M_{\ell,\xi}$, is continuous and strictly decreasing on $(0, M_{\ell,\xi})$, and diverges to $+\infty$ as $\lambda \downarrow 0$ by monotone convergence. Thus there is a unique $\lambda^* \in (0, M_{\ell,\xi})$ with $G(\lambda^*) = B$. For any feasible $r$,
+\[
+\int_0^\infty w_\xi(1-r^2)\,\dd x \le \int_0^\infty \bigl[w_\xi(1-r^2) + \lambda^*(B - |h_\ell^{(1)}|^2(1-r))\bigr]\dd x \le \int_0^\infty w_\xi(1-r_{\lambda^*}^2)\,\dd x,
+\]
+with equality iff $r = r_{\lambda^*}$ a.e., proving \eqref{eq:opt_e}.
+\end{proof}
+
+\section{A Second Limit from the Static Polarizability}\label{sec:purcell}
+
+So far only the enclosing sphere has entered. If no signal in the body travels faster than light, its response to a static field gives a second sum rule. By the optical theorem, the wave that a body scatters in the forward direction determines the power that it takes out of a plane wave. At low frequency the static polarizability determines the forward wave, and causality turns this into a statement on the integral over all frequencies. A body absorbs at most what it takes out of the wave.
+
+The weight $x^{-4}$ of the new rule emphasizes low frequencies, and all multipoles share one budget, which the static polarizability sets. There are now two kinds of budget, one for each multipole and one that all multipoles share. In part~(ii) of the theorem, the multiplier $\mu_{\mathrm{P}}$ belongs to the shared one. The rule matters for small bodies and for thin ones, whose polarizability is small. For large round bodies it hardly changes the limit.
+
+\paragraph{The static polarizability.}
+In Theorem~\ref{thm:purcell}, the static electric and magnetic polarizability tensors $\balpha_e(0), \balpha_m(0) \in \R^{3\times 3}$ are defined in SI volume units ($\mathrm{m}^3$) via $\mathbf{p} = \varepsilon_0 \balpha_e(0)\bE_0$ and $\mathbf{m} = \balpha_m(0)\bH_0$. In this convention, a perfectly conducting (PEC) sphere of radius $R$ has $\balpha_e(0) = 4\pi R^3 \bI_3$ ($\Tr\balpha_e(0) = 12\pi R^3$) and $\balpha_m(0) = -2\pi R^3 \bI_3$; a uniform non-magnetic dielectric sphere of static relative permittivity $\varepsilon_s \ge 1$ has $\balpha_e(0) = 4\pi R^3 \frac{\varepsilon_s - 1}{\varepsilon_s + 2}\bI_3$ and $\balpha_m(0) = \mathbf{0}$; and a perfectly magnetically conducting (PMC) sphere has $\balpha_m(0) = 4\pi R^3 \bI_3$.
+
+\begin{theorem}[Sum rule and limit from the static polarizability]\label{thm:purcell}
+Let $\mathcal{B} \in \mathcal{P}(B_R)$ satisfy \textup{(H4)}, let $\balpha_e(0)$ and $\balpha_m(0)$ be its static polarizability tensors, and set $\Pi(\mathcal{B}) := \frac{1}{3R^3}\Tr(\balpha_e(0)+\balpha_m(0))$.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+\item \textbf{Sum rule for all multipoles together.} The emissivities satisfy
+\begin{equation}\label{eq:nl_purcell}
+\sum_{\ell=1}^{\infty}\sum_{m=-\ell}^{\ell}\sum_{p\in\{\mathrm{TM},\mathrm{TE}\}} \int_0^\infty \frac{1 - \sqrt{1 - e_{\ell,m,p}(x)}}{x^4}\,\dd x \le \frac{1}{2}\Pi(\mathcal{B}),
+\end{equation}
+and so do the absorptivities $a_{\ell,m,p}$. Moreover, $\frac{1}{2}\Pi(\mathcal{B}) \le 4\pi$, and if $\mathcal{B}$ is non-magnetic, then $\frac{1}{2}\Pi(\mathcal{B}) \le 2\pi$.
+\item \textbf{Combined limit.} With the constants $B_{\ell,p}$ of Theorem~\ref{thm:psi}, $\Prad(T) \le 4\pi R^2\sigma T^4\,\Psi_{\mathrm{unif}}(\xi;\Pi(\mathcal{B}))$, where
+\begin{equation}\label{eq:unif_dual}
+\Psi_{\mathrm{unif}}(\xi;\Pi) := \inf_{\mu_{\mathrm{P}} \ge 0}\left\{\frac{15}{2\pi^4\xi^4}\left[\frac{\mu_{\mathrm{P}}\Pi}{2} + \sum_{\ell=1}^{\infty}(2\ell+1)\Bigl(\widehat{I}_\ell(\xi,\mu_{\mathrm{P}};B_{\ell,\mathrm{TM}}) + \widehat{I}_\ell(\xi,\mu_{\mathrm{P}};B_{\ell,\mathrm{TE}})\Bigr)\right]\right\}
+\end{equation}
+and $\widehat{I}_\ell(\xi,\mu_{\mathrm{P}};B) := \sup_{0\le r\le 1}\{\int_0^\infty [w_\xi(1-r^2) - \mu_{\mathrm{P}} x^{-4}(1-r)]\,\dd x : \int_0^\infty |h_\ell^{(1)}|^2(1-r)\,\dd x \le B\}$.
+\item \textbf{Limit from the polarizability alone.} For every $T > 0$,
+\begin{equation}\label{eq:shape_t5}
+\Prad(T) \le \frac{M_5}{6\pi}\Tr\bigl(\balpha_e(0) + \balpha_m(0)\bigr)\frac{(\kB T)^5}{\hbar^4 c^3}.
+\end{equation}
+Let $\Psi_{\mathrm{unif}}^{\mathrm{gen}}(\xi)$ be $\Psi_{\mathrm{unif}}(\xi;8\pi)$ for general bodies, and $\Psi_{\mathrm{unif}}^{\mu=1}(\xi)$ be $\Psi_{\mathrm{unif}}(\xi;4\pi)$ for non-magnetic ones. As $\xi \to 0^+$, $\Psi_{\mathrm{unif}}^{\mathrm{gen}}(\xi) \sim \frac{60 M_5}{\pi^3}\xi \approx 41.0267\,\xi$ and $\Psi_{\mathrm{unif}}^{\mu=1}(\xi) \sim \frac{30 M_5}{\pi^3}\xi \approx 20.5134\,\xi$. For every $\xi$ and $\Pi$, $\Psi_{\mathrm{unif}}(\xi;\Pi) \le \Psi(\xi)$. As $\xi \to \infty$, both functions satisfy \eqref{eq:large_xi} and tend to $1$.
+\end{enumerate}
+\end{theorem}
+
+The number $\Psi_{\mathrm{unif}}(\xi;\Pi)$ is the largest value of $\Prad(T)/(4\pi R^2\sigma T^4)$ that the sum rules \eqref{eq:thm1} and \eqref{eq:nl_purcell} allow together, and for non-magnetic bodies also \eqref{eq:thm2}. For $\Pi > 0$ it belongs to the spectrum
+\begin{equation}\label{eq:unif_e}
+e_{\ell,p}^*(x) = \left[1 - \left(\frac{\lambda_{\ell,p}\,|h_\ell^{(1)}(x)|^2 + \mu_{\mathrm{P}}\,x^{-4}}{2 w_\xi(x)}\right)^2\right]_+,
+\end{equation}
+which is continuous and vanishes outside a bounded interval. The multipliers $\lambda_{\ell,p} \ge 0$ and $\mu_{\mathrm{P}} \ge 0$ satisfy complementary slackness. That is, a multiplier vanishes whenever its sum rule holds with strict inequality, which for small $\ell$ can happen to $\lambda_{\ell,p}$ when $\mu_{\mathrm{P}} > 0$. If $\Pi(\mathcal{B}) = 0$, then \eqref{eq:nl_purcell} forces $e_\alpha = 0$ almost everywhere, so the body does not radiate.
+
+The tensors $\balpha_e(0)$ and $\balpha_m(0)$ are the limits as $s \to 0^+$. They are finite for every body in $\mathcal{P}(B_R)$, and Theorem~\ref{thm:general} alone gives $\frac{1}{2}\Pi(\mathcal{B}) \le 4\pi$ (Appendix~\ref{app:purcell}). The body need not be symmetric or reciprocal, and it may have magnetoelectric coupling. For a non-magnetic body Theorem~\ref{thm:nonmag} gives $\balpha_m(0) \preceq \mathbf{0}$, and this makes the constant smaller by a factor of two.
+
+Part~(iii) is due to Purcell \cite{Purcell1969} for small non-magnetic grains. For bodies of any size and shape
+it follows from the sum rule of Sohl, Gustafsson and Kristensson \cite{Sohl2007}, because a body absorbs at most what it removes from
+the incident wave. The square root in part~(i) and the combination with Theorem~\ref{thm:general} in part~(ii) are new. The proof is in Appendix~\ref{app:purcell}.
+
+\begin{corollary}[Dielectric bodies and thin films]\label{cor:thinfilm}
+Let $\mathcal{B} \in \mathcal{P}(B_R)$ be a non-magnetic body of volume $V$ that satisfies \textup{(H4)}. Let $s\beps(s)$ be positive-real on $\Cp$, and let the static permittivity $\beps(0^+) := \lim_{s\to 0^+}\beps(s)$ be finite, with $\bI \preceq \beps(0^+) \preceq \varepsilon_s \bI$ for a number $\varepsilon_s \ge 1$. Then
+\begin{equation}\label{eq:thinfilm_bound}
+\Prad(T) \le \frac{M_5}{6\pi}\,V(\varepsilon_s - 1)\bigl(2 + \varepsilon_s^{-1}\bigr)\frac{(\kB T)^5}{\hbar^4 c^3}.
+\end{equation}
+If $\mathcal{B}$ is a film, a membrane or a ribbon of uniform thickness $t$, and each of its two faces has the area $A_{\mathrm{face}}$, then
+\begin{equation}\label{eq:thinfilm_ratio}
+\frac{\Prad(T)}{2 A_{\mathrm{face}}\sigma T^4} \le \frac{5 M_5}{\pi^3}(\varepsilon_s - 1)\bigl(2 + \varepsilon_s^{-1}\bigr)\frac{t}{\lambda_T},
+\qquad
+\frac{5 M_5}{\pi^3} \approx 3.418894.
+\end{equation}
+\end{corollary}
+
+The second bound compares the body with two black faces, and it does not depend on the shape of the faces. The corollary holds for example for every structure made of a homogeneous isotropic dielectric, whatever its shape and topology. It does not cover conductors, where $\beps(s)$ has a pole $\boldsymbol{\sigma}/s$, or media with a lossless Hall response $\mathbf{C}/s$, because $\beps(0^+)$ is then not finite. When it is finite, it is real and symmetric, since $s\beps(s)$ is positive-real, and the comparison with $\varepsilon_s\bI$ makes sense.
+
+\begin{proof}
+Because $\mu \equiv \mu_0$ implies $\balpha_m(0) \preceq \mathbf{0}$, and $\beps(0^+) \preceq \varepsilon_s\bI$ implies $\balpha_e(\beps(0^+)) \preceq \balpha_e(\varepsilon_s\bI)$ by the variational principle of electrostatics \cite{Sohl2007}, the trace inequality of Hashin, Shtrikman and Lipton for arbitrary shapes \cite{Sohl2007,Lipton1993} yields $\Tr(\balpha_e(0) + \balpha_m(0)) \le \Tr\balpha_e(\varepsilon_s\bI) \le V(\varepsilon_s - 1)(2 + \varepsilon_s^{-1})$. Substituting into \eqref{eq:shape_t5} yields \eqref{eq:thinfilm_bound}, and dividing by $2 A_{\mathrm{face}}\sigma T^4 = \frac{\pi^2}{30}A_{\mathrm{face}}\frac{(\kB T)^4}{\hbar^3 c^2}$ with $V = t A_{\mathrm{face}}$ yields \eqref{eq:thinfilm_ratio}.
+\end{proof}
+
+\section{Conductance, Entropy Production, and Two Bodies}\label{sec:twobody}
+
+Experiments often measure how a heat flow changes with temperature, or the heat exchanged between two bodies, rather than the total power of one body. The same sum rules limit these quantities. We treat a body in a heat bath first. For two distant bodies the heat exchange contains, at each frequency, the emissivity of one body times the absorptivity of the other, whereas each sum rule limits only one of the two factors. We separate the factors with the Cauchy--Schwarz inequality, and we do not claim that the resulting limit is sharp.
+
+\paragraph{A body in a heat bath.}
+Let $\mathcal{B} \in \mathcal{P}(B_R)$ be at temperature $T_1 > 0$ in an equilibrium blackbody bath at temperature $T_2 > 0$, and let $\Pnet(T_1,T_2)$ be the net heat flow out of the body. The rate of entropy production is $\dot{\Sigma}_{\mathrm{rad}}(T_1,T_2) := \Pnet(T_1,T_2)\,(T_2^{-1} - T_1^{-1})$, and the radiative conductance is
+\[
+\Grad(R,T) := \left.\frac{\partial\Pnet}{\partial T_1}\right|_{T_1=T_2=T}.
+\]
+The arguments of Theorems~\ref{thm:psi} and~\ref{thm:purcell} limit the net flow and the conductance as well, with another weight in place of $w_\xi$. For $T_1 > T_2$ we set
+\[
+\Pnet^{\max}(R,T_1,T_2) := \frac{\hbar c^2}{2\pi R^2}\sum_{\ell=1}^\infty (2\ell+1)\Bigl(I_\ell^{(1,2)}(B_{\ell,\mathrm{TM}}) + I_\ell^{(1,2)}(B_{\ell,\mathrm{TE}})\Bigr),
+\]
+where $I_\ell^{(1,2)}$ is the maximum $I_\ell$ of Theorem~\ref{thm:psi} with the positive weight $w_{\xi_1}(x) - w_{\xi_2}(x)$, and $\xi_j := R\kB T_j/(\hbar c)$. For the conductance the weight is $w_\xi^{(G)}(x) := (x/\xi)^2\ee^{x/\xi}/(\ee^{x/\xi}-1)^2$, and we set
+\[
+\Psi_G(\xi) := \frac{15}{8\pi^4 \xi^3}\sum_{\ell=1}^\infty (2\ell+1)\Bigl(I_\ell^{(G)}(\xi; B_{\ell,\mathrm{TM}}) + I_\ell^{(G)}(\xi; B_{\ell,\mathrm{TE}})\Bigr),
+\]
+where $I_\ell^{(G)}$ is the maximum $I_\ell$ of Theorem~\ref{thm:psi} with this weight. Under the hypotheses of Theorem~\ref{thm:purcell} we may add the term with $\mu_{\mathrm{P}}$ to both sums as in \eqref{eq:unif_dual}, which can only lower the limits.
+
+\paragraph{Two distant bodies.}
+Let $\mathcal{B}_1 \in \mathcal{P}(B_{R_1})$ be at temperature $T_1 > 0$, and let $\mathcal{B}_2 \in \mathcal{P}(B_{R_2})$ be at temperature $T_2$ with $0 \le T_2 < T_1$. The distance $d$ between their centers is large compared with $R_1 + R_2$ and with $\lambda_{T_1}$. To leading order, the heat exchange is then given by the far field and by single scattering \cite{Kruger2012}. This leading term is the quantity that we bound. We average it over the rotations and reflections of each body, that is, over $O(3)$, and obtain
+\begin{equation}\label{eq:Q12_ff}
+\bigl\langle\dot{Q}_{1\to 2}^{\mathrm{FF}}(T_1,T_2)\bigr\rangle_{\mathrm{orient}} := \frac{1}{8 d^2}\int_0^\infty \frac{\dd\omega}{2\pi}\,\frac{\Theta(\omega,T_1) - \Theta(\omega,T_2)}{k^2}\,E_1(kR_1)\,A_2(kR_2),
+\end{equation}
+where $E_1 := \sum_\alpha e_{1,\alpha}$ and $A_2 := \sum_\beta a_{2,\beta}$. This is the net heat flow from the first body to the second. An average over rotations alone gives the same net flow if one of the two bodies emits both helicities equally and also absorbs them equally, as every achiral body does. For \eqref{eq:Q12_ff} itself it is enough that the first body emits them equally or that the second one absorbs them equally (Appendix~\ref{app:twobody}). Two black spheres would exchange $\dot{Q}_{1\to 2}^{\mathrm{BB,FF}} := \pi R_1^2 R_2^2 \sigma\,(T_1^4 - T_2^4)/d^2$.
+
+The estimate counts the low multipoles and uses the sum rules for the high ones. To separate the two factors $E_1$ and $A_2$, we choose for each body a cutoff $L_j(k) \in \{0,1,2,\dots\}$. Multipoles with $\ell \le L_j(k)$ may be completely black at the wavenumber $k$, and there are $2L_j(L_j+2)$ of them. Multipoles with $\ell > L_j(k)$ are limited by their sum rules. With the measure ${\dd\rho(\omega) := \frac{\dd\omega}{2\pi}\frac{\Theta(\omega,T_1)-\Theta(\omega,T_2)}{k^2}}$ on frequencies, the two groups give the two terms of
+\begin{align*}
+\mathcal{J}_j^{1/2} := {}& \left(\int_0^\infty \bigl[2 L_j(k)(L_j(k)+2)\bigr]^2\,\dd\rho(\omega)\right)^{1/2} \\
+&+ \sum_{\ell=1}^\infty \sum_{p\in\{\mathrm{TM},\mathrm{TE}\}}(2\ell+1)\left(\sup_{e_{\ell,p}}\int_{\{\ell > L_j(k)\}} e_{\ell,p}(kR_j)\,\dd\rho(\omega)\right)^{1/2}.
+\end{align*}
+The supremum is taken over all measurable spectra with values in $[0,1]$ that satisfy \eqref{eq:thm1}, and \eqref{eq:thm2} for the TE multipoles of a non-magnetic body. We write $\tilde{\xi}_j := R_j\kB T_1/(\hbar c)$, and $\tilde{\xi}_{\min}$ and $\tilde{\xi}_{\max}$ for the smaller and the larger of $\tilde{\xi}_1$ and $\tilde{\xi}_2$.
+
+\begin{theorem}[Heat bath and two distant bodies]\label{thm:twobody}
+In the notation of the last two paragraphs, the following holds.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+\item \textbf{One body in a heat bath.} If $T_1 > T_2$, then $\Pnet(T_1,T_2) \le \Pnet^{\max}(R,T_1,T_2)$. If $T_1 < T_2$, then $|\Pnet(T_1,T_2)| \le \Pnet^{\max}(R,T_2,T_1)$. The rate $\dot{\Sigma}_{\mathrm{rad}}$ is at most the same bound times $|T_2^{-1}-T_1^{-1}|$, and for $T_1 = T_2$ both quantities vanish. The conductance satisfies
+\begin{equation}\label{eq:Grad}
+\Grad(R,T) \le 16\pi R^2 \sigma T^3\,\Psi_G(\xi), \qquad \xi = \frac{R\kB T}{\hbar c},
+\end{equation}
+where $\Psi_G(\xi) = O(\xi)$ as $\xi \to 0^+$ and $\Psi_G(\xi) \to 1$ as $\xi \to \infty$.
+\item \textbf{Two distant bodies.} For all measurable cutoffs $L_1$, $L_2$ with $L_j(L_j+2) \in L^2((0,\infty),\dd\rho)$,
+\begin{equation}\label{eq:Q12_bound}
+\bigl\langle\dot{Q}_{1\to 2}^{\mathrm{FF}}(T_1,T_2)\bigr\rangle_{\mathrm{orient}} \le \frac{1}{8 d^2}\,\mathcal{J}_1^{1/2}\,\mathcal{J}_2^{1/2} < \infty.
+\end{equation}
+For large bodies, the choice $L_j(k) = \lfloor k R_j\rfloor$ gives
+\[
+\frac{\langle\dot{Q}_{1\to 2}^{\mathrm{FF}}\rangle_{\mathrm{orient}}}{\dot{Q}_{1\to 2}^{\mathrm{BB,FF}}} \le 1 + O\!\left(\tilde{\xi}_{\min}^{-1/3}(\ln\tilde{\xi}_{\min})^{1/3}\right) \to 1 \qquad (\tilde{\xi}_{\min} \to \infty).
+\]
+For small bodies, the choice $L_j \equiv 0$ gives, with $M_4' := \max_{u>0} u^4\ee^u/(\ee^u-1)^2 \approx 4.881032$,
+\[
+\bigl\langle\dot{Q}_{1\to 2}^{\mathrm{FF}}\bigr\rangle_{\mathrm{orient}} \le \frac{3 M_4'}{2 d^2}(R_1 R_2)^{3/2}\,\frac{\kB^3(T_1^3-T_2^3)}{\hbar^2 c}\,\bigl(1 + O(\tilde{\xi}_{\max})\bigr) \qquad (\tilde{\xi}_{\max} \to 0).
+\]
+\end{enumerate}
+\end{theorem}
+
+For two small bodies of equal radius and a cold receiver, part~(ii) allows about $12.4/\xi$ times the exchange of two
+black spheres (Section~\ref{sec:num_airy_thm5}). The proof is in Appendix~\ref{app:twobody}, which also lists the constants for small sizes.
+
+\section{Computed Limits and Comparison with Data}\label{sec:numerics}
+
+In this section we compute the limits and compare them with explicit passive loads and with published data.
+Appendix~\ref{app:numerics} describes the computations and gives further numbers. The limits in
+Table~\ref{tab:realizability} are rounded upward and critical sizes downward. Other values are rounded to the nearest digit.
+
+\subsection{The Five Limits}\label{sec:num_curves}
+
+Table~\ref{tab:landmarks} lists the five limits, and Figure~\ref{fig:universal} in Appendix~\ref{app:numerics} shows them for all sizes. The
+limits of Theorem~\ref{thm:psi} are $\Psi_{\mathrm{gen}}$ in the general class and $\Psi_{\mu=1}$ in the non-magnetic class. Those of
+Theorem~\ref{thm:purcell} are $\Psi_{\mathrm{unif}}^{\mathrm{gen}}$ and $\Psi_{\mathrm{unif}}^{\mu=1}$.
+
+Every property of the body that we use can lower the limit. The square root in Theorem~\ref{thm:general}, which accounts for the reradiated power, lowers the maximum by $22.4\%$. For non-magnetic bodies the maximum is another $28\%$ lower. The condition that no signal
+travels faster than light matters mostly for small bodies. It lowers the general maximum by only $8\%$, but the slope at small $\xi$ by a third. For non-magnetic bodies it halves the
+slope, and the maximum is then $38\%$ below the general one.
+
+A small body stays below the black sphere around it, whatever its inner structure and however sharp its resonances are. At $300\,\mathrm{K}$
+this holds for every passive body with a radius up to $125\,\mathrm{nm}$. If no signal in the body travels faster than light, it holds up to
+$189\,\mathrm{nm}$, and for such non-magnetic bodies up to $388\,\mathrm{nm}$. Purcell's line \cite{Purcell1969} reaches $1$ at $372\,\mathrm{nm}$. For non-magnetic bodies the combined limit
+of Theorem~\ref{thm:purcell} never lies above this line, and it stays bounded for large bodies.
+
+The limits of Theorem~\ref{thm:purcell} in Table~\ref{tab:landmarks} use the largest static polarizability that a body in the sphere can
+have. With this value the second sum rule matters for small bodies only. For $\xi \ge 1$ it no longer changes the limit of the general class,
+and for $\xi \ge 5$ it changes the limit of the non-magnetic class by less than $10^{-4}$.
+
+\subsection{How Closely the Limits Are Approached}\label{sec:num_sharpness}
+
+We first look at the sum rules one by one. Simple examples nearly reach their limits. A resistive load, a non-magnetic Ohmic sphere and a non-magnetic Drude
+sphere reach more than $99\%$ of the limits in Theorems~\ref{thm:general}, \ref{thm:nonmag} and~\ref{thm:purcell}(i)
+(Appendix~\ref{app:numerics}).
+
+The total power is a harder test, because one load has to serve many multipoles over the whole thermal spectrum. We optimized two families
+at the ten sizes of Table~\ref{tab:realizability}. Ideal loads with four poles reach $88.1\%$ of the general limit and $89.0\%$ of the
+non-magnetic one at $\xi=0.16$. They do not have to satisfy (H4), and at small $\xi$ they
+exceed $\Psi_{\mathrm{unif}}$. Homogeneous spheres with five Lorentz oscillators and a conductivity satisfy (H4), and they stay below
+$\Psi_{\mathrm{unif}}$. Their largest values are $2.7568$ when both $\varepsilon$ and $\mu$ vary and $1.6912$ when only $\varepsilon$ does. In
+both families the fraction is largest for small bodies, where a single dipole resonance dominates. Figure~\ref{fig:saturation} shows the
+spectra that an optimal load would need.
+
+\begin{table}[htbp]
+\centering
+\caption{The limits at ten sizes, rounded upward, and the best values that we found. The loads are ideal passive loads with four poles, which satisfy (H1)--(H3). The spheres are homogeneous, with five oscillators and a conductivity, and satisfy (H1)--(H4).}
+\label{tab:realizability}
+\small
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+$\xi$ & $\Psi_{\mathrm{gen}}$ & load & $\Psi_{\mathrm{unif}}^{\mathrm{gen}}$ & sphere ($\varepsilon,\mu$) & $\Psi_{\mu=1}$ & load ($\mu=1$) & $\Psi_{\mathrm{unif}}^{\mu=1}$ & sphere ($\mu=1$) \\
+\midrule
+$0.01$ & $0.6120$ & $0.6002$ & $0.4092$ & $0.3469$ & $0.4082$ & $0.4007$ & $0.2048$ & $0.1740$ \\
+$0.02$ & $1.2037$ & $1.1884$ & $0.8119$ & $0.7394$ & $0.8040$ & $0.7945$ & $0.4076$ & $0.3731$ \\
+$0.05$ & $2.7034$ & $2.5850$ & $1.9219$ & $1.6983$ & $1.8219$ & $1.7512$ & $0.9844$ & $0.8938$ \\
+$0.10$ & $4.0359$ & $3.6582$ & $3.2300$ & $2.5431$ & $2.7875$ & $2.5529$ & $1.7612$ & $1.4243$ \\
+$0.16$ & $4.3890$ & $3.8649$ & $3.9070$ & $2.7568$ & $3.1317$ & $2.7878$ & $2.3341$ & $1.6487$ \\
+$0.25$ & $4.1557$ & $3.6271$ & $3.9828$ & $2.6488$ & $3.0914$ & $2.7171$ & $2.6643$ & $1.6912$ \\
+$0.50$ & $3.2975$ & $2.8892$ & $3.2864$ & $2.2616$ & $2.6335$ & $2.3022$ & $2.5479$ & $1.5864$ \\
+$1.00$ & $2.4980$ & $2.2043$ & $2.4980$ & $1.7845$ & $2.1209$ & $1.8405$ & $2.1097$ & $1.4747$ \\
+$2.00$ & $1.9480$ & $1.7289$ & $1.9480$ & $1.4349$ & $1.7314$ & $1.4764$ & $1.7301$ & $1.3214$ \\
+$5.00$ & $1.5190$ & $1.3562$ & $1.5190$ & $1.1935$ & $1.4084$ & $1.1647$ & $1.4083$ & $1.1680$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Dust Grains, Laboratory Materials, and Nanostructures}\label{sec:num_real}
+We now compare the limits with published data, first for spheres and then for thin bodies.
+
+\paragraph{Dust grains.}
+Draine and Lee \cite{Draine1984} and Laor and Draine \cite{Laor1993} modeled the permittivity of interstellar grains over practically the whole
+thermal spectrum. The emission computed from these models is tabulated for spheres of silicate, graphite and silicon carbide, with radii $a$
+from $1\,\mathrm{nm}$ to $10\,\mu\mathrm{m}$ and temperatures from $10\,\mathrm{K}$ to $1259\,\mathrm{K}$. All values lie below the non-magnetic
+limit of Theorem~\ref{thm:purcell} (Figure~\ref{fig:real}(a)). The largest ratio is $\Prad/(4\pi a^2\sigma T^4) = 1.4721$, for a silicate grain of
+radius $a = 7.0\,\mu\mathrm{m}$ at $199.5\,\mathrm{K}$. This grain emits more than a black sphere of its size and reaches $60.6\%$ of the limit. The
+closest approach to the limit is $75.2\%$, for a silicate grain with $a = 10\,\mu\mathrm{m}$ at $1259\,\mathrm{K}$.
+
+\paragraph{Laboratory materials.}
+We computed the emission of spheres with radii from $0.05\,\mu\mathrm{m}$ to $20\,\mu\mathrm{m}$ at $300\,\mathrm{K}$ and $1000\,\mathrm{K}$ from published
+optical constants of silicon dioxide, silicon nitride, silicon carbide, tungsten, silver and gold
+\cite{Kischkat2012,Kitamura2007,Popova1972,Spitzer1959,Ordal1988,Rakic1998,Ordal1987}. For some of these materials the data cover only a part of
+the thermal spectrum, and at $1000\,\mathrm{K}$ we use constants measured at room temperature, so most of these values are estimates. All computed
+values lie below the limit (Figure~\ref{fig:real}(b)), and silicon dioxide comes closest. At $300\,\mathrm{K}$ a silicon dioxide sphere with
+$R = 10\,\mu\mathrm{m}$ emits $0.9491$ times the power of a black sphere, and one with $R = 20\,\mu\mathrm{m}$ reaches $56.9\%$ of the limit. The
+metals stay below $0.1$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_real_materials_experiments.pdf}
+\caption{Computed emission of spheres and two limits for non-magnetic bodies: $\Psi_{\mu=1}(\xi)$ of Theorem~\ref{thm:psi}, and $\Psi_{\mathrm{unif}}^{\mu=1}(\xi)$ of Theorem~\ref{thm:purcell} for both conditions, non-magnetic and no signal faster than light. (a)~Tabulated values for models of interstellar dust grains \cite{Draine1984,Laor1993}. (b)~Spheres at $T = 300\,\mathrm{K}$, computed from published optical constants (Table~\ref{tab:real}).}
+\label{fig:real}
+\end{figure}
+
+\paragraph{Membranes and ribbons.}
+Thompson et al.\ \cite{Thompson2018} measured the far-field heat transfer between planar membranes with dimensions below the wavelength and found
+that it exceeds the blackbody limit by more than two orders of magnitude. Fern{\'a}ndez-Hurtado et al.\ \cite{FernandezHurtado2018} computed
+enhancements of this kind for pairs of small bodies of $\mathrm{SiO}_2$ and SiN. They stress that the bodies themselves are not super-Planckian
+emitters, and they explain the enhancement by the strongly directional emission. Both results concern the exchange between two bodies. The total
+power of one body is a different quantity, and Corollary~\ref{cor:thinfilm} limits it. For a silicon nitride film of thickness $486\,\mathrm{nm}$
+with static permittivity $7.5$ at $300\,\mathrm{K}$, for example, it is at most $3.02$ times the power of two black faces.
+
+Shin et al.\ \cite{Shin2019} measured the emission of single suspended $\mathrm{SiO}_2$ ribbons of thickness $100\,\mathrm{nm}$. They report an
+emissivity up to $8.5$ times the value computed for a film of the same thickness, and they note that this is not super-Planckian emission.
+Their ribbon is attached to metal electrodes, its temperature varies along its length, and the emissivity is the fitted parameter of a model
+for the heat loss. Our bound holds for an isolated body at one temperature and does not apply directly to this experiment. At
+$150\,\mathrm{K}$ the emissivity of their ribbon of width $6.28\,\mu\mathrm{m}$ is $0.35$. Their method measures how the power changes with
+temperature, and for this quantity Corollary~\ref{cor:thinfilm} and Theorem~\ref{thm:twobody}(i) give the bound $0.201$ (Appendix~\ref{app:numerics}),
+if the static permittivity is at most $3.9$. The measured value is larger, and we do not know what causes the difference.
+
+\subsection{Large Bodies, Conductance, and Two Bodies}\label{sec:num_airy_thm5}
+
+For large bodies $\Psi(\xi)$ approaches $1$ slowly. At $\xi = 500$ the general limit is still $1.0295$ and the non-magnetic one $1.0239$. The ratio of
+$\Psi_{\mathrm{gen}}(\xi)-1$ to $\xi^{-2/3}(\ln\xi)^{2/3}$ falls from $0.885$ at $\xi=10$ to $0.549$ at $\xi=500$, while its limit is
+$C_{\mathrm{Airy}} \approx 0.3092$.
+
+The conductance limit $\Psi_G$ of Theorem~\ref{thm:twobody}(i) has the maximum $4.7246$ at $\xi = 0.1200$ for general passive bodies and $3.3861$ at
+$\xi = 0.1371$ for non-magnetic ones. For two distant bodies of equal radius and a cold receiver, Theorem~\ref{thm:twobody}(ii) allows about
+$12.4/\xi$ times the exchange of two black spheres when $\xi$ is small, and about $7.7/\xi$ times when both bodies are non-magnetic. For larger
+bodies the ratio decreases toward $1$, and at $\xi = 20$ it is at most $4.82$ and $4.48$, respectively (Figure~\ref{fig:airy_thm5} in
+Appendix~\ref{app:numerics}).
+
+\section{Discussion}\label{sec:scope}
+
+Passivity at each single frequency does not limit the thermal emission of a finite body. Passivity and causality together do. At a
+single frequency $\omega_0$ the
+emissivity $e_\alpha(\omega_0)$ can still be $1$ in arbitrarily many multipoles when the losses are very small, in agreement with
+\cite{Maslovski2014,Biehs2016}. Theorem~\ref{thm:general} shows what such a resonance costs. If it lies at $x_0 = \omega_0R/c$ in a
+multipole of high degree $\ell$, then its bandwidth shrinks at least as fast as $|h_\ell^{(1)}(x_0)|^{-2}$, and for this reason the
+power integrated over all frequencies stays finite.
+
+The limit refers to the area $4\pi R^2$ of the enclosing sphere rather than the surface area of the body. For a roughly round body the
+two are comparable, whereas for a thin membrane or a ribbon they differ widely. There Theorem~\ref{thm:purcell} and
+Corollary~\ref{cor:thinfilm} say more, because they use the volume and the static polarizability. The enhancement by more than a factor
+of $100$ that Thompson et al.\ \cite{Thompson2018} measured between two thin membranes is stated relative to the blackbody limit for
+the exchange between the membranes, not relative to $4\pi R^2\sigma T^4$. It does not contradict Theorem~\ref{thm:psi}.
+
+Our results hold for linear, time-invariant, passive and causal bodies in vacuum. Emitters that are pumped, nonlinear or modulated in
+time are not covered. The two-body limit of Theorem~\ref{thm:twobody}(ii) holds in the far field, for single scattering and for
+averages over rotations and reflections. At distances of the order of $\lambda_T$ or less, evanescent waves carry additional heat
+\cite{Biehs2021}. We have assumed a uniform temperature. For spatially local passive media inside $B_R$ in local thermal equilibrium
+with a temperature $T(\br) \le T_{\max}$, the emitted power grows if we raise the temperature
+of the sources and keep the material parameters as they are, and therefore
+$\Prad[T(\cdot)] \le \Prad[T_{\max}] \le 4\pi R^2\sigma T_{\max}^4\,\Psi(R\kB T_{\max}/(\hbar c))$.
+
+Four questions remain open.
+
+\begin{openquestion}[The true maximum]\label{oq:sharp}
+How close to $\Psi_{\max}^{\mathrm{gen}}$ and $\Psi_{\max}^{\mu=1}$ does the supremum of $\Prad(T)/(4\pi R^2\sigma T^4)$ come, taken
+over all passive loads on the sphere that satisfy (H1)--(H3)? How close to $\Psi_{\mathrm{unif},\max}^{\mathrm{gen}}$ and
+$\Psi_{\mathrm{unif},\max}^{\mu=1}$ does it come for bodies that also satisfy (H4)?
+\end{openquestion}
+
+The loads of Table~\ref{tab:realizability} reach $88.1\%$ of the general limit and $89.0\%$ of the non-magnetic one. Two facts
+suggest that the limits themselves can be improved. First, the optimal spectrum \eqref{eq:opt_e} vanishes outside a bounded interval,
+whereas the emissivity of a load given by a rational function cannot vanish on an interval unless it vanishes identically. Second,
+Bernland, Gustafsson and Nordebo \cite{Bernland2011b} proved an independent sum rule for $\ln|S_{\alpha\alpha}|$ (see also \cite{Han2026}), which gives
+\[
+\int_0^\infty \frac{-\tfrac12\ln\bigl(1-e_\alpha(x)\bigr)}{x^2}\,\dd x \le \pi .
+\]
+For $\ell=1$ the optimal spectrum of Theorem~\ref{thm:psi} satisfies this inequality at $\xi=0.16$, where the integral is $0.33\pi$,
+and at $\xi=0.5$, where it is $0.90\pi$. It violates the inequality at $\xi=1$ with $1.24\pi$ and at $\xi=20$ with $1.84\pi$. The two
+sum rules together therefore give a smaller limit at these two sizes, and we expect the same for all larger bodies.
+
+\begin{openquestion}[Bodies that are not round]\label{oq:nonsph}
+Is there a sum rule for each mode in spheroidal coordinates, or on the boundary of a general convex body, that leads to a limit with
+the surface area $A$ of the body in place of $4\pi R^2$?
+\end{openquestion}
+
+For slender bodies we only use the static polarizability, which is a property of the dipole. A sum rule of this kind would also give
+the Stefan--Boltzmann law $\sigma A T^4$ for large bodies of any convex shape.
+
+\begin{openquestion}[TM multipoles of non-magnetic bodies]\label{oq:tm}
+What is the best constant in place of $\pi/\ell$ for the TM multipoles of a non-magnetic body?
+\end{openquestion}
+
+It is larger than the constant $\pi/(2\ell+1)$ of the TE multipoles (Remark~\ref{rem:diamag}). For a uniform non-magnetic sphere with
+$\varepsilon(s) = 1+\sigma/s$, the first integral in \eqref{eq:thm1} tends to $\pi/\ell - \pi/(2\ell+1)$ as $\sigma\to0^+$, which is larger
+by the factor $(\ell+1)/\ell$.
+
+\begin{openquestion}[Two bodies in the near field]\label{oq:nf}
+Let two bodies lie in disjoint balls $B_{R_1}$ and $B_{R_2}$ whose centers are a distance $d > R_1+R_2$ apart. Do causality and
+passivity limit the total heat exchange between them, independently of their materials, even when the gap $d-R_1-R_2$ is small?
+\end{openquestion}
+
+For two bodies on the two sides of a plane, Zhang, Monticone and Miller \cite{Zhang2023} proved a limit of this kind per unit area.
+
+\appendix
+
+\section{Proofs of the Sum Rules for Multipoles}\label{app:general}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+We now treat a general body, which may couple the multipoles.
+
+\textbf{Step 1 (The wave impedance of the exterior).}
+Expand the normalized tangential fields $\eta_0^{-1/2}\bE_{\mathrm{tan}}$ and $\eta_0^{1/2}(\hatr \times \bH_{\mathrm{tan}})$ on $\partial B_R$ in real-orthonormal vector spherical harmonics, partitioning indices into TM modes ($A$) and TE modes ($B$). For each $\ell \ge 1$, define the normalized outgoing TM spherical wave impedance \cite{Chu1948}
+\begin{equation}\label{eq:ZTM}
+Z_\ell^{\mathrm{TM}}(s) := -\frac{\frac{\dd}{\dd s}[\Hhat_\ell^{(1)}(\ii s)]}{\Hhat_\ell^{(1)}(\ii s)}, \qquad s \in \Cp.
+\end{equation}
+Since $\Hhat_\ell^{(1)}(\ii s) = (-\ii)^{\ell+1}\ee^{-s} P_\ell(1/s)$ where $P_\ell(z) = \sum_{k=0}^\ell \frac{(\ell+k)!}{2^k k!(\ell-k)!}z^k$ is the Bessel polynomial of degree $\ell$, and the zeros of $P_\ell(1/s)$ lie strictly in $\RePart s < 0$ \cite{Grosswald1978}, $Z_\ell^{\mathrm{TM}}(s)$ is a real-rational function holomorphic on $\Cp \cup (\ii\R\setminus\{0\})$ satisfying $Z_\ell^{\mathrm{TM}}(s^*) = Z_\ell^{\mathrm{TM}}(s)^*$. On the imaginary axis $s = -\ii x$ ($x > 0$), $Z_\ell^{\mathrm{TM}}(-\ii x) = -\ii (\Hhat_\ell^{(1)})'(x)/\Hhat_\ell^{(1)}(x)$, so \eqref{eq:wronskian} gives
+\begin{equation}\label{eq:Rext}
+R_{\mathrm{ext},\ell}(x) := \RePart Z_\ell^{\mathrm{TM}}(-\ii x) = \frac{1}{x^2 |h_\ell^{(1)}(x)|^2} > 0.
+\end{equation}
+Moreover, $Z_\ell^{\mathrm{TM}}(s) \to 1$ as $|s| \to \infty$ in $\overline{\Cp}$ and $Z_\ell^{\mathrm{TM}}(s) = \frac{\ell}{s} + O(s)$ as $s \to 0^+$. Because $Z_\ell^{\mathrm{TM}}(s) - \ell/s$ is bounded and holomorphic on all of $\overline{\Cp}$ with nonnegative real part $R_{\mathrm{ext},\ell}(x) \ge 0$ on $\ii\R$ and limit $1$ at $\infty$, the harmonic minimum principle gives $\RePart(Z_\ell^{\mathrm{TM}}(s) - \ell/s) > 0$ and hence $\RePart Z_\ell^{\mathrm{TM}}(s) > \RePart(\ell/s) > 0$ for all $s \in \Cp$. By the duality of the vacuum Maxwell equations ($\bE \mapsto \eta_0 \bH$, $\eta_0 \bH \mapsto -\bE$), the outgoing TE spherical wave admittance equals $Y_\ell^{\mathrm{TE}}(s) = Z_\ell^{\mathrm{TM}}(s)$.
+
+\textbf{Step 2 (One pair of variables for both polarizations).}
+Work directly on the full infinite-dimensional Hilbert space $\mathcal{H} := L^2_{\mathrm{tan}}(\partial B_R) \cong \ell^2(\mathcal{M})$ of amplitudes of tangential vector spherical harmonics. Let $\bv = (\bv_A, \bv_B)^T$ denote modal tangential electric amplitudes and $\bi_L = (\bi_{L,A}, \bi_{L,B})^T$ inward modal tangential magnetic amplitudes on $\partial B_R$, oriented so inward complex Poynting power into $B_R$ is $\frac{1}{2}\langle \bv, \bi_L\rangle$. Define the hybrid port vectors
+\begin{equation}\label{eq:hybrid}
+\bu_{\mathrm{in}} := \begin{pmatrix} \bv_A \\ \bi_{L,B} \end{pmatrix}, \qquad \bj := \begin{pmatrix} \bi_{L,A} \\ \bv_B \end{pmatrix}.
+\end{equation}
+Since $\RePart\langle \bi_{L,B}, \bv_B\rangle = \RePart\langle \bv_B, \bi_{L,B}\rangle$, we have $\RePart\langle \bu_{\mathrm{in}}, \bj\rangle = \RePart\langle \bv, \bi_L\rangle$ and
+\[
+\int_0^\tau \langle \bu_{\mathrm{in}}(t), \bj(t)\rangle\,\dd t = \int_0^\tau \langle \bv(t), \bi_L(t)\rangle\,\dd t \ge 0 \qquad \forall \tau > 0
+\]
+by (H2).
+
+\textbf{Step 3 (The reflection operator).}
+To include singular loads (such as perfect electric or magnetic conductors, or lossless cavities, where an immittance operator need not exist), define unit-normalized hybrid waves $\mathbf{c}_+ := \frac{1}{\sqrt{2}}(\bj + \bu_{\mathrm{in}})$ and $\mathbf{c}_- := \frac{1}{\sqrt{2}}(\bj - \bu_{\mathrm{in}})$ on $\mathcal{H}$. Then $\int_0^\tau (\|\mathbf{c}_+(t)\|^2 - \|\mathbf{c}_-(t)\|^2)\,\dd t = 2\int_0^\tau \langle \bu_{\mathrm{in}}(t), \bj(t)\rangle\,\dd t \ge 0$ for all $\tau > 0$. The excitation in (H2) is $\mathbf{c}_+ \in L^2((0,\infty);\mathcal{H})$. This choice also covers a perfect conductor, on which the tangential electric field cannot be prescribed. For $\tau \to \infty$ the inequality shows that $\mathbf{c}_+ \mapsto \mathbf{c}_-$ is a contraction on $L^2((0,\infty);\mathcal{H})$, and for finite $\tau$ it shows that $\mathbf{c}_-$ is determined by $\mathbf{c}_+$ and that the map is causal. The map commutes with time shifts, because the body is time-invariant. By the theorem of Four{\`e}s and Segal \cite{Foures1955}, which holds for every Hilbert space and does not need reciprocity (see also \cite{Seifert2022}, and \cite{Youla1959,Wohlers1965} for networks), $\mathbf{c}_-(s) = \bGamma_L(s)\mathbf{c}_+(s)$ with a bounded holomorphic function $\bGamma_L$. Its norm is at most $1$, because for every $\kappa > 0$
+\[
+\int_0^\infty \ee^{-2\kappa t}\bigl(\|\mathbf{c}_+(t)\|^2 - \|\mathbf{c}_-(t)\|^2\bigr)\,\dd t = 2\kappa\int_0^\infty \ee^{-2\kappa\tau}\int_0^\tau \bigl(\|\mathbf{c}_+(t)\|^2 - \|\mathbf{c}_-(t)\|^2\bigr)\,\dd t\,\dd\tau \ge 0,
+\]
+so that the map is also a contraction in the norm that belongs to the line $\RePart s = \kappa$. We thus have a holomorphic operator-valued contraction $\bGamma_L : \Cp \to \mathcal{B}(\mathcal{H})$ satisfying $\bGamma_L(s^*) = \bGamma_L(s)^*$ and $\|\bGamma_L(s)\| \le 1$ on $\Cp$. Equivalently, for every boundary pair $(\bu_{\mathrm{in}}(s), \bj(s)) \in \mathcal{H}\times\mathcal{H}$ of $\mathcal{B}$ at $s \in \Cp$,
+\[
+\RePart\langle \bu_{\mathrm{in}}(s), \bj(s)\rangle = \frac{1}{2}\bigl(\|\mathbf{c}_+(s)\|^2 - \|\bGamma_L(s)\mathbf{c}_+(s)\|^2\bigr) \ge 0.
+\]
+
+\textbf{Step 4 (The regularized response of body and exterior).}
+Fix any channel $\alpha = (\ell,m,p)$ and couple the load to the exterior vacuum impedance operator $\bW_{\mathrm{ext}}(s) := \operatorname{diag}(Z_{\ell_\beta}^{\mathrm{TM}}(s))$ on its natural domain $\mathcal{D}(\bW_{\mathrm{ext}}) := \{\bj \in \mathcal{H} : \sum_\beta (1+\ell_\beta^2)|j_\beta|^2 < \infty\} \subset \mathcal{H}$. Because $\bW_{\mathrm{ext}}(s)$ is unbounded on $\mathcal{H}$ ($Z_{\ell_\beta}^{\mathrm{TM}}(s) = \ell_\beta/s + O(1)$ as $\ell_\beta \to \infty$), an unregularized coupled field $(\bu_{\mathrm{in}}, \bj)$ on $\partial B_R$ need not lie in $\mathcal{H}\times\mathcal{H}$ (for instance, when sharp edges of a perfect conductor touch $\partial B_R$, or for unbounded ideal loads). We therefore carry Steps~4--6 directly on the regularized contraction family $\bGamma_L^{(r)}(s) := r\,\bGamma_L(s)$ ($r \in (0,1)$) and pass to the unregularized body in Step~7.
+
+For any $s \in \Cp$, $c(s) := \inf_{\ell_\beta \ge 1}\RePart Z_{\ell_\beta}^{\mathrm{TM}}(s) > 0$, while $(\bI+\bW_{\mathrm{ext}}(s))^{-1} \in \mathcal{B}(\mathcal{H})$ and $\bGamma_{\mathrm{ext}}(s) := (\bW_{\mathrm{ext}}(s)-\bI)(\bW_{\mathrm{ext}}(s)+\bI)^{-1} \in \mathcal{B}(\mathcal{H})$ satisfy $\|\bGamma_{\mathrm{ext}}(s)\| \le 1$. Thus $\|\bGamma_L^{(r)}(s)\bGamma_{\mathrm{ext}}(s)\| \le r < 1$ on $\mathcal{H}$, so for every impressed boundary source $\mathbf{g} \in \mathcal{H}$ the coupled equations $\bu_{\mathrm{in}}^{(r)} + \bW_{\mathrm{ext}}(s)\bj^{(r)} = \mathbf{g}$ and $\mathbf{c}_-^{(r)} = \bGamma_L^{(r)}(s)\mathbf{c}_+^{(r)}$ have the unique solution in $\mathcal{H}\times\mathcal{D}(\bW_{\mathrm{ext}})$:
+\begin{align*}
+\mathbf{w}^{(r)} &:= (\bI + \bGamma_L^{(r)}(s)\bGamma_{\mathrm{ext}}(s))^{-1}(\bI + \bGamma_L^{(r)}(s))\mathbf{g} \in \mathcal{H}, \\
+\bj^{(r)} &= \bY_{\mathrm{tot}}^{(r)}(s)\mathbf{g} := (\bI + \bW_{\mathrm{ext}}(s))^{-1}\mathbf{w}^{(r)} \in \mathcal{D}(\bW_{\mathrm{ext}}),
+\end{align*}
+with $\bW_{\mathrm{ext}}(s)\bj^{(r)} = \mathbf{w}^{(r)} - \bj^{(r)} \in \mathcal{H}$, $\bu_{\mathrm{in}}^{(r)} = \mathbf{g} - \bW_{\mathrm{ext}}(s)\bj^{(r)} \in \mathcal{H}$, and $\mathbf{c}_\pm^{(r)} = \frac{1}{\sqrt{2}}(\bj^{(r)} \pm \bu_{\mathrm{in}}^{(r)}) \in \mathcal{H}$. Taking the $\mathcal{H}$-inner product with $\bj^{(r)}$ yields
+\[
+\RePart\langle\mathbf{g}, \bY_{\mathrm{tot}}^{(r)}(s)\mathbf{g}\rangle = \frac{1}{2}\bigl(\|\mathbf{c}_+^{(r)}\|^2 - r^2\|\bGamma_L(s)\mathbf{c}_+^{(r)}\|^2\bigr) + \sum_\beta (\RePart Z_{\ell_\beta}^{\mathrm{TM}}(s))|j_\beta^{(r)}|^2 \ge c(s)\|\bj^{(r)}\|^2 \ge 0,
+\]
+whence $\|\bY_{\mathrm{tot}}^{(r)}(s)\| \le c(s)^{-1}$ uniformly in $r \in (0,1)$. In particular, the regularized scalar one-port admittance $y_\alpha^{(r)}(s) := \langle\be_\alpha, \bY_{\mathrm{tot}}^{(r)}(s)\be_\alpha\rangle$ is holomorphic on $\Cp$, real on $s > 0$ ($y_\alpha^{(r)}(s^*) = y_\alpha^{(r)}(s)^*$), and positive-real ($\RePart y_\alpha^{(r)}(s) \ge 0$) with $|y_\alpha^{(r)}(s)| \le c(s)^{-1}$.
+
+\textbf{Step 5 (A bound on the positive real axis).}
+At real $s > 0$, set $\mathbf{g} = \be_\alpha$; the resulting real regularized field $(\bu_{\mathrm{in}}^{(r)}, \bj^{(r)}) \in \mathcal{H}\times\mathcal{D}(\bW_{\mathrm{ext}})$ satisfies $\bu_{\mathrm{in}}^{(r)} + \bW_{\mathrm{ext}}(s)\bj^{(r)} = \be_\alpha$ with $j_\alpha^{(r)} = y_\alpha^{(r)}(s)$. Taking the $\mathcal{H}$-inner product with $\bj^{(r)}$ yields
+\[
+y_\alpha^{(r)}(s) = j_\alpha^{(r)} = \langle \bu_{\mathrm{in}}^{(r)}, \bj^{(r)}\rangle + \sum_{\beta} Z_{\ell_\beta}^{\mathrm{TM}}(s)\,(j_\beta^{(r)})^2.
+\]
+Since $\mathbf{c}_\pm^{(r)} \in \mathcal{H}$, Step~3 gives $\langle \bu_{\mathrm{in}}^{(r)}, \bj^{(r)}\rangle = \frac{1}{2}(\|\mathbf{c}_+^{(r)}\|^2 - r^2\|\bGamma_L(s)\mathbf{c}_+^{(r)}\|^2) \ge 0$, while every exterior term $Z_{\ell_\beta}^{\mathrm{TM}}(s)(j_\beta^{(r)})^2 \ge 0$ on $s > 0$. Dropping $\langle \bu_{\mathrm{in}}^{(r)}, \bj^{(r)}\rangle$ and all $\beta \ne \alpha$ gives $Z_\ell^{\mathrm{TM}}(s)\,(y_\alpha^{(r)}(s))^2 \le y_\alpha^{(r)}(s)$, hence $0 \le y_\alpha^{(r)}(s) \le 1/Z_\ell^{\mathrm{TM}}(s)$ for all $s > 0$ uniformly in $r \in (0,1)$, and therefore
+\begin{equation}\label{eq:yalpha_lim}
+\limsup_{s \to 0^+} \frac{y_\alpha^{(r)}(s)}{s} \le \lim_{s \to 0^+} \frac{1}{s\,Z_\ell^{\mathrm{TM}}(s)} = \frac{1}{\ell} \qquad \forall r \in (0,1).
+\end{equation}
+
+\textbf{Step 6 (The Herglotz--Nevanlinna representation).}
+For every $r \in (0,1)$, the scalar function $y_\alpha^{(r)}(s)$ is holomorphic on $\Cp$ with $\RePart y_\alpha^{(r)}(s) \ge 0$ and $y_\alpha^{(r)}(s^*) = y_\alpha^{(r)}(s)^*$. By the Herglotz--Nevanlinna representation theorem \cite{Bernland2011a}, there exist unique constants $a_\infty^{(r)} \ge 0$, $a_0^{(r)} \ge 0$, and a positive Borel measure $\nu^{(r)}$ on $(0,\infty)$ with $\int_{(0,\infty)}(1+x^2)^{-1}\,\dd\nu^{(r)}(x) < \infty$ such that
+\[
+y_\alpha^{(r)}(s) = a_\infty^{(r)} s + \frac{a_0^{(r)}}{s} + \frac{2}{\pi}\int_{(0,\infty)} \frac{s}{s^2 + x^2}\,\dd\nu^{(r)}(x) \qquad \forall s \in \Cp.
+\]
+Equation \eqref{eq:yalpha_lim} implies $y_\alpha^{(r)}(s) \to 0$ as $s \to 0^+$, forcing $a_0^{(r)} = 0$. Dropping $a_\infty^{(r)} \ge 0$, dividing by $s > 0$, and applying monotone convergence as $s \downarrow 0$ gives $\frac{2}{\pi}\int_{(0,\infty)} x^{-2}\,\dd\nu^{(r)}(x) \le 1/\ell$. By Fatou's theorem and the Lebesgue decomposition $\dd\nu^{(r)}(x) = \RePart y_\alpha^{(r)}(-\ii x)\,\dd x + \dd\nu_{\mathrm{sing}}^{(r)}(x)$ with $\dd\nu_{\mathrm{sing}}^{(r)} \ge 0$, dropping $\dd\nu_{\mathrm{sing}}^{(r)}$ yields
+\begin{equation}\label{eq:herglotz}
+\int_0^\infty \frac{\RePart y_\alpha^{(r)}(-\ii x)}{x^2}\,\dd x \le \frac{\pi}{2\ell} \qquad \forall r \in (0,1).
+\end{equation}
+By Montel's theorem ($|y_\alpha^{(r)}(s)| \le c(s)^{-1}$ uniformly on compact subsets of $\Cp$), any subsequential limit $y_\alpha(s) = \lim_{r_k \uparrow 1} y_\alpha^{(r_k)}(s)$ on $\Cp$ inherits positive-realness, $0 \le y_\alpha(s) \le 1/Z_\ell^{\mathrm{TM}}(s)$ on $s > 0$, and the identical bound \eqref{eq:herglotz}.
+
+\textbf{Step 7 (From the response to the scattering matrix).}
+\emph{Boundary values for $r < 1$.} Since $\mathcal{H}$ is separable and $\|\bGamma_L(s)\| \le 1$, Fatou's theorem for bounded holomorphic functions with values in a Hilbert space shows that for almost every $x > 0$ the nontangential limit $\bGamma_L(-\ii x)\mathbf{f}$ exists for all $\mathbf{f} \in \mathcal{H}$. For $r < 1$ these strong limits pass through the inverse $(\bI + \bGamma_L^{(r)}(s)\bGamma_{\mathrm{ext}}(s))^{-1}$ of Step~4, because its norm is at most $(1-r)^{-1}$ for every $s \in \Cp$. The boundary value $y_\alpha^{(r)}(-\ii x)$ in Step~6 is therefore the diagonal entry of the operator $\bY_{\mathrm{tot}}^{(r)}(-\ii x)$ that belongs to $\bGamma_L^{(r)}(-\ii x)$. For almost every $x > 0$ and any $r \in (0,1)$, the nontangential boundary value $\bGamma_L^{(r)}(-\ii x) = r\bGamma_L(-\ii x)$ satisfies $\|\bGamma_L^{(r)}(-\ii x)\bGamma_{\mathrm{ext}}(-\ii x)\| \le r < 1$ on $\mathcal{H}$, so $\bY_{\mathrm{tot}}^{(r)}(-\ii x) \in \mathcal{B}(\mathcal{H})$ maps $\mathcal{H} \to \mathcal{D}(\bW_{\mathrm{ext}}(-\ii x))$.
+
+\emph{The scattering matrix for $r < 1$.} We express the exterior field on $\partial B_R$ in amplitudes of incoming and outgoing vector spherical waves, $\tilde{\mathbf{a}} = (-\mathbf{a}_A, \mathbf{a}_B)^T$ and $\tilde{\mathbf{b}}^{(r)} = (-\mathbf{b}_A^{(r)}, \mathbf{b}_B^{(r)})^T = \tilde{\bS}^{(r)}(x)\tilde{\mathbf{a}}$. The change of sign is diagonal and unitary, and it leaves all diagonal entries of $\bI - \bS\bS^\dagger$ and $\bI - \bS^\dagger\bS$ unchanged. Set
+\[
+\bH_1(x) := \operatorname{diag}(\Hhat_\ell^{(1)}(x)) = \bD(x)\bR_{\mathrm{ext}}(x)^{-1/2}, \qquad \bR_{\mathrm{ext}}(x) := \operatorname{diag}(R_{\mathrm{ext},\ell}(x)) = |\bH_1(x)|^{-2},
+\]
+where $\bD(x)$ is diagonal and unitary, and $\|\bR_{\mathrm{ext}}(x)\| \le 1$ by Lemma~\ref{lem:hankel}(i). For any $\tilde{\mathbf{a}} \in \mathcal{H}$ let
+\begin{gather*}
+\mathbf{g} := 2\bR_{\mathrm{ext}}(x)^{1/2}\bD^*(x)\tilde{\mathbf{a}} \in \mathcal{H}, \qquad
+\bj^{(r)} := \bY_{\mathrm{tot}}^{(r)}(-\ii x)\mathbf{g} \in \mathcal{D}(\bW_{\mathrm{ext}}(-\ii x)), \\
+\bu_{\mathrm{in}}^{(r)} := \mathbf{g} - \bW_{\mathrm{ext}}(-\ii x)\bj^{(r)} \in \mathcal{H}, \qquad
+\bM^{(r)}(x) := \bR_{\mathrm{ext}}(x)^{1/2}\bY_{\mathrm{tot}}^{(r)}(-\ii x)\bR_{\mathrm{ext}}(x)^{1/2} \in \mathcal{B}(\mathcal{H}).
+\end{gather*}
+The outgoing amplitude
+\[
+\tilde{\mathbf{b}}^{(r)} := \bD^*(x)\bR_{\mathrm{ext}}(x)^{1/2}\bj^{(r)} - \bigl(\bD^*(x)\bigr)^2\tilde{\mathbf{a}} = -\bD^*(x)\bigl(\bI - 2\bM^{(r)}(x)\bigr)\bD^*(x)\tilde{\mathbf{a}} \in \mathcal{H}
+\]
+then satisfies, componentwise,
+\[
+\bj^{(r)} = \bH_1^*(x)\tilde{\mathbf{a}} + \bH_1(x)\tilde{\mathbf{b}}^{(r)}, \qquad
+\bu_{\mathrm{in}}^{(r)} = \bW_{\mathrm{ext}}^*(-\ii x)\bH_1^*(x)\tilde{\mathbf{a}} - \bW_{\mathrm{ext}}(-\ii x)\bH_1(x)\tilde{\mathbf{b}}^{(r)},
+\]
+together with the energy identity
+\begin{align*}
+\|\tilde{\mathbf{a}}\|^2 - \|\tilde{\mathbf{b}}^{(r)}\|^2 &= \|\bD^*\tilde{\mathbf{a}}\|^2 - \|\bR_{\mathrm{ext}}^{1/2}\bj^{(r)} - \bD^*\tilde{\mathbf{a}}\|^2 \\
+&= \RePart\langle\mathbf{g}, \bj^{(r)}\rangle - \RePart\langle\bW_{\mathrm{ext}}(-\ii x)\bj^{(r)}, \bj^{(r)}\rangle = \RePart\langle\bu_{\mathrm{in}}^{(r)}, \bj^{(r)}\rangle \ge 0.
+\end{align*}
+Hence $\|\tilde{\bS}^{(r)}(x)\| \le 1$ on $\mathcal{H}$, and its $\alpha$-th diagonal entry satisfies
+\begin{equation}\label{eq:S_M}
+M_{\alpha\alpha}^{(r)}(x) := R_{\mathrm{ext},\ell}(x)\,y_\alpha^{(r)}(-\ii x) = \frac{1 + d_\alpha(x)^2 \tilde{S}_{\alpha\alpha}^{(r)}(x)}{2}.
+\end{equation}
+Setting $u_\alpha^{(r)}(x) := \RePart M_{\alpha\alpha}^{(r)}(x) = R_{\mathrm{ext},\ell}(x)\RePart y_\alpha^{(r)}(-\ii x) \ge 0$, equations \eqref{eq:Rext} and \eqref{eq:herglotz} yield the uniform bound
+\[
+\int_0^\infty \bigl|h_\ell^{(1)}(x)\bigr|^2 u_\alpha^{(r)}(x)\,\dd x \le \frac{\pi}{2\ell} \qquad \forall r \in (0,1).
+\]
+
+We now pass to the unregularized scatterer ($r = 1$) and set $\bM := \frac{1}{2}(\bI + \bD\tilde{\bS}\bD) \in \mathcal{B}(\mathcal{H})$ with $u_\alpha := \RePart M_{\alpha\alpha}$. We treat bodies and ideal loads separately.
+
+\emph{Bodies in the closed ball $\overline{B_R}$, including those with sharp edges that touch $\partial B_R$.} Enclose $\mathcal{B}$ in $B_{R+\varepsilon}$ with $\varepsilon > 0$. The energy that enters $B_{R+\varepsilon}$ is the energy that enters $B_R$ plus the field energy in the vacuum shell between the two spheres, so (H2) holds on $\partial B_{R+\varepsilon}$ as well. The shell $R < |\br| < R+\varepsilon$ is source-free free space. For any single-mode excitation $\mathbf{g} = \be_\alpha$ on $\partial B_{R+\varepsilon}$ at $s \in \Cp$, elliptic regularity of the homogeneous vacuum Maxwell equations on $\{|\br| > R\}$ therefore makes the scattered field $C^\infty$ on $\partial B_{R+\varepsilon}$. The unregularized coupled pair $(\bu_{\mathrm{in}}, \bj)$ thus lies in $\mathcal{H}_{R+\varepsilon}\times\mathcal{D}(\bW_{\mathrm{ext},R+\varepsilon})$ with $\mathbf{c}_+ \in \mathcal{H}_{R+\varepsilon}$. Setting $\Delta\bj := \bj - \bj^{(r)}$ and $\Delta\mathbf{c}_\pm := \mathbf{c}_\pm - \mathbf{c}_\pm^{(r)}$ yields
+\begin{gather*}
+\Delta\mathbf{c}_- = r\bGamma_{L,R+\varepsilon}\Delta\mathbf{c}_+ + (1-r)\bGamma_{L,R+\varepsilon}\mathbf{c}_+, \\
+2c(s)\|\Delta\bj\|^2 \le \|\Delta\mathbf{c}_-\|^2 - \|\Delta\mathbf{c}_+\|^2 \le (1-r)\bigl(\|\mathbf{c}_+\|^2 - \|\Delta\mathbf{c}_+\|^2\bigr),
+\end{gather*}
+and hence $\|\bj - \bj^{(r)}\|_{\mathcal{H}_{R+\varepsilon}}^2 \le \frac{1-r}{2c(s)}\|\mathbf{c}_+\|^2 \to 0$ as $r \uparrow 1$. Thus $y_{\alpha,R+\varepsilon}(s) = \lim_{r\uparrow 1} y_{\alpha,R+\varepsilon}^{(r)}(s)$ satisfies \eqref{eq:herglotz} on $\partial B_{R+\varepsilon}$.
+
+\emph{The scattering matrix of a body at real frequencies.} The other entries converge in the same way, $Y_{\alpha\beta}(s) = \lim_{r\uparrow1}Y_{\alpha\beta}^{(r)}(s)$, where $Y_{\alpha\alpha} = y_{\alpha,R+\varepsilon}$. For every $s \in \Cp$ they are related to the scattering coefficients of the body by
+\[
+Y_{\alpha\beta}(s) = \tfrac{1}{2}\,\Hhat_{\ell_\beta}^{(1)}(\ii s)\Bigl(\delta_{\alpha\beta}\,\Hhat_{\ell_\beta}^{(2)}(\ii s) + \Hhat_{\ell_\alpha}^{(1)}(\ii s)\,\tilde{S}_{\alpha\beta}(s)\Bigr), \qquad \Hhat_\ell^{(2)}(x) := x\bigl(j_\ell(x) - \ii y_\ell(x)\bigr),
+\]
+where $\Hhat_\ell^{(2)}$ describes the incoming wave. For $\mathbf{g} = \be_\alpha + \ii^n\be_\beta$ with $n = 0,1,2,3$, the function $\langle\mathbf{g}, \bY(s)\mathbf{g}\rangle$ has a nonnegative real part and therefore boundary values at almost every $s = -\ii k(R+\varepsilon)$. By polarization all $Y_{\alpha\beta}$ have them, and so do all $\tilde{S}_{\alpha\beta}$. The scattering matrix $\tilde{\bS}(k)$ of a causal body at a real frequency is this boundary value.
+
+To see that $\|\tilde{\bS}(k)\| \le 1$, take vectors $\mathbf{a}$, $\mathbf{b}$ with finitely many components. For $r < 1$ the entries of $\bY^{(r)}$ are bounded on $\Cp$ by $2(1-r)^{-1}$ (Step~4), and so $\ee^{-2s}\langle\mathbf{b}, \tilde{\bS}^{(r)}(s)\mathbf{a}\rangle$ is a bounded holomorphic function on $\Cp$. Its boundary values are at most $\|\mathbf{a}\|\|\mathbf{b}\|$ in modulus, and hence so is the function itself. This bound survives the limit $r \uparrow 1$ and holds for the boundary values of $\ee^{-2s}\langle\mathbf{b}, \tilde{\bS}(s)\mathbf{a}\rangle$. With $\mathbf{a}$ and $\mathbf{b}$ from a countable dense set we obtain $\|\tilde{\bS}(k)\| \le 1$ for almost every $k > 0$.
+
+Since $\Hhat_\ell^{(2)}$ is the complex conjugate of $\Hhat_\ell^{(1)}$ on the real axis, the relation for $\alpha = \beta$ becomes
+\[
+M_{\alpha\alpha,R+\varepsilon}(x) = R_{\mathrm{ext},\ell}(x)\,y_{\alpha,R+\varepsilon}(-\ii x) = \tfrac{1}{2}\bigl(1 + d_\alpha(x)^2 \tilde{S}_{\alpha\alpha}(k)\bigr), \qquad x = k(R+\varepsilon),
+\]
+for almost every $k > 0$, and $\tilde{\bS}(k)$ does not depend on the reference radius $R+\varepsilon$.
+
+\emph{Ideal loads on $\partial B_R$.} Let $\bGamma_L$ be a passive contraction on $\partial B_R$ whose boundary-value scattering matrix $\tilde{\bS}(x) = \lim_{r\uparrow 1}\tilde{\bS}^{(r)}(x)$ exists in the weak-operator (or strong-operator) topology for almost every $x > 0$. This covers every regular load and every load of finite order, and also unbounded loads such as rank-one reflections in $\mathcal{B}(\mathcal{H})$. The closed unit ball of $\mathcal{B}(\mathcal{H})$ is weak-operator closed, so $\|\tilde{\bS}(x)\| \le 1$. For almost every $x > 0$,
+\[
+u_\alpha^{(r)}(x) = \tfrac{1}{2}\RePart\bigl(1 + d_\alpha(x)^2\tilde{S}_{\alpha\alpha}^{(r)}(x)\bigr) \to u_\alpha(x) = \tfrac{1}{2}\RePart\bigl(1 + d_\alpha(x)^2\tilde{S}_{\alpha\alpha}(x)\bigr) \ge 0 \qquad (r \uparrow 1),
+\]
+and Fatou's lemma yields $\int_0^\infty |h_\ell^{(1)}(x)|^2 u_\alpha(x)\,\dd x \le \frac{\pi}{2\ell}$.
+
+\emph{Proof of parts (i) and (ii).} In either case, $\|\bS\| = \|\tilde{\bS}\| \le 1$ gives $e_\alpha, a_\alpha \ge 0$, and $|2M_{\alpha\alpha} - 1|^2 = |\tilde{S}_{\alpha\alpha}|^2 = |S_{\alpha\alpha}|^2$ gives
+\[
+(2u_\alpha - 1)^2 \le |2M_{\alpha\alpha} - 1|^2 = |S_{\alpha\alpha}|^2 \le \sum_\beta |S_{\alpha\beta}|^2 = 1 - e_\alpha,
+\]
+and identically $|S_{\alpha\alpha}|^2 \le \sum_\beta |S_{\beta\alpha}|^2 = 1 - a_\alpha$. Together with $e_\alpha, a_\alpha \ge 0$, this establishes (i), that is, $0 \le e_\alpha, a_\alpha \le 1$, and the lower bound
+\begin{equation}\label{eq:quad_u}
+u_\alpha \ge \frac{1 - \sqrt{1 - e_\alpha}}{2} \qquad \text{(and identically for } a_\alpha\text{)}.
+\end{equation}
+Combining $\int_0^\infty |h_\ell^{(1)}|^2 u_\alpha\,\dd x \le \frac{\pi}{2\ell}$ with \eqref{eq:quad_u} and multiplying by $2$ proves \eqref{eq:thm1} directly for ideal loads on $\partial B_R$. For any physical body in $\overline{B_R}$ it gives the bound on $B_{R+\varepsilon}$,
+\[
+\int_0^\infty \bigl|h_\ell^{(1)}\!\bigl((1+\tfrac{\varepsilon}{R})x\bigr)\bigr|^2 \Bigl(1 - \sqrt{1 - e_\alpha(x)}\Bigr)\bigl(1+\tfrac{\varepsilon}{R}\bigr)\,\dd x \le \frac{\pi}{\ell},
+\]
+and identically for $a_\alpha(x)$. Letting $\varepsilon \downarrow 0$ via Fatou's lemma yields \eqref{eq:thm1} on $B_R$.
+
+\emph{The sum over all channels.} Rayleigh's expansion \eqref{eq:rayleigh} gives $|h_\ell^{(1)}(b)|^2 \ge ((2\ell-1)!!)^2 b^{-2\ell-2}$ for all $\ell \ge 1$. With Lemma~\ref{lem:hankel}(ii) we therefore have, on any compact $[a,b] \subset (0,\infty)$,
+\[
+\sum_\alpha \int_a^b u_\alpha(x)\,\dd x \le \sum_{\ell=1}^\infty \frac{\pi(2\ell+1)}{\ell\,|h_\ell^{(1)}(b)|^2} < \infty.
+\]
+If needed, we evaluate this on $B_{R+\varepsilon}$ at fixed $\varepsilon > 0$, since $e_\alpha, a_\alpha$ are independent of $\varepsilon$. By Tonelli's theorem $\sum_\alpha u_\alpha(x) < \infty$ for almost every $x > 0$. Since
+\[
+e_\alpha = 4u_\alpha - 4\sum_\beta |M_{\alpha\beta}|^2 \ge 0, \qquad a_\alpha = 4u_\alpha - 4\sum_\beta |M_{\beta\alpha}|^2 \ge 0,
+\]
+we have $\sum_{\alpha,\beta} |M_{\alpha\beta}(x)|^2 \le \sum_\alpha u_\alpha(x) < \infty$, and Tonelli's theorem gives $\sum_\alpha e_\alpha(x) = \sum_\alpha a_\alpha(x)$ for almost every $x > 0$, even for nonreciprocal bodies.
+
+\textbf{Step 8 (Sharpness).}
+For a decoupled passive resistive load $W_{L,\alpha}(s) = R_0 > 0$, $y_\alpha(s) = (R_0 + Z_\ell^{\mathrm{TM}}(s))^{-1}$ has $\lim_{s\to 0^+} y_\alpha(s)/s = 1/\ell$, $a_\infty = 0$ (since $y_\alpha(\infty) = (R_0+1)^{-1}$), and $\dd\nu_{\mathrm{sing}} \equiv 0$ (since $\RePart(R_0 + Z_\ell^{\mathrm{TM}}(-\ii x)) \ge R_0 > 0$ everywhere), so \eqref{eq:herglotz} holds with equality: $\int_0^\infty |h_\ell^{(1)}(x)|^2 u_\alpha(x)\,\dd x = \pi/(2\ell)$. By Lemma~\ref{lem:hankel}(i), $R_{\mathrm{ext},\ell}(x) \in (0,1]$ for all $x > 0$, whence
+\[
+1 - \sqrt{1 - e_\alpha(x)} \ge \frac{e_\alpha(x)}{2} = \frac{2 R_0}{R_0 + R_{\mathrm{ext},\ell}(x)}\,u_\alpha(x) \ge \frac{2 R_0}{R_0 + 1}\,u_\alpha(x).
+\]
+Integrating against $|h_\ell^{(1)}(x)|^2\,\dd x$ gives $\frac{R_0}{R_0+1}\frac{\pi}{\ell} \le \frac{1}{2}\int_0^\infty |h_\ell^{(1)}|^2 e_\alpha\,\dd x \le \int_0^\infty |h_\ell^{(1)}|^2(1-\sqrt{1-e_\alpha})\,\dd x \le \frac{\pi}{\ell}$. Letting $R_0 \to \infty$ proves sharpness of both $\pi/\ell$ and $2\pi/\ell$.
+
+Both constants are sharp for bodies as well. Take a uniform sphere with $\varepsilon(s) = 1 + 1/s$ and $\mu(s) = 1 + b/s$, where $b > 1$. It is passive, because $s\varepsilon(s)$ and $s\mu(s)$ are positive-real. Its interior TM impedance is
+\[
+Z_{L,\ell}^{\mathrm{TM}}(s) = \frac{1}{s+1}\,\frac{[z\,i_\ell(z)]'}{i_\ell(z)}, \qquad z = \sqrt{(s+1)(s+b)},
+\]
+with the modified spherical Bessel function $i_\ell$ of Theorem~\ref{thm:nonmag}. It is finite at $s = 0$, it tends to $1$ as $s \to \infty$, and its real part is positive at $s = -\ii x$ for every $x > 0$, because the sphere absorbs at every frequency. As for the load $R_0$, \eqref{eq:herglotz} therefore holds with equality. For $0 < x \le \sqrt{b}$ we have $\RePart z^2 = b - x^2 \ge 0$ and $|z|^2 = |x+\ii|\,|x+\ii b| \ge b$, hence $\RePart z \ge \sqrt{b/2}$ and
+\[
+Z_{L,\ell}^{\mathrm{TM}}(-\ii x) = \sqrt{\frac{b-\ii x}{1-\ii x}}\,\bigl(1 + O(b^{-1/2})\bigr).
+\]
+The root has modulus at least $b^{1/4}$ and an argument between $0$ and $\pi/4$. For large $b$ this gives $\RePart Z_{L,\ell}^{\mathrm{TM}}(-\ii x) \ge \frac{1}{2}b^{1/4}$, while $R_{\mathrm{ext},\ell}(x) \le 1$, so that $\frac{1}{2}e_\alpha = 2u_\alpha\,(1 + R_{\mathrm{ext},\ell}/\RePart Z_{L,\ell}^{\mathrm{TM}})^{-1}$ differs from $2u_\alpha$ by a factor $1 + O(b^{-1/4})$. The frequencies $x > \sqrt{b}$ contribute only $O(b^{-1/2})$ to $\int_0^\infty |h_\ell^{(1)}|^2 u_\alpha\,\dd x$, because $u_\alpha \le 1$. As $b \to \infty$, both constants are thus reached in the TM multipoles, and if we exchange $\varepsilon$ and $\mu$, in the TE multipoles.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nonmag}, Steps 3 and 4]
+\textbf{Step 3 (The bound at low frequency).}
+Fix a TE port $\alpha = (\ell,m,\mathrm{TE}) \in B$ and real $s > 0$. As in Theorem~\ref{thm:general}, Step~7, we enclose $\mathcal{B}$ in a larger sphere $B_{R+\varepsilon}$ with $\varepsilon > 0$ and rescale lengths by $R+\varepsilon$. The shell $R < |\br| < R+\varepsilon$ is vacuum, so the body still satisfies the hypotheses. By elliptic regularity all tangential fields on $\partial B_{R+\varepsilon}$ are smooth, even when edges or corners of the body touch $\partial B_R$. Consider the real coupled one-port field $(\bu_{\mathrm{in}}, \bj) \in \mathcal{H}\times\mathcal{D}(\bW_{\mathrm{ext}})$ under $\mathbf{g} = \be_\alpha$ from Theorem~\ref{thm:general}, Step~7, with interior boundary trace $(\bv, \bi_L)$. Since $\bj = (\bi_{L,A}, \bv_B)^T$, its $\alpha$-component satisfies $v_\alpha = j_\alpha = y_\alpha(s)$. For perfectly conducting inclusions, where $\beps(s)$ diverges on a subdomain $\Omega_{\mathrm{PEC}} \subset B_1$, the interior electric field simply obeys $\bE = \mathbf{0}$ on $\Omega_{\mathrm{PEC}}$ and remains an admissible test field in the vacuum infimum of Step~2 (equivalently, one may treat the energy form as extended-valued in $[0,\infty]$, or apply the Yosida regularization $\beps_M(s) := \bI + (\beps(s)-\bI)(\bI + M^{-1}(\beps(s)-\bI))^{-1}$ as $M \to \infty$, which satisfies $\frac{1}{2}(\beps_M + \beps_M^T) \succeq \bI$ even for non-symmetric $\beps(s)$). By passivity invariance (Theorem~\ref{thm:general}, Step~2) and Step~2 above,
+\[
+\langle \bu_{\mathrm{in}}, \bj\rangle = \langle \bv, \bi_L\rangle = \frac{1}{s}\int_{B_1}\!\left(|\nabla\times\bE|^2 + s^2 \bE^T \beps(s)\bE\right)\dd V \ge \langle \bv, \bY_{\mathrm{vac}}(s)\bv\rangle \ge Y_{\mathrm{vac},\ell}^{\mathrm{TE}}(s)\,y_\alpha(s)^2.
+\]
+Adding the exterior contribution $\langle \bW_{\mathrm{ext}}(s)\bj, \bj\rangle \ge Z_\ell^{\mathrm{TM}}(s)\,y_\alpha(s)^2$ gives $(Z_\ell^{\mathrm{TM}}(s) + Y_{\mathrm{vac},\ell}^{\mathrm{TE}}(s))\,y_\alpha(s)^2 \le y_\alpha(s)$, hence
+\[
+0 \le y_\alpha(s) \le \frac{1}{Z_\ell^{\mathrm{TM}}(s) + Y_{\mathrm{vac},\ell}^{\mathrm{TE}}(s)} \implies \limsup_{s\to 0^+} \frac{y_\alpha(s)}{s} \le \frac{1}{\ell + (\ell + 1)} = \frac{1}{2\ell + 1}.
+\]
+Repeating Steps 6--7 of Theorem~\ref{thm:general} with $1/\ell$ replaced by $1/(2\ell+1)$ and letting $\varepsilon \downarrow 0$ via Fatou's lemma proves \eqref{eq:thm2}.
+
+\textbf{Step 4 (Sharpness).}
+For a uniform non-magnetic Ohmic sphere $\varepsilon(s) = 1 + \sigma/s$ ($\sigma > 0$), the TE admittance from Mie theory is $Y_{L,\ell}^{\mathrm{TE}}(s) = s^{-1}[z i_\ell(z)]'/i_\ell(z)$ at $z = \sqrt{s^2+\sigma s}$. As $s \to 0^+$, $z \to 0$ gives $Y_{L,\ell}^{\mathrm{TE}}(s) = (\ell+1)/s + \sigma/(2\ell+3) + O(s)$, so $\lim_{s\to 0^+} y_\alpha(s)/s = 1/(2\ell+1)$; as $s \to \infty$, $y_\alpha(s) \to 1/2$ ($a_\infty = 0$); and $\RePart Y_{L,\ell}^{\mathrm{TE}}(-\ii x) > 0$ for all $x > 0$ ($\dd\nu_{\mathrm{sing}} \equiv 0$). Thus $\int_0^\infty |h_\ell^{(1)}|^2 u_\alpha^{(\sigma)}\,\dd x = \frac{\pi}{2(2\ell+1)}$ identically for all $\sigma > 0$. Splitting $(0,\infty)$ at $x_c = \sigma^{1/2}$: on $(x_c,\infty)$, $\int_{x_c}^\infty |h_\ell^{(1)}|^2 u_\alpha^{(\sigma)}\,\dd x = O(\sigma^{-1/2}) \to 0$; on $(0, x_c]$, direct asymptotic evaluation of $z = \ee^{-\ii\pi/4}\sqrt{\sigma x}(1+O(x/\sigma))$ yields $R_{\mathrm{ext},\ell}(x)/\RePart Y_{L,\ell}^{\mathrm{TE}}(-\ii x) = O(\sigma^{-1/4})$ uniformly (both for $\sigma x \ll 1$, where $\RePart Y_L \sim \sigma/(2\ell+3)$ and $R_{\mathrm{ext},\ell} \sim c_\ell x^{2\ell}$, giving $O(\sigma^{-1}x^{2\ell}) \le O(\sigma^{-2\ell-1})$, and for $\sigma x \gtrsim 1$, where $\RePart Y_L \gtrsim \sqrt{\sigma/x} \ge \sigma^{1/4}$ and $R_{\mathrm{ext},\ell} \le 1$). Since $1 - \sqrt{1 - e_\alpha} \ge \frac{2}{1 + R_{\mathrm{ext},\ell}/\RePart Y_L}u_\alpha$, letting $\sigma \to \infty$ gives $\lim_{\sigma\to\infty}\int_0^\infty |h_\ell^{(1)}|^2(1 - \sqrt{1-e_\alpha^{(\sigma)}})\,\dd x = \frac{\pi}{2\ell+1}$.
+\end{proof}
+
+\begin{remark}[Superconductors, and TM multipoles of non-magnetic bodies]\label{rem:diamag}
+Superconductors in the Meissner state and other diamagnets are non-magnetic in the sense of Section~\ref{sec:setup}. One describes them by $\mu \equiv \mu_0$ and a London or nonlocal permittivity, for example $\varepsilon_{\mathrm{London}}(s) = 1 + \lambda_L^{-2}s^{-2}$, which satisfies \eqref{eq:eps_condition}. A local permeability could not describe them. If it is passive and $\bmu(s)$ tends to $\bI$ at high frequency, then the Kramers--Kronig relations give $\bmu(s) \succeq \bI$ for every $s > 0$.
+
+The TM multipoles of a non-magnetic body do not obey the smaller constant $\pi/(2\ell+1)$. If the body conducts, then $\varepsilon(s) \to \infty$ as $s \to 0^+$, and its interior impedance satisfies $s Z_{L,\ell}^{\mathrm{TM}}(s) \to 0$. For the sphere with $\varepsilon(s) = 1+\sigma/s$, for example, $Z_{L,\ell}^{\mathrm{TM}}(0^+) = (\ell+1)/\sigma$. The interior then adds no second term to $Z_\ell^{\mathrm{TM}}(s) \sim \ell/s$, and only $\pi/\ell$ remains. As $\sigma \to 0^+$, almost all of the first integral in \eqref{eq:thm1} for this sphere comes from $x$ of the order $\sigma$. There the emissivity is small, and $y_\alpha(s)/s \approx (s+\sigma)/((2\ell+1)s+\ell\sigma)$ falls from $1/\ell$ for $s \ll \sigma$ to $1/(2\ell+1)$ for $s \gg \sigma$. The integral therefore tends to $\pi/\ell - \pi/(2\ell+1)$, which is larger than $\pi/(2\ell+1)$ for every $\ell$. Appendix~\ref{app:numerics} gives examples with $\ell = 1$. For a non-magnetic Drude sphere and for an Ohmic sphere the integral of $|h_1^{(1)}|^2 e_{1,\mathrm{TM}}$ exceeds not only $2\pi/3$, which the smaller constant would allow, but even $4\pi/3$. The integral of $|h_1^{(1)}|^2(1-\sqrt{1-e_{1,\mathrm{TM}}})$ is at least half as large and therefore exceeds $\pi/3$. Both spheres obey Theorem~\ref{thm:general}.
+\end{remark}
+
+\section{Proof of the Limit for Bodies of Every Size}\label{app:psi}
+
+\begin{proof}[Proof of Theorem~\ref{thm:psi}, Steps 3 to 5]
+\textbf{Step 3 (Convergence of the series).}
+Using $1-\sqrt{1-e} \ge e/2$, $w_\xi(x) \le \xi$, and strict monotonicity of $|h_\ell^{(1)}|^2$ (Lemma~\ref{lem:hankel}(ii)), splitting $(0,\infty)$ at any $x_0 > 0$ gives
+\begin{equation}\label{eq:split}
+I_\ell(\xi;B) \le \frac{2 B\,\xi}{|h_\ell^{(1)}(x_0)|^2} + \int_{x_0}^\infty w_\xi(x)\,\dd x.
+\end{equation}
+For $\ell > 4\xi$, taking $x_0 = \ell/2$ yields $|h_\ell^{(1)}(\ell/2)|^2 \ge ((2\ell-1)!!)^2(\ell/2)^{-2\ell-2} \ge c\,\ell^{-2}(4/\ee)^{2\ell}$ while $\int_{\ell/2}^\infty w_\xi\,\dd x \le C\ell\xi\ee^{-\ell/(2\xi)}$. Hence \eqref{eq:psi_law} converges exponentially and uniformly on compact subsets of $(0,\infty)$ to a continuous function $\Psi(\xi)$.
+
+\textbf{Step 4 (Small bodies).}
+For $\ell \ge 2$, Lemma~\ref{lem:hankel}(iii) gives $|h_\ell^{(1)}(x)|^2 \ge ((2\ell-1)!!)^2 x^{-2\ell-2}$, hence $I_\ell(\xi;B) \le \frac{2B}{((2\ell-1)!!)^2}\xi^{2\ell+3}\sup_{u>0}\frac{u^{2\ell+3}}{\ee^u - 1} = O(\xi^{2\ell+3})$, so $\sum_{\ell\ge 2}(2\ell+1)I_\ell = O(\xi^7)$ contributes $+O(\xi^3)$ to $\Psi(\xi)$. For $\ell = 1$, $|h_1^{(1)}(x)|^2 = x^{-4} + x^{-2} > x^{-4}$ yields the upper bound $I_1(\xi;B) \le 2B\xi^5 M_5$. For the matching lower bound, taking $1 - r(x) = \delta\,\mathbf{1}_{|x - \xi u_5| \le \xi\sqrt{\delta}}$ with $\delta$ solving $\int |h_1^{(1)}|^2(1-r)\,\dd x = B$ forces $\delta = \Theta(\xi^2) \to 0$, so $1 - r^2 = 2(1-r)(1-O(\xi^2))$ and $I_1(\xi;B) \ge 2B\xi^5 M_5(1 - O(\xi^2))$. Summing the three dipole modes ($m=-1,0,1$) with $B_{1,\mathrm{TM}} + B_{1,\mathrm{TE}} = 2\pi$ in the general class or $4\pi/3$ in the non-magnetic class yields \eqref{eq:small_xi}.
+
+\textbf{Step 5 (Large bodies).}
+Set $\nu := \ell + \frac{1}{2}$. By Olver's uniform Airy asymptotic expansion \cite{DLMF} of $h_\ell^{(1)}(x) = \sqrt{\pi/(2x)}\,H_\nu^{(1)}(x)$ for $x = \nu - (\nu/2)^{1/3} t$ ($1 \ll t \ll \nu^{4/15}$),
+\[
+\bigl|h_\ell^{(1)}(x)\bigr|^2 = \frac{\pi}{2x}\left(\frac{2}{\nu}\right)^{2/3}\bigl(\operatorname{Ai}(t)^2 + \operatorname{Bi}(t)^2\bigr)(1+o(1)) = \frac{1}{2^{1/3}\nu^{5/3}\sqrt{t}}\,\ee^{\frac{4}{3}t^{3/2}}\bigl(1 + O(t^{-3/2} + t^{5/2}\nu^{-2/3})\bigr),
+\]
+while for $x > \nu + \nu^{1/3}t$, $|h_\ell^{(1)}(x)|^2 = (x\sqrt{x^2-\nu^2})^{-1}(1 + O(t^{-3/2}))$.
+
+\emph{Upper bound:} Fix $\varepsilon \in (0,1/4)$. Modes $\ell < L_0(\varepsilon)$ contribute $O(\xi^{-2})$ and modes $\ell > 10\xi\ln\xi$ contribute $O(\xi^{-4})$ by \eqref{eq:split}. On the bulk $L_0(\varepsilon) \le \ell \le 10\xi\ln\xi$, set $x_0(\ell) := \nu - (\nu/2)^{1/3} t_+(\ell)$ with $t_+(\ell) := (\frac{1+\varepsilon}{4}\ln\nu)^{2/3} \ll \nu^{4/15}$. By \eqref{eq:rayleigh}, $x^2|h_\ell^{(1)}(x)|^2$ is a polynomial in $1/x$ with positive coefficients, so its logarithm is a convex function of $\ln x$. Therefore $-\frac{\dd}{\dd x}\ln|h_\ell^{(1)}|^2$ decreases in $x$, and on $(0,x_0(\ell)]$ it is smallest at $x_0(\ell)$. Hence on $(0,x_0(\ell)]$, $-\frac{\dd}{\dd x}\ln|h_\ell^{(1)}|^2 \ge 2^{4/3}\nu^{-1/3}t_+^{1/2}(1-o(1)) \gg \xi^{-1} \ge -\frac{\dd}{\dd x}\ln w_\xi$, so $w_\xi/|h_\ell^{(1)}|^2$ achieves its maximum at $x_0(\ell)$, giving
+\[
+I_\ell\!\left(\xi;\frac{\pi}{\ell}\right) \le \frac{2\pi}{\ell}\frac{w_\xi(x_0(\ell))}{|h_\ell^{(1)}(x_0(\ell))|^2} + \int_{x_0(\ell)}^\infty w_\xi(x)\,\dd x.
+\]
+Since $|h_\ell^{(1)}(x_0(\ell))|^2 \asymp \nu^{-(4-\varepsilon)/3}\allowbreak t_+^{-1/2}$, summing the first term against $2(2\ell+1)$ yields $O(\xi^{(10-\varepsilon)/3}\allowbreak(\ln\xi)^{1/3})$, which is $o(\xi^{-2/3})$ after dividing by $\xi^4$. Inverting $x_0(\ell) \le x$ gives $\ell \le \ell_+(x) = x + (x/2)^{1/3}\allowbreak(\frac{1+\varepsilon}{4}\ln_+ x)^{2/3} + O(1)$ (where $\ln_+ x := \max(\ln x, 0)$), so by Tonelli's theorem
+\[
+\sum_{\ell=1}^{\infty}2(2\ell+1)\int_{x_0(\ell)}^\infty w_\xi(x)\,\dd x = \int_0^\infty w_\xi(x)\Bigl[2x^2 + 2\cdot 2^{-2/3}(1+\varepsilon)^{2/3}x^{4/3}(\ln_+ x)^{2/3} + O(x)\Bigr]\dd x.
+\]
+Scaling $x = \xi u$ and using $\int_0^\infty \frac{u^3\,\dd u}{\ee^u-1} = \frac{\pi^4}{15}$ and $\int_0^\infty \frac{u^{7/3}\,\dd u}{\ee^u-1} = \Gamma(\frac{10}{3})\zeta(\frac{10}{3})$, then letting $\varepsilon \downarrow 0$, proves $\limsup_{\xi\to\infty}(\Psi_{\mathrm{gen}}(\xi)-1)/(\xi^{-2/3}(\ln\xi)^{2/3}) \le C_{\mathrm{Airy}}$.
+
+\emph{Matching lower bound, for both classes:} Fix $\varepsilon \in (0,1/4)$, set $x_{\mathrm{hi}}(\xi) := 4\xi\ln\xi$, and split the active range $1 \le \ell \le \xi\ln\xi$ at $\ell_1(\xi) := \lfloor \xi(\ln\xi)^{-2}\rfloor$.
+
+\emph{Low multipoles.} For $1 \le \ell < \ell_1(\xi)$, set $e_\ell^{\mathrm{test}}(x) := \mathbf{1}_{[\nu,\,x_{\mathrm{hi}}(\xi)]}(x)$. By Watson's strict Bessel modulus inequality $J_\nu(x)^2 + Y_\nu(x)^2 < \frac{2}{\pi}(x^2-\nu^2)^{-1/2}$ for all $x > \nu \ge 1/2$ \cite{DLMF},
+\[
+\int_\nu^{x_{\mathrm{hi}}(\xi)} \bigl|h_\ell^{(1)}(x)\bigr|^2\,\dd x < \int_\nu^{x_{\mathrm{hi}}(\xi)} \frac{\dd x}{x\sqrt{x^2-\nu^2}} < \frac{\pi}{2\nu} = \frac{\pi}{2\ell+1} \le B_{\ell,p},
+\]
+so $e_\ell^{\mathrm{test}}$ is strictly feasible for every $\ell \ge 1$ even in the non-magnetic TE class. Replacing $x_-(\ell)$ by $\nu$ on $1 \le \ell < \ell_1(\xi)$ forfeits at most $O(\xi^{-4}\sum_{\ell=1}^{\ell_1(\xi)} \ell\,\xi\,\ell^{1/3}(\ln\ell)^{2/3}) = O(\xi^{-2/3}(\ln\xi)^{-4}) = o(\xi^{-2/3}(\ln\xi)^{2/3})$ in $\Psi_{\mu=1}(\xi)$.
+
+\emph{High multipoles.} For $\ell_1(\xi) \le \ell \le \xi\ln\xi$, set $e_\ell^{\mathrm{test}}(x) := \mathbf{1}_{[x_-(\ell),\,x_{\mathrm{hi}}(\xi)]}(x)$, where $x_-(\ell) := \nu - (\nu/2)^{1/3}t_-(\ell)$ and $t_-(\ell) := (\frac{1-\varepsilon}{4}\ln\nu)^{2/3} \ll \nu^{4/15}$. On $[\nu, x_{\mathrm{hi}}(\xi)]$, Watson's inequality gives
+\[
+\int_\nu^{x_{\mathrm{hi}}} \bigl|h_\ell^{(1)}(x)\bigr|^2\,\dd x < \frac{1}{\nu}\arccos\!\left(\frac{\nu}{x_{\mathrm{hi}}}\right) = \frac{\pi}{2\nu} - \frac{1}{x_{\mathrm{hi}}}\bigl(1+O(\nu^2/x_{\mathrm{hi}}^2)\bigr) \le \frac{\pi}{2\nu} - \frac{1}{5\xi\ln\xi}
+\]
+(since $\nu/x_{\mathrm{hi}} \le 1/4 + o(1)$). On $[x_-(\ell),\nu]$, since $\nu \ge \xi(\ln\xi)^{-2}$, Airy integration gives $\int_{x_-(\ell)}^\nu |h_\ell^{(1)}|^2\,\dd x = O(\nu^{-1-\varepsilon/3}(\ln\nu)^{-2/3}) = O(\xi^{-1-\varepsilon/3}(\ln\xi)^{4/3+2\varepsilon/3}) \ll (5\xi\ln\xi)^{-1}$. Thus $\int_{x_-(\ell)}^{x_{\mathrm{hi}}} |h_\ell^{(1)}|^2\,\dd x < \frac{\pi}{2\nu} = \frac{\pi}{2\ell+1} \le B_{\ell,p}$ for all sufficiently large $\xi$, making $e_\ell^{\mathrm{test}}$ strictly feasible for both classes.
+
+Summing via Tonelli's theorem---noting that discarding $\ell > \xi\ln\xi$ omits at most $O(\xi^{-1}(\ln\xi)^3)$ and truncating $x > 4\xi\ln\xi$ omits at most $O(\xi^{-4}(\ln\xi)^3)$, both $o(\xi^{-2/3}(\ln\xi)^{2/3})$---and letting $\varepsilon \downarrow 0$ yields $\liminf_{\xi\to\infty}(\Psi_{\mu=1}(\xi)-1)/(\xi^{-2/3}(\ln\xi)^{2/3}) \ge C_{\mathrm{Airy}}$. Since $\Psi_{\mu=1} \le \Psi_{\mathrm{gen}}$, both classes share \eqref{eq:large_xi}. Finally, continuity on $(0,\infty)$ together with $\Psi(0^+) = 0$ and $\Psi(\infty) = 1$ proves global boundedness (ii).
+\end{proof}
+
+\paragraph{Where the maximum lies.}
+The computed value $4.39$ depends on quadrature only for $\xi$ between $0.07$ and $5$. For $\xi \ge 5$, \eqref{eq:split} with $x_0 = \ell/2$ and $\sum_{\ell\le 2x}2(2\ell+1) \le 8x^2+8x$ gives $\Psi_{\mathrm{gen}}(\xi) \le 4 + 1.49\,\xi^{-1} + 0.75\,\xi^{-3} < 4.31$. For $\xi \le 0.07$, the upper bounds of Step~4 add up to $\Psi_{\mathrm{gen}}(\xi) < 4.38$.
+
+\begin{remark}[Why both classes have the same correction]\label{rem:airy_te}
+The TE multipoles of a non-magnetic body have the smaller constant $\pi/(2\ell+1)$, and still the correction in \eqref{eq:large_xi} is the same. The reason is that the Planck distribution is exponentially small above $x_{\mathrm{hi}} \sim 4\xi\ln\xi$. Consider a TE multipole with $\ell \ge \xi(\ln\xi)^{-2}$ and set $\nu = \ell+\frac12$. If it emits nothing above $x_{\mathrm{hi}}$, it saves about $(4\xi\ln\xi)^{-1}$ of its budget. The band below the turning point $x = \nu$ that produces the correction costs only about $\nu^{-1-\varepsilon/3}(\ln\nu)^{-2/3}$, with the small $\varepsilon > 0$ of Step~5 above. For large $\xi$ this is much less than what was saved.
+
+At finite size the smaller constant does matter. Let
+\[
+\Psi_{\mathrm{TE}}^{\mu=1}(\xi) := \frac{15}{\pi^4\xi^4}\sum_{\ell=1}^\infty (2\ell+1)\,I_\ell\Bigl(\xi;\frac{\pi}{2\ell+1}\Bigr)
+\]
+be the limit that would hold if all multipoles had this constant, so that $\Psi_{\mu=1} = \frac{1}{2}(\Psi_{\mathrm{gen}} + \Psi_{\mathrm{TE}}^{\mu=1})$. For $\xi$ between $5$ and $500$ the computed difference $\Psi_{\mathrm{TE}}^{\mu=1}-1$ is only about $60\%$ of $\Psi_{\mathrm{gen}}-1$ (Appendix~\ref{app:numerics}).
+\end{remark}
+
+\section{Proof of the Limit from the Static Polarizability}\label{app:purcell}
+
+\begin{proof}[Proof of Theorem~\ref{thm:purcell}]
+\textbf{Step 1 (The optical theorem, averaged over directions).}
+In the basis of vector spherical waves (VSW), where $\bS_{\mathrm{vac}} = \bI$, an incident plane wave $(\hatk,\hate)$ with regular VSW expansion $\mathbf{a}_{\mathrm{inc}}(\hatk,\hate)$ satisfies $\sigma_{\mathrm{ext}}(\hatk,\hate;k) = \frac{2\pi}{k^2}\RePart[\mathbf{a}_{\mathrm{inc}}^\dagger(\bI - \bS(k))\mathbf{a}_{\mathrm{inc}}]$. By Schur's lemma for $SO(3)$, the average of $\mathbf{a}_{\mathrm{inc}}\mathbf{a}_{\mathrm{inc}}^\dagger$ over directions and polarizations is diagonal in $\ell$ and $m$. Its TM--TE entries vanish as well, because the two helicities of a linearly polarized wave contribute to them with opposite signs. Hence $\langle \mathbf{a}_{\mathrm{inc}}\mathbf{a}_{\mathrm{inc}}^\dagger\rangle_{\Omega,\mathrm{pol}} = \frac{1}{2}\bI$ (in agreement with the Mie cross section $\frac{2\pi}{k^2}\sum_\ell(2\ell+1)\RePart(a_\ell + b_\ell)$), so for any scatterer $\mathcal{B} \in \mathcal{P}(B_R)$,
+\[
+\langle\sigma_{\mathrm{ext}}(k)\rangle_{\Omega,\mathrm{pol}} = \frac{\pi}{k^2}\sum_\alpha \bigl(1 - \RePart S_{\alpha\alpha}(k)\bigr).
+\]
+For every channel $\alpha$, $e_\alpha = 1 - \sum_\beta |S_{\alpha\beta}|^2 \le 1 - |S_{\alpha\alpha}|^2 \le 1 - (\RePart S_{\alpha\alpha})^2$, so $\RePart S_{\alpha\alpha} \le \sqrt{1 - e_\alpha}$ and hence $1 - \RePart S_{\alpha\alpha} \ge 1 - \sqrt{1 - e_\alpha} \ge 0$; the identical bound holds for $a_\alpha$ using $\sum_\beta |S_{\beta\alpha}|^2$.
+
+\textbf{Step 2 (The sum rule of Sohl, Gustafsson and Kristensson).}
+For fixed $(\hatk,\hate)$ and $\hath = \hatk\times\hate$, relativistic causality of the forward scattering amplitude $f(\hatk,\hate;k)$ and the optical theorem $\sigma_{\mathrm{ext}}(\hatk,\hate;k) = \frac{4\pi}{k}\ImPart f(\hatk,\hate;k)$ yield the integrated extinction sum rule \cite{Purcell1969,Sohl2007}
+\[
+\frac{2}{\pi}\int_0^\infty \frac{\sigma_{\mathrm{ext}}(\hatk,\hate;k)}{k^2}\,\dd k \le \hate^T\balpha_e(0)\hate + \hath^T\balpha_m(0)\hath + \hate^T\balpha_{em}(0)\hath + \hath^T\balpha_{me}(0)\hate.
+\]
+Averaging uniformly over $(\hatk,\hate) \in SO(3)$ gives $\langle\hat{e}_i\hat{e}_j\rangle = \langle\hat{h}_i\hat{h}_j\rangle = \frac{1}{3}\delta_{ij}$ while $\langle\hat{e}_i\hat{h}_j\rangle = 0$ (since $\hatk\mapsto -\hatk$ flips $\hath$ at fixed $\hate$, so that the magnetoelectric cross terms cancel). Substituting Step 1 with $x = kR$ and applying Tonelli's theorem to the nonnegative terms $1-\sqrt{1-e_\alpha(x)}$ gives
+\[
+\pi R^3 \sum_\alpha \int_0^\infty \frac{1 - \sqrt{1 - e_\alpha(x)}}{x^4}\,\dd x \le \int_0^\infty \frac{\langle\sigma_{\mathrm{ext}}(k)\rangle_{\Omega,\mathrm{pol}}}{k^2}\,\dd k \le \frac{\pi}{6}\Tr\bigl(\balpha_e(0)+\balpha_m(0)\bigr),
+\]
+proving \eqref{eq:nl_purcell}. 
+
+\emph{The two bounds on $\Pi$.} We use the relation between $\bY$ and $\tilde{\bS}$ of Theorem~\ref{thm:general}, Step~7, for $\ell = 1$ on the sphere of radius $R' = R+\varepsilon$ and for real $s > 0$. As $s \to 0^+$, a TM dipole wave tends near the body to a uniform electric field along a coordinate axis, and its magnetic field vanishes. For a TE dipole wave the two fields change their roles. The outgoing wave is proportional to the dipole moment, so that $\tilde{S}_{\alpha\alpha}(s) = 1 + \frac{4}{3}\beta_\alpha s^3 + o(s^3)$, where $4\pi R'^3\beta_\alpha$ is the diagonal entry of $\balpha_e(0)$ (TM) or $\balpha_m(0)$ (TE) for this axis. The factor $\frac{4}{3}$ is the same for all bodies, and a conducting sphere gives its value. With $\Hhat_1^{(1)}(\ii s) = -\ee^{-s}(1+s^{-1})$ and $\Hhat_1^{(2)}(\ii s) = -\ee^{s}(1-s^{-1})$ we obtain
+\begin{equation}\label{eq:dipole_limit}
+\lim_{s\to 0^+}\frac{y_\alpha(s)}{s} = \frac{1}{3} + \frac{2}{3}\,\beta_\alpha .
+\end{equation}
+By the representation in Step~6 of that proof, $y_\alpha(s)/s$ increases when $s$ decreases to $0$, and by Step~5 it is at most $1$. The limit therefore exists for every body, and $\beta_\alpha$ is finite with $\beta_\alpha \le 1$. The same argument for $\be_\alpha \pm \be_\beta$ covers the other entries in the sum rule for fixed $(\hatk,\hate)$. Higher multipoles do not enter the static limit, because $\|\bY(s)\| \le s$ for $s > 0$ and therefore $\tilde{S}_{\alpha\beta}(s) - \delta_{\alpha\beta} = O(s^{\ell_\alpha+\ell_\beta+1})$. Adding the six dipoles and letting $\varepsilon \downarrow 0$ gives $\Tr(\balpha_e(0)+\balpha_m(0)) \le 24\pi R^3$, that is, $\frac{1}{2}\Pi \le 4\pi$. If the body is non-magnetic, then by Step~3 in the proof of Theorem~\ref{thm:nonmag} the limit \eqref{eq:dipole_limit} is at most $\frac{1}{3}$ for the TE dipoles. Hence $\beta_\alpha \le 0$ for every axis, $\balpha_m(0) \preceq \mathbf{0}$, and $\frac{1}{2}\Pi \le 2\pi$.
+
+\emph{A second argument.} If the body has no magnetoelectric coupling and both $\beps$ and $\bmu$ satisfy \eqref{eq:eps_condition}, then the two bounds also follow from a comparison of static fields. The quasi-static potential $\phi$ of the body satisfies $\nabla\cdot(\beps(s)\nabla\phi) = 0$ in $B_R$ and $\phi \sim -\bE_0\cdot\br + \frac{\balpha_e(s)\bE_0\cdot\br}{4\pi r^3}$ outside $B_R$. We compare it with the potential $\phi_{\mathrm{PEC}}$ of a perfectly conducting sphere, for which $\phi_{\mathrm{PEC}} = 0$ on $\partial B_R$ and $\phi_{\mathrm{PEC}} \sim -\bE_0\cdot\br + \frac{R^3\bE_0\cdot\br}{r^3}$. Green's identity on $\R^3\setminus B_R$ and integration by parts in $B_R$ yield
+\[
+4\pi R^3|\bE_0|^2 - \bE_0^T\balpha_e(s)\bE_0 = \int_{\R^3\setminus B_R}|\nabla(\phi - \phi_{\mathrm{PEC}})|^2\,\dd V + \langle\nabla\phi, \beps(s)\nabla\phi\rangle_{L^2(B_R)} \ge 0,
+\]
+also for non-symmetric or nonlocal $\beps(s)$ and for conductors. This gives $\balpha_e(0) \preceq 4\pi R^3\bI_3$ as $s \to 0^+$, and identically $\balpha_m(0) \preceq 4\pi R^3\bI_3$.
+
+Now let $\mathcal{B}$ obey Theorem~\ref{thm:nonmag} ($\mu \equiv \mu_0$ and $\frac{1}{2}(\beps(s)+\beps(s)^T)\succeq\bI$ on $s > 0$). We excite it with a uniform $\bH_0$ on $s > 0$ and set $\tilde{\bE} := \bE/s = \tilde{\bE}_0 + \tilde{\bE}_{\mathrm{sc}}$ with $\tilde{\bE}_0 = -\frac{\mu_0}{2}(\bH_0\times\br)$. Then $\nabla\times\tilde{\bE}_{\mathrm{sc}} = -\mu_0\bH_{\mathrm{sc}}$ and $\nabla\times\bH_{\mathrm{sc}} = \mathbf{J}_{\mathrm{ind}} = s^2\varepsilon_0(\beps(s)-\bI)\tilde{\bE}$, which yields
+\[
+-\mu_0\bH_0^T\balpha_m(0)\bH_0 = \mu_0\int_{\R^3}|\bH_{\mathrm{sc}}|^2\,\dd V + \lim_{s\to 0^+}s^2\varepsilon_0\langle\tilde{\bE}, (\beps(s)-\bI)\tilde{\bE}\rangle_{L^2(B_R)} \ge 0.
+\]
+This proves $\balpha_m(0) \preceq \mathbf{0}$, and hence $\frac{1}{2}\Pi \le 4\pi$ in general and $\frac{1}{2}\Pi \le 2\pi$ for non-magnetic bodies.
+
+\textbf{Step 3 (The combined limit).}
+Set $r_\alpha = \sqrt{1 - e_\alpha} \in [0,1]$. A single dual multiplier $\mu_{\mathrm{P}} \ge 0$ for \eqref{eq:nl_purcell} decouples the channels into the problems $\widehat{I}_\ell(\xi,\mu_{\mathrm{P}};B_{\ell,p})$. They are solved as in Step~2 of Theorem~\ref{thm:psi}, with $\lambda_{\ell,p} \ge 0$ enforcing complementary slackness on the constraint of each channel. Slater's condition holds at $r_\alpha \equiv 1$ for $\Pi > 0$. This yields strong duality, that is, \eqref{eq:unif_dual} with the spectrum \eqref{eq:unif_e}.
+
+The right side of \eqref{eq:unif_dual} does not decrease when $\Pi$ increases. With the caps of part~(i) this gives
+\[
+\Psi_{\mathrm{unif}}(\xi;\Pi(\mathcal{B})) \le \Psi_{\mathrm{unif}}(\xi;8\pi) = \Psi_{\mathrm{unif}}^{\mathrm{gen}}(\xi), \qquad
+\Psi_{\mathrm{unif}}(\xi;\Pi(\mathcal{B})) \le \Psi_{\mathrm{unif}}(\xi;4\pi) = \Psi_{\mathrm{unif}}^{\mu=1}(\xi),
+\]
+the second one in the non-magnetic class. We now evaluate \eqref{eq:unif_dual} at two values of $\mu_{\mathrm{P}}$. The value $\mu_{\mathrm{P}} = 2\sup_{x>0} x^4 w_\xi(x) = 2\xi^5 M_5$ forces $r_{\ell,p}^* \equiv 1$ and $\widehat{I}_\ell = 0$, which proves \eqref{eq:shape_t5} for all shapes and temperatures. The value $\mu_{\mathrm{P}} = 0$ yields $\Psi_{\mathrm{unif}}(\xi;\Pi) \le \Psi(\xi)$.
+
+For large $\xi$, the black test spectra in Step~5 of the proof of Theorem~\ref{thm:psi} use only
+\[
+\frac{4}{3}\sum_{\ell\ge1}\Bigl(\ell+\frac{1}{2}\Bigr)^{-2} + o(1) < 1.25 + o(1)
+\]
+of the shared budget $\frac{1}{2}\Pi \ge 2\pi$. They are therefore admissible here too, and \eqref{eq:large_xi} holds for $\Psi_{\mathrm{unif}}^{\mathrm{gen}}$ and $\Psi_{\mathrm{unif}}^{\mu=1}$.
+
+It remains to show that the two slopes in part~(iii) are exact, since \eqref{eq:shape_t5} gives them only as upper bounds. We use the window profile of Theorem~\ref{thm:psi}, Step~4, now normalized by $\int_0^\infty x^{-4}(1-r(x))\,\dd x = \frac{2\pi}{3}$. We take it in all six dipole channels if $\Pi = 8\pi$, and in the three TM dipole channels if $\Pi = 4\pi$, and set $r \equiv 1$ in all other channels. Then \eqref{eq:nl_purcell} holds with equality. Since $|h_1^{(1)}(x)|^2 = x^{-4}(1+x^2)$, each of these channels uses only $\frac{2\pi}{3}(1+O(\xi^2)) < \pi$ of its budget in \eqref{eq:thm1}. As in Step~4 of Theorem~\ref{thm:psi}, each of them contributes
+\[
+\int_0^\infty w_\xi(1-r^2)\,\dd x = \frac{4\pi}{3}M_5\,\xi^5\bigl(1-O(\xi^2)\bigr).
+\]
+Six channels give $\Psi_{\mathrm{unif}} \ge \frac{60M_5}{\pi^3}\,\xi\,(1-O(\xi^2))$, and three give $\Psi_{\mathrm{unif}} \ge \frac{30M_5}{\pi^3}\,\xi\,(1-O(\xi^2))$.
+\end{proof}
+
+\section{Proof of the Limits for Conductance and Two Bodies}\label{app:twobody}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twobody}]
+\textbf{Step 1 (Part (i)).}
+By Theorem~\ref{thm:general}, Step~7, $\sum_\alpha a_\alpha(x) = \sum_\alpha e_\alpha(x)$ for almost every $x > 0$, so
+\[
+\Pnet(T_1,T_2) = \int_0^\infty \frac{\dd\omega}{2\pi}\,[\Theta(\omega,T_1)-\Theta(\omega,T_2)]\sum_\alpha e_\alpha(\omega R/c).
+\]
+For $T_1 > T_2$, $w_{\xi_1} - w_{\xi_2} > 0$ decays exponentially at $+\infty$, so Theorems~\ref{thm:psi}--\ref{thm:purcell} apply (and symmetrically for $T_1 < T_2$). Dividing by $T_1 - T_2$ and taking $T_1 \to T_2 = T$ by dominated convergence gives
+\[
+\Grad(R,T) = \frac{\kB c}{2\pi R}\sum_\alpha \int_0^\infty w_\xi^{(G)}(x) e_\alpha(x)\,\dd x.
+\]
+Dividing by $\GSB = 16\pi R^2\sigma T^3 = \frac{4\pi^3}{15}\frac{\kB c}{R}\xi^3$ yields \eqref{eq:Grad} with prefactor $\frac{15}{8\pi^4\xi^3}$. The small-$\xi$ slopes follow, as upper bounds, from $\sup_{x>0} x^4 w_\xi^{(G)}(x) = \xi^4 M_6$. They are exact by the window profiles of Theorem~\ref{thm:psi}, Step~4, and Theorem~\ref{thm:purcell}, Step~3, now centered at $x = \xi u_6$.
+
+Step~5 in the proof of Theorem~\ref{thm:psi} also applies to this weight, because $w_\xi^{(G)} \le 1$ and $-\frac{\dd}{\dd x}\ln w_\xi^{(G)} \le \xi^{-1}$. With $\int_0^\infty 2x^2\,w_\xi^{(G)}\,\dd x = \frac{8\pi^4}{15}\,\xi^3$ it gives $\Psi_G(\xi) \to 1$ as $\xi \to \infty$.
+
+\textbf{Step 2 (Part (ii)).}
+\emph{The average over orientations.} In the far field the heat exchange is given by the Landauer trace \cite{Kruger2012}
+\[
+\mathcal{T}_{12}^{\mathrm{FF}}(\omega) = \frac{k^2}{4\pi^2 d^2}\Tr_{2\times 2}\!\left[\mathbf{\Sigma}_{\mathrm{em},1}(\hat{\mathbf{n}}_{12})\,\mathbf{\Sigma}_{\mathrm{abs},2}(\hat{\mathbf{n}}_{12})\right].
+\]
+We average independently over the rotations of each body. Each averaged $2\times 2$ cross section is invariant under the rotations $SO(2)$ around the propagation axis $\hat{\mathbf{n}}_{12}$ and therefore lies in the span of $\{\bI_2, \boldsymbol{\sigma}_y\}$. In the basis of the two circular polarizations (helicity $\pm$) it is diagonal,
+\[
+\langle\mathbf{\Sigma}_{\mathrm{em},1}\rangle_{SO(3)} = \frac{\pi}{k^2}\operatorname{diag}(E_{1,+}, E_{1,-}), \qquad
+\langle\mathbf{\Sigma}_{\mathrm{abs},2}\rangle_{SO(3)} = \frac{\pi}{k^2}\operatorname{diag}(A_{2,+}, A_{2,-}),
+\]
+with $E_{1,+}+E_{1,-}=E_1$ and $A_{2,+}+A_{2,-}=A_2$. The averaged trace is
+\[
+\langle\mathcal{T}_{12}^{\mathrm{FF}}(\omega)\rangle_{SO(3)} = \frac{1}{4 d^2 k^2}\bigl(E_{1,+}A_{2,+} + E_{1,-}A_{2,-}\bigr).
+\]
+Reflections swap the helicities. In the average over $O(3)$ they eliminate the $\boldsymbol{\sigma}_y$ component, and we obtain
+\[
+\langle\mathbf{\Sigma}_{\mathrm{em},1}\rangle_{O(3)} = \langle\sigma_{\mathrm{em},1}\rangle_{\Omega,\mathrm{pol}}\bI_2 = \frac{\pi}{2k^2}E_1\bI_2, \qquad
+\langle\mathbf{\Sigma}_{\mathrm{abs},2}\rangle_{O(3)} = \langle\sigma_{\mathrm{abs},2}\rangle_{\Omega,\mathrm{pol}}\bI_2 = \frac{\pi}{2k^2}A_2\bI_2,
+\]
+where $\langle\sigma_{\mathrm{em},1}\rangle = \langle\sigma_{\mathrm{abs},1}\rangle$ almost everywhere by Theorem~\ref{thm:general}, Step~7. The trace is then $\frac{1}{8 d^2 k^2} E_1 A_2$, which gives \eqref{eq:Q12_ff}. The average over $SO(3)$ gives the same result whenever at least one body is achiral, that is, if $E_{1,+}=E_{1,-}=\frac{1}{2}E_1$ or $A_{2,+}=A_{2,-}=\frac{1}{2}A_2$. For two chiral bodies the trace averaged over $SO(3)$ alone is at most $\frac{1}{4 d^2 k^2} E_1 A_2$, and the heat exchange is then at most twice the right-hand side of \eqref{eq:Q12_bound}.
+
+\emph{Separation of the two bodies.} The Cauchy--Schwarz inequality in $L^2((0,\infty),\dd\rho)$ gives
+\[
+\langle\dot{Q}_{1\to 2}^{\mathrm{FF}}\rangle_{\mathrm{orient}} \le \frac{1}{8 d^2}\|E_1\|_{L^2(\rho)}\|A_2\|_{L^2(\rho)}.
+\]
+We split $E_1(kR_1) = E_1^{\le}(k) + E_1^{>}(k)$ at $\ell = L_1(k)$. The first part satisfies $E_1^{\le} \le 2L_1(L_1+2)$ pointwise. Minkowski's inequality in $L^2(\rho)$ adds the two parts and, within the second part, the single multipoles, for which we use $e_\alpha^2 \le e_\alpha$ on $[0,1]$. With the same estimates for $A_2$ this yields \eqref{eq:Q12_bound}. The bound is finite because $L_j(L_j+2) \in L^2(\rho)$ and the integrals decay exponentially in $\ell$.
+
+For the two choices of $L_j$ we set $\tau_{j,1} := R_j\kB T_1/(\hbar c) = \tilde{\xi}_j$ and $\tau_{j,2} := R_j\kB T_2/(\hbar c)$.
+
+\emph{Large bodies.} Let $L_j(k) = \lfloor k R_j\rfloor$. This cutoff vanishes for $k < R_j^{-1}$ and so removes the $k^{-2}$ singularity of $\dd\rho$ at $k = 0$. Up to a relative error $O(\tilde{\xi}_{\min}^{-1})$, the leading term is
+\[
+\frac{R_1^2 R_2^2}{2 d^2}\int_0^\infty \frac{\dd\omega}{2\pi}\,k^2\,[\Theta(\omega,T_1) - \Theta(\omega,T_2)] = \dot{Q}_{1\to 2}^{\mathrm{BB,FF}}.
+\]
+The multipoles with $\ell > kR_j$ form the tail at the Airy turning point. Relative to the leading term it contributes $O(\tilde{\xi}_j^{-1/3}(\ln\tilde{\xi}_j)^{1/3})$, uniformly over all $0 \le T_2 < T_1$. Indeed,
+\[
+\frac{\tau_{j,1}^3 - \tau_{j,2}^3}{\tau_{j,1}^4 - \tau_{j,2}^4} \le \frac{1}{\tau_{j,1}}, \qquad
+w_{\tau_{j,1}}(\ell) - w_{\tau_{j,2}}(\ell) \le (\tau_{j,1} - \tau_{j,2})\,\frac{(\ell/\tau_{j,1})^2\ee^{\ell/\tau_{j,1}}}{(\ee^{\ell/\tau_{j,1}}-1)^2},
+\]
+and these two inequalities keep the ratio of the Airy tail to the leading term $\mathcal{J}_{j,\mathrm{lead}}^{1/2}$ of $\mathcal{J}_j^{1/2}$ bounded uniformly as $T_2 \to T_1^-$.
+
+\emph{Small bodies.} Let $L_j \equiv 0$. With the variable $x = k R_j$ we have
+\[
+\dd\rho(\omega) = \frac{\hbar c^2}{2\pi}\,\frac{w_{\tau_{j,1}}(x)-w_{\tau_{j,2}}(x)}{x^2}\,\dd x,
+\]
+and for all $0 \le T_2 < T_1$
+\[
+x^2\bigl[w_{\tau_{j,1}}(x)-w_{\tau_{j,2}}(x)\bigr] = \int_{\tau_{j,2}}^{\tau_{j,1}}\tau^2\, \frac{(x/\tau)^4\ee^{x/\tau}}{(\ee^{x/\tau}-1)^2}\,\dd\tau \le \frac{M_4'}{3}\bigl(\tau_{j,1}^3 - \tau_{j,2}^3\bigr).
+\]
+The maximum $M_4'$ is attained at $u_4' \approx 3.830016$. This bounds each dipole channel integral,
+\[
+\int_0^\infty e_{1,p}\,\dd\rho \le \frac{R_j^3}{2\pi}\,\frac{\kB^3(T_1^3-T_2^3)}{\hbar^2 c}\cdot \frac{2 B_{1,p} M_4'}{3}.
+\]
+For $T_2 \to 0$ we have $\sup_{x>0} x^2 w_{\tau_{j,1}}(x) = M_3 \tau_{j,1}^3$, which replaces $M_4'$ by $3M_3$, with equality to leading order. The integral of a channel of higher degree $\ell$ is $O(\tilde{\xi}_j^{2\ell+1})$, so its square root in $\mathcal{J}_j^{1/2}$ is $O(\tilde{\xi}_j^{\ell+1/2})$. The relative correction is thus $O(\tilde{\xi}_{\max})$ and comes from $\ell = 2$.
+
+In $\mathcal{J}_j^{1/2}$ the dipoles add up to the factor $3(\sqrt{B_{1,\mathrm{TM}}} + \sqrt{B_{1,\mathrm{TE}}})$. For $B_{1,\mathrm{TM}} = B_{1,\mathrm{TE}} = \pi$ this yields the stated bound. When both bodies are non-magnetic, the bound is multiplied by $\frac{(\sqrt{\pi}+\sqrt{\pi/3})^2}{(2\sqrt{\pi})^2} = \frac{2+\sqrt{3}}{6}$.
+\end{proof}
+
+\paragraph{The constants for small sizes.}
+We collect them here. In part~(i) of Theorem~\ref{thm:twobody}, as $\xi \to 0^+$,
+\[
+\Psi_G(\xi) \sim \frac{45 M_6}{2\pi^3}\,\xi \approx 84.3456\,\xi, \qquad
+\Psi_G(\xi) \sim \frac{15 M_6}{\pi^3}\,\xi \approx 56.2304\,\xi, \qquad
+\Psi_G(\xi) \sim \frac{15 M_6}{2\pi^3}\,\xi \approx 28.1152\,\xi
+\]
+for general bodies, for non-magnetic bodies, and for non-magnetic bodies that satisfy (H4), if we use Theorem~\ref{thm:purcell}. Here $M_6 := \max_{u>0} u^6\ee^u/(\ee^u-1)^2 \approx 116.232978$ is attained at $u_6 \approx 5.969409$. In the last bound of part~(ii) the constant improves in two cases. For $T_2 \to 0$ we may replace $M_4'$ by $3M_3 \approx 4.264306$, where $M_3 := \max_{u>0} u^3/(\ee^u-1) \approx 1.421435$, so that the prefactor becomes $\frac{9M_3}{2d^2}$. If both bodies are non-magnetic, the bound is smaller by the factor $\frac{(1+1/\sqrt{3})^2}{4} = \frac{2+\sqrt{3}}{6} \approx 0.622008$. For equal radii the bound is proportional to $R^3T^3/d^2$, as for two small spheres whose dipole resonances coincide.
+
+\section{Details of the Computations}\label{app:numerics}
+
+\paragraph{Quadrature.}
+We solve the optimization problems of Theorems~\ref{thm:psi}--\ref{thm:twobody} for $\xi$ between $10^{-4}$ and $500$. Each optimal spectrum is
+positive on an interval $(x_1,x_2)$. We find its end points by bracketing and integrate with $96$-point Gauss--Legendre quadrature. For small
+$\xi$ the multiplier $\lambda$ is close to its largest value $M_{\ell,\xi}$, and we solve for $\log(1-\lambda/M_{\ell,\xi})$ instead. At
+$\xi = 10^{-4}$ the results agree with the slopes of the theorems up to a relative error below $6\times10^{-7}$. With $192$ quadrature points the
+values at $\xi = 0.01$, $0.16$, $1.0$ and $10.0$ change by less than $10^{-12}$ in relative terms. At $\xi = 500$ we sum up to
+$\ell = 14{,}540$. The constants are the CODATA 2018 values, with $\hbar c/\kB = 2289.885\,\mu\mathrm{m}\cdot\mathrm{K}$, so that $\lambda_T = 7.63295\,\mu\mathrm{m}$ at $300\,\mathrm{K}$, and
+$\sigma = 5.670374\times10^{-8}\,\mathrm{W}\cdot\mathrm{m}^{-2}\cdot\mathrm{K}^{-4}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig1_universal_curves.pdf}
+\caption{The five limits of Table~\ref{tab:landmarks}, (a)~for all sizes and (b)~near the maximum, there without the dotted one. The legend gives the maxima. In the shaded range $\xi < 0.05086$, non-magnetic bodies that satisfy (H4) stay below the blackbody power $4\pi R^2\sigma T^4$. The limit of the general class exceeds $1$ for $\xi > 0.01649$, and a load reaches $1.188$ at $\xi = 0.02$. Open symbols are the ideal loads of Table~\ref{tab:realizability}, which satisfy (H1)--(H3). Squares and triangles are the homogeneous spheres of that table, which satisfy (H1)--(H4) and stay below $\Psi_{\mathrm{unif}}$.}
+\label{fig:universal}
+\end{figure}
+
+For $\xi \ge 1$ the multiplier $\mu_{\mathrm{P}}$ of the static polarizability is zero in the general class, and there
+$\Psi_{\mathrm{unif}}^{\mathrm{gen}} = \Psi_{\mathrm{gen}}$. In the non-magnetic class it stays positive, but $\Psi_{\mathrm{unif}}^{\mu=1}$ and
+$\Psi_{\mu=1}$ differ by less than $10^{-4}$ for $\xi \ge 5$, by less than $10^{-5}$ for $\xi \ge 10$, and by less than $10^{-10}$ at
+$\xi = 500$.
+
+\paragraph{Single multipoles.}
+We integrate over $x \in [10^{-9},10^4]$. For the resistive load $W_{L,\alpha}(s) = R_0$, Step~8 in the proof of Theorem~\ref{thm:general} guarantees the
+fraction $R_0/(R_0+1)$ of the limit, which is $99.900\%$ for $R_0 = 1000$. The computed fraction is $99.9999\%$ for $\ell = 1,2,3$. For $R_0 = 100$ it
+is above $99.99\%$ for $\ell \le 4$. The non-magnetic Ohmic sphere $\varepsilon(s) = 1+\sigma/s$ with $\sigma = 1000$ reaches $99.53\%$, $99.35\%$,
+$99.18\%$ and $99.02\%$ of $\pi/(2\ell+1)$ in the TE multipoles with $\ell = 1,2,3,4$. Here we compute the logarithmic derivatives $D_\ell(mx)$ of the
+Mie coefficients, where $m$ is the refractive index, by a recurrence that starts above $\max|mx|$.
+
+The non-magnetic Drude sphere has $\omega_pR/c = 0.2$ and $\gamma R/c = 0.5$. It reaches $99.77\%$ of the limit $2\pi$ in Theorem~\ref{thm:purcell}(i). In its TM multipole with $\ell = 1$ we find
+$\int_0^\infty |h_1^{(1)}|^2 e_{1,\mathrm{TM}}\,\dd x = 4.223$, which is larger than $4\pi/3 \approx 4.189$. For a non-magnetic Ohmic sphere with
+$\sigma = 1$ this integral is $4.688$, and the integral of $|h_1^{(1)}|^2(1-\sqrt{1-e_{1,\mathrm{TM}}})$ is $0.815\pi$, which is larger than $\pi/3$. So the
+bound of Theorem~\ref{thm:nonmag} does not extend to the TM multipoles (Remark~\ref{rem:diamag}).
+
+\paragraph{Loads and spheres with random parameters.}
+We also drew loads and spheres at random, to see how close they come to the limits. The $250$ loads have four or six coupled ports and are
+nonreciprocal. Their impedance is
+\[
+\bW_L(s) = \mathbf{R}_0 + \mathbf{A}_0 + s\mathbf{L}_0 + \sum_{k=1}^2 \frac{s+g_k}{(s+g_k)^2 + \omega_k^2}\,\mathbf{B}_k .
+\]
+The matrices $\mathbf{R}_0$, $\mathbf{L}_0$ and $\mathbf{B}_k$ are positive definite Wishart matrices, and $\mathbf{A}_0$ is real and skew-symmetric. All scales are
+drawn log-uniformly, for $\mathbf{R}_0$ from $[10^{-1.5}, 10]$, for $\mathbf{L}_0$ from $[10^{-1}, 10^{1.5}]$, for $\mathbf{A}_0$ from
+$[10^{-0.5}, 10^{1.2}]$, for $\mathbf{B}_k$ from $[10^{-1}, 10]$, and $g_k$ and $\omega_k$ from $[10^{-1}, 10^{0.8}]$. In the $1{,}200$ multipoles of these loads the
+emissivity and the absorptivity differ by up to $0.2854$. Both reach up to $99.93\%$ of $\pi/\ell$.
+
+The $150$ spheres are homogeneous. In $75$ of them only $\varepsilon$ varies, and in the other $75$ also $\mu$. Each function has three Lorentz
+oscillators with log-uniform strengths $S_k \in [10^{-0.5}, 10^2]$, frequencies $\omega_{0,k} \in [0.1, 10]$ and damping
+$\gamma_k/\omega_{0,k} \in [10^{-0.7}, 10^{0.5}]$. A conductivity term $\ii\sigma_e/x$ with $\sigma_e \in [0.1, 100]$ is added to $\varepsilon$ with probability
+$0.4$, and a term $\ii\sigma_m/x$ with $\sigma_m \in [0.1, 31.6]$ to $\mu$ with probability $0.3$. We integrate over $x \in [10^{-4}, 200]$, for single
+multipoles with $\ell \le 4$ and for the sum in Theorem~\ref{thm:purcell} with $\ell \le 14$. The part above $x = 200$ is small, since Watson's inequality gives
+\[
+\int_{200}^\infty |h_\ell^{(1)}(x)|^2\,\dd x < \frac{1}{\ell+1/2}\arcsin\Bigl(\frac{\ell+1/2}{200}\Bigr) < 0.00501 ,
+\]
+which is at most $1.44\%$ of $\pi/(2\ell+1)$ for $\ell \le 4$. The part of the Ohmic dipole below $x = 10^{-4}$ is at most
+$4\times10^{-4}/\sigma \le 4\times10^{-3}$, less than $0.13\%$ of $\pi$. For Theorem~\ref{thm:purcell} we use the exact static polarizability of each sphere. The largest fractions of the limits are $93.11\%$ (TM), $97.32\%$ (TE) and $99.13\%$ (Theorem~\ref{thm:purcell}) for the non-magnetic
+spheres, and $97.66\%$, $98.37\%$ and $95.31\%$ for the others.
+
+\paragraph{Optimized loads and spheres.}
+For Table~\ref{tab:realizability} we use the multipoles up to $\ell_{\max} = \min(\max(6, \lfloor 10\xi\rfloor + 6), 55)$. The loads act on each multipole
+separately, with
+\[
+W_{L,\ell}(s) = R_0 + sL_0 + \sum_{k=1}^{4} \frac{c_k(s+d_k)}{(s+d_k)^2+\omega_k^2}, \qquad R_0, L_0, c_k, d_k, \omega_k > 0 .
+\]
+In the non-magnetic class the interior vacuum admittance $Y_{\mathrm{vac},\ell}^{\mathrm{TE}}(s)$ is added in the TE multipoles. The spheres have five Lorentz
+oscillators and a term $\ii\sigma/x$ in $\varepsilon$, and for the column $(\varepsilon,\mu)$ also in $\mu$. We evaluate the final values on a logarithmic
+grid of $4{,}000$ points on $[0.02\xi, 22\xi]$, and compare the even with the odd grid points, since a narrow resonance could fall between them. For the
+spheres the relative difference is at most $7.4\times10^{-9}$. For the loads we refine to $16{,}000$ points and an adaptive quadrature wherever a multipole
+differs by more than $10^{-3}$. After that the relative difference is at most $4.8\times10^{-5}$ in the general class and $6.7\times10^{-4}$ in the
+non-magnetic one.
+
+The loads reach $98.1\%$ of the general limit and $98.2\%$ of the non-magnetic one at $\xi = 0.01$, and $98.7\%$ and $98.8\%$ at $\xi = 0.02$. The spheres with
+variable $\varepsilon$ and $\mu$ reach $91.1\%$ of $\Psi_{\mathrm{unif}}^{\mathrm{gen}}$ at $\xi = 0.02$ and $70.6\%$ at $\xi = 0.16$, where their value is largest. The
+non-magnetic spheres reach $91.6\%$ of $\Psi_{\mathrm{unif}}^{\mu=1}$ at $\xi = 0.02$ and $63.5\%$ at $\xi = 0.25$. The fractions are smaller near the maximum of the
+limit, for $\xi$ between $0.16$ and $0.50$, because there several multipoles have to be matched at the same time.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_airy_asymptotics_two_body.pdf}
+\caption{(a)~The difference $\Psi(\xi)-1$ for large bodies, for the general limit, the non-magnetic limit, and the TE multipoles of the non-magnetic limit alone, with the leading term $C_{\mathrm{Airy}}\,\xi^{-2/3}(\ln\xi)^{2/3}$ of Theorem~\ref{thm:psi}(iv). (b)~The limits of Theorem~\ref{thm:twobody} for the conductance and for the heat exchange of two bodies with equal radius and a cold receiver, averaged over rotations and reflections, divided by the blackbody values. Theorem~\ref{thm:purcell} is not used here.}
+\label{fig:airy_thm5}
+\end{figure}
+
+\paragraph{Dust grains.}
+The tables \cite{Draine1984,Laor1993} give the ratio $\langle Q_{\mathrm{em}}\rangle_P(a,T) = \Prad(T)/(4\pi a^2\sigma T^4)$ with a stated numerical tolerance of
+$3\times10^{-5}$. We use all $25$ radii and the $22$ temperatures up to $1259\,\mathrm{K}$, below the upper cutoff of the tables at $1500\,\mathrm{K}$. These are
+$550$ values for each of the three materials, with $\xi$ between $4.37\times10^{-6}$ and $5.50$. The largest value for silicate is $1.4721$ at
+$\xi = 0.6099$, where $\Psi_{\mathrm{unif}}^{\mu=1} = 2.42996$. For silicon carbide it is $1.1988$, for $a = 3.0\,\mu\mathrm{m}$ at $501.2\,\mathrm{K}$, where $\xi = 0.6566$
+and $\Psi_{\mathrm{unif}}^{\mu=1} = 2.38278$, so that the fraction is $50.3\%$. The largest fractions occur for $a = 10.0\,\mu\mathrm{m}$ at $1259\,\mathrm{K}$, where
+$\xi = 5.498$ and $\Psi_{\mathrm{unif}}^{\mu=1} = 1.38437$. They are $75.20\%$ for silicate, with the value $1.041$, and $68.46\%$ for silicon carbide.
+
+\paragraph{Laboratory materials.}
+We compute $\Psi_{\mathrm{Mie}} = \Prad/(4\pi R^2\sigma T^4)$ with Mie theory for nine radii and two temperatures, with $\xi \le 8.74$. The logarithmic grid has
+$6{,}000$ points and a step of $0.12\%$, which resolves the phonon resonances down to a relative width of $0.5\%$. Table~\ref{tab:real} lists the materials. Where the optical
+constants cover only a part of the thermal spectrum, we integrate over this part and omit the rest. For $\mathrm{SiO}_2$ we join the data of
+\cite{Kischkat2012} on $[1.54, 14.286]\,\mu\mathrm{m}$ and those of \cite{Kitamura2007,Popova1972} from $14.411\,\mu\mathrm{m}$ to $50.0\,\mu\mathrm{m}$. For 6H-SiC we use the
+oscillator model of \cite{Spitzer1959} for the ordinary ray as an isotropic permittivity, with $\varepsilon_\infty = 6.7$,
+$\omega_{\mathrm{LO}} = 969\,\mathrm{cm}^{-1}$, $\omega_{\mathrm{TO}} = 793\,\mathrm{cm}^{-1}$ and $\Gamma = 4.76\,\mathrm{cm}^{-1}$. A sphere of $\mathrm{SiO}_2$ with
+$R = 20\,\mu\mathrm{m}$ at $300\,\mathrm{K}$ has $\Psi_{\mathrm{Mie}} = 0.9202$.
+
+\begin{table}[htbp]
+\centering
+\caption{Emission of spheres compared with the non-magnetic limit of Theorem~\ref{thm:purcell}. The third column says which part of the Planck spectrum the data cover at $300\,\mathrm{K}$ and at $1000\,\mathrm{K}$. The fourth column is the largest value of $\Prad/(4\pi R^2\sigma T^4)$, and the last one the largest fraction of the limit.}
+\label{tab:real}
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Material & Wavelengths ($\mu\mathrm{m}$) & Coverage & Largest value & Largest fraction \\
+\midrule
+Silicate, dust model \cite{Draine1984,Laor1993} & all & full & $1.4721$ & $75.2\%$ ($\xi=5.50$) \\
+Silicon carbide, dust model \cite{Laor1993} & all & full & $1.1988$ & $68.5\%$ ($\xi=5.50$) \\
+Graphite, dust model \cite{Draine1984,Laor1993} & all & full & $0.7210$ & $40.4\%$ ($\xi=5.50$) \\
+\midrule
+$\mathrm{SiO}_2$ \cite{Kischkat2012,Kitamura2007,Popova1972} & $1.54$--$50.0$ & $96.9\%$, $98.4\%$ & $0.9491$ ($300\,\mathrm{K}$) & $56.9\%$ ($R=20\,\mu\mathrm{m}$) \\
+$\mathrm{Si}_3\mathrm{N}_4$ \cite{Kischkat2012} & $1.54$--$14.3$ & $53.1\%$, $94.9\%$ & $0.7348$ ($300\,\mathrm{K}$) & $30.8\%$ ($R=20\,\mu\mathrm{m}$) \\
+6H-SiC, oscillator model \cite{Spitzer1959} & all & full & $0.2686$ ($300\,\mathrm{K}$) & $16.6\%$ ($R=20\,\mu\mathrm{m}$) \\
+Tungsten \cite{Ordal1988} & $0.667$--$200$ & above $99.9\%$ & $0.0907$ ($1000\,\mathrm{K}$) & $4.5\%$ ($R=20\,\mu\mathrm{m}$) \\
+Silver \cite{Rakic1998} & $0.248$--$12.4$ & $42.7\%$, $94.9\%$ & $0.0250$ ($1000\,\mathrm{K}$) & $1.4\%$ ($R=0.1\,\mu\mathrm{m}$) \\
+Gold \cite{Ordal1987} & $0.667$--$286$ & above $99.9\%$ & $0.0224$ ($1000\,\mathrm{K}$) & $2.9\%$ ($R=0.1\,\mu\mathrm{m}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Thin films and ribbons.}
+For the silicon nitride film of Section~\ref{sec:num_real}, $t/\lambda_T = 0.06367$. For an isolated body of thickness $100\,\mathrm{nm}$ that satisfies the hypotheses of
+Corollary~\ref{cor:thinfilm} with $\beps(0^+)\preceq 3.9\bI$, the corollary gives $\Prad/(2A_{\mathrm{face}}\sigma T^4) \le 0.294$ at $300\,\mathrm{K}$ and $\le 0.147$ at
+$150\,\mathrm{K}$. For static permittivities between $3.8$ and $3.9$ the first number lies between $0.284$ and $0.294$. For the change of the power with
+temperature, the kernel of Theorem~\ref{thm:twobody}(i) multiplies the bound by $M_6/(4M_5) \approx 1.371$. This gives $0.402$ at $300\,\mathrm{K}$ and $0.201$ at
+$150\,\mathrm{K}$.
+
+\paragraph{Large bodies, conductance, and two bodies.}
+At $\xi = 500$ we find $\Psi_{\mathrm{gen}} - 1 = 0.02948$ and $\Psi_{\mu=1} - 1 = 0.02387$, and the TE multipoles alone give
+$\Psi_{\mathrm{TE}}^{\mu=1} - 1 = 0.01826$. A heuristic expansion suggests that the next term is smaller than the leading one only by a factor of order
+$(\ln\ln\xi)/\ln\xi$, which would explain the slow convergence.
+
+The curves in Figure~\ref{fig:airy_thm5}(b) use Theorems~\ref{thm:general} and~\ref{thm:nonmag} and not the static polarizability. The conductance limit is computed for
+$\xi$ between $10^{-3}$ and $20$. It is smaller than $1$ for $\xi \le 0.01200$ in the general class and for $\xi \le 0.01824$ in the non-magnetic one. At
+$\xi = 10^{-3}$ it agrees with the slopes $84.3456$ and $56.2304$ of Theorem~\ref{thm:twobody}(i) up to a relative difference below $10^{-4}$. Under (H4) the
+static polarizability lowers the non-magnetic slope to $28.1152$. For two bodies of equal radius and $T_2 \to 0$ we write $\xi$ for
+$\tilde\xi_1 = \tilde\xi_2$ and compute the ratio $\dot{Q}_{\max}/\dot{Q}_{1\to 2}^{\mathrm{BB,FF}}$ for $\xi$ between $0.01$ and $20$. For small $\xi$ it is
+$\frac{270M_3}{\pi^3}\,\xi^{-1}(1+O(\xi)) \approx 12.378\,\xi^{-1}$ in the general class. When both bodies are non-magnetic it is smaller by the factor
+$\frac{2+\sqrt3}{6} \approx 0.6220$, which gives $7.699\,\xi^{-1}$. At $\xi = 0.01$ the computed ratios are at most $1{,}275$ and $794$.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{Stefan1879}
+J.~Stefan,
+``{\"U}ber die Beziehung zwischen der W{\"a}rmestrahlung und der Temperatur,''
+\textit{Sitzungsber. Kaiserl. Akad. Wiss. Math.-Naturwiss. Cl.} \textbf{79}, 391--428 (1879).
+\bibitem{Boltzmann1884}
+L.~Boltzmann,
+``Ableitung des Stefan'schen Gesetzes, betreffend die Abh{\"a}ngigkeit der W{\"a}rmestrahlung von der Temperatur aus der electromagnetischen Lichttheorie,''
+\textit{Ann. Phys.} \textbf{258}, 291--294 (1884),
+doi:10.1002/andp.18842580616.
+\bibitem{Planck1900}
+M.~Planck,
+``Zur Theorie des Gesetzes der Energieverteilung im Normalspectrum,''
+\textit{Verh. Dtsch. Phys. Ges.} \textbf{2}, 237--245 (1900).
+\bibitem{Draine1984}
+B.~T.~Draine and H.~M.~Lee,
+``Optical properties of interstellar graphite and silicate grains,''
+\textit{Astrophys. J.} \textbf{285}, 89--108 (1984),
+doi:10.1086/162480.
+\bibitem{Laor1993}
+A.~Laor and B.~T.~Draine,
+``Spectroscopic constraints on the properties of dust in active galactic nuclei,''
+\textit{Astrophys. J.} \textbf{402}, 441--468 (1993),
+doi:10.1086/172149.
+\bibitem{Simovski2015}
+C.~Simovski, S.~Maslovski, I.~Nefedov, S.~Kosulnikov, P.~Belov, and S.~Tretyakov,
+``Hyperlens makes thermal emission strongly super-Planckian,''
+\textit{Photonics Nanostruct. Fundam. Appl.} \textbf{13}, 31--41 (2015),
+doi:10.1016/j.photonics.2014.12.005.
+\bibitem{Maslovski2014}
+S.~I.~Maslovski and C.~R.~Simovski,
+``Equivalent circuit analysis of super-Planckian emission into far field,''
+preprint arXiv:1401.4013 (2014).
+\bibitem{Biehs2016}
+S.-A.~Biehs and P.~Ben-Abdallah,
+``Revisiting super-Planckian thermal emission in the far-field regime,''
+\textit{Phys. Rev. B} \textbf{93}, 165405 (2016),
+doi:10.1103/PhysRevB.93.165405.
+\bibitem{FernandezHurtado2018}
+V.~Fern{\'a}ndez-Hurtado, A.~I.~Fern{\'a}ndez-Dom{\'i}nguez, J.~Feist, F.~J.~Garc{\'i}a-Vidal, and J.~C.~Cuevas,
+``Super-Planckian far-field radiative heat transfer,''
+\textit{Phys. Rev. B} \textbf{97}, 045408 (2018),
+doi:10.1103/PhysRevB.97.045408.
+\bibitem{Thompson2018}
+D.~Thompson, L.~Zhu, R.~Mittapally, S.~Sadat, Z.~Xing, P.~McArdle, M.~M.~Qazilbash, P.~Reddy, and E.~Meyhofer,
+``Hundred-fold enhancement in far-field radiative heat transfer over the blackbody limit,''
+\textit{Nature} \textbf{561}, 216--221 (2018),
+doi:10.1038/s41586-018-0480-9.
+\bibitem{Cuevas2018}
+J.~C.~Cuevas and F.~J.~Garc{\'i}a-Vidal,
+``Radiative heat transfer,''
+\textit{ACS Photonics} \textbf{5}, 3896--3915 (2018),
+doi:10.1021/acsphotonics.8b01031.
+\bibitem{Cuevas2019}
+J.~C.~Cuevas,
+``Thermal radiation from subwavelength objects and the violation of Planck's law,''
+\textit{Nat. Commun.} \textbf{10}, 3342 (2019),
+doi:10.1038/s41467-019-11287-6.
+\bibitem{MillerMonticone2026}
+O.~D.~Miller and F.~Monticone,
+``Fundamental limits in photonics and electromagnetics: a tutorial,''
+preprint arXiv:2605.24738 (2026).
+\bibitem{Purcell1969}
+E.~M.~Purcell,
+``On the absorption and emission of light by interstellar grains,''
+\textit{Astrophys. J.} \textbf{158}, 433--440 (1969),
+doi:10.1086/150207.
+\bibitem{Sohl2007}
+C.~Sohl, M.~Gustafsson, and G.~Kristensson,
+``Physical limitations on broadband scattering by heterogeneous obstacles,''
+\textit{J. Phys. A: Math. Theor.} \textbf{40}, 11165--11182 (2007),
+doi:10.1088/1751-8113/40/36/015.
+\bibitem{Chu1948}
+L.~J.~Chu,
+``Physical limitations of omni-directional antennas,''
+\textit{J. Appl. Phys.} \textbf{19}, 1163--1175 (1948),
+doi:10.1063/1.1715038.
+\bibitem{Bode1945}
+H.~W.~Bode,
+\textit{Network Analysis and Feedback Amplifier Design}
+(D.~Van Nostrand, New York, 1945), Section~13.4.
+\bibitem{Molesky2019}
+S.~Molesky, W.~Jin, P.~S.~Venkataram, and A.~W.~Rodriguez,
+``$\mathbb{T}$ operator bounds on angle-integrated absorption and thermal radiation for arbitrary objects,''
+\textit{Phys. Rev. Lett.} \textbf{123}, 257401 (2019),
+doi:10.1103/PhysRevLett.123.257401.
+\bibitem{Shim2019}
+H.~Shim, L.~Fan, S.~G.~Johnson, and O.~D.~Miller,
+``Fundamental limits to near-field optical response over any bandwidth,''
+\textit{Phys. Rev. X} \textbf{9}, 011043 (2019),
+doi:10.1103/PhysRevX.9.011043.
+\bibitem{Molesky2020}
+S.~Molesky, P.~S.~Venkataram, W.~Jin, and A.~W.~Rodriguez,
+``Fundamental limits to radiative heat transfer: Theory,''
+\textit{Phys. Rev. B} \textbf{101}, 035408 (2020),
+doi:10.1103/PhysRevB.101.035408.
+\bibitem{Venkataram2020}
+P.~S.~Venkataram, S.~Molesky, W.~Jin, and A.~W.~Rodriguez,
+``Fundamental limits to radiative heat transfer: The limited role of nanostructuring in the near field,''
+\textit{Phys. Rev. Lett.} \textbf{124}, 013904 (2020),
+doi:10.1103/PhysRevLett.124.013904.
+\bibitem{Zhang2023}
+L.~Zhang, F.~Monticone, and O.~D.~Miller,
+``All electromagnetic scattering bodies are matrix-valued oscillators,''
+\textit{Nat. Commun.} \textbf{14}, 7724 (2023),
+doi:10.1038/s41467-023-43221-2.
+\bibitem{Fano1950}
+R.~M.~Fano,
+``Theoretical limitations on the broadband matching of arbitrary impedances,''
+\textit{J. Franklin Inst.} \textbf{249}, 57--83 (1950),
+doi:10.1016/0016-0032(50)90006-8.
+\bibitem{Bernland2011a}
+A.~Bernland, A.~Luger, and M.~Gustafsson,
+``Sum rules and constraints on passive systems,''
+\textit{J. Phys. A: Math. Theor.} \textbf{44}, 145205 (2011),
+doi:10.1088/1751-8113/44/14/145205.
+\bibitem{Han2026}
+N.~Han, R.~Zhao, S.~Yang, M.~Li, H.~Chen, and Y.~Yang,
+``Causality sum rules in conventional scattering matrices,''
+preprint arXiv:2608.10427 (2026).
+\bibitem{Bernland2011b}
+A.~Bernland, M.~Gustafsson, and S.~Nordebo,
+``Physical limitations on the scattering of electromagnetic vector spherical waves,''
+\textit{J. Phys. A: Math. Theor.} \textbf{44}, 145401 (2011),
+doi:10.1088/1751-8113/44/14/145401.
+\bibitem{Kriman2026}
+Y.~Kriman, A.~Shlivinski, and Y.~Hadad,
+``Broadband absorption bounds for coated PEC spheres: curvature, angular momentum, and localized sources,''
+preprint arXiv:2611.20479 (2026).
+\bibitem{DLMF}
+F.~W.~J.~Olver \textit{et al.} (eds.),
+\textit{NIST Digital Library of Mathematical Functions},
+\url{https://dlmf.nist.gov/} (Release 1.2.1).
+\bibitem{Kruger2012}
+M.~Kr{\"u}ger, G.~Bimonte, T.~Emig, and M.~Kardar,
+``Trace formulas for nonequilibrium Casimir interactions, heat radiation, and heat transfer for arbitrary objects,''
+\textit{Phys. Rev. B} \textbf{86}, 115423 (2012),
+doi:10.1103/PhysRevB.86.115423.
+\bibitem{Miller2017}
+D.~A.~B.~Miller, L.~Zhu, and S.~Fan,
+``Universal modal radiation laws for all thermal emitters,''
+\textit{Proc. Natl. Acad. Sci. U.S.A.} \textbf{114}, 4336--4341 (2017),
+doi:10.1073/pnas.1701606114.
+\bibitem{Landau1984}
+L.~D.~Landau, E.~M.~Lifshitz, and L.~P.~Pitaevskii,
+\textit{Electrodynamics of Continuous Media}, 2nd ed.
+(Pergamon, Oxford, 1984), Chapter~XII,
+doi:10.1016/B978-0-08-030275-1.50018-7.
+\bibitem{Lipton1993}
+R.~Lipton,
+``Inequalities for electric and elastic polarization tensors with applications to random composites,''
+\textit{J. Mech. Phys. Solids} \textbf{41}, 809--833 (1993),
+doi:10.1016/0022-5096(93)90001-V.
+\bibitem{Kischkat2012}
+J.~Kischkat \textit{et al.},
+``Mid-infrared optical properties of thin films of aluminum oxide, titanium dioxide, silicon dioxide, aluminum nitride, and silicon nitride,''
+\textit{Appl. Opt.} \textbf{51}, 6789--6798 (2012),
+doi:10.1364/AO.51.006789.
+\bibitem{Kitamura2007}
+R.~Kitamura, L.~Pilon, and M.~Jonasz,
+``Optical constants of silica glass from extreme ultraviolet to far infrared at near room temperature,''
+\textit{Appl. Opt.} \textbf{46}, 8118--8133 (2007),
+doi:10.1364/AO.46.008118.
+\bibitem{Popova1972}
+S.~I.~Popova, T.~S.~Tolstykh, and V.~T.~Vorobev,
+``Optical characteristics of amorphous quartz in the 1400--200~$\mathrm{cm}^{-1}$ region,''
+\textit{Opt. Spectrosc.} \textbf{33}, 444--445 (1972).
+\bibitem{Spitzer1959}
+W.~G.~Spitzer, D.~Kleinman, and D.~Walsh,
+``Infrared properties of hexagonal silicon carbide,''
+\textit{Phys. Rev.} \textbf{113}, 127--132 (1959),
+doi:10.1103/PhysRev.113.127.
+\bibitem{Ordal1988}
+M.~A.~Ordal, R.~J.~Bell, R.~W.~Alexander, Jr., L.~A.~Newquist, and M.~R.~Querry,
+``Optical properties of Al, Fe, Ti, Ta, W, and Mo at submillimeter wavelengths,''
+\textit{Appl. Opt.} \textbf{27}, 1203--1209 (1988),
+doi:10.1364/AO.27.001203.
+\bibitem{Rakic1998}
+A.~D.~Raki{\'c}, A.~B.~Djuri{\v{s}}i{\'c}, J.~M.~Elazar, and M.~L.~Majewski,
+``Optical properties of metallic films for vertical-cavity optoelectronic devices,''
+\textit{Appl. Opt.} \textbf{37}, 5271--5283 (1998),
+doi:10.1364/AO.37.005271.
+\bibitem{Ordal1987}
+M.~A.~Ordal, R.~J.~Bell, R.~W.~Alexander, Jr., L.~L.~Long, and M.~R.~Querry,
+``Optical properties of Au, Ni, and Pb at submillimeter wavelengths,''
+\textit{Appl. Opt.} \textbf{26}, 744--752 (1987),
+doi:10.1364/AO.26.000744.
+\bibitem{Shin2019}
+S.~Shin, M.~Elzouka, R.~Prasher, and R.~Chen,
+``Far-field coherent thermal emission from polaritonic resonance in individual anisotropic nanoribbons,''
+\textit{Nat. Commun.} \textbf{10}, 1377 (2019),
+doi:10.1038/s41467-019-09378-5.
+\bibitem{Biehs2021}
+S.-A.~Biehs, R.~Messina, P.~S.~Venkataram, A.~W.~Rodriguez, J.~C.~Cuevas, and P.~Ben-Abdallah,
+``Near-field radiative heat transfer in many-body systems,''
+\textit{Rev. Mod. Phys.} \textbf{93}, 025009 (2021),
+doi:10.1103/RevModPhys.93.025009.
+\bibitem{Grosswald1978}
+E.~Grosswald,
+\textit{Bessel Polynomials},
+Lecture Notes in Mathematics, Vol.~698 (Springer, Berlin, 1978),
+doi:10.1007/BFb0063135.
+\bibitem{Foures1955}
+Y.~Four{\`e}s and I.~E.~Segal,
+``Causality and analyticity,''
+\textit{Trans. Amer. Math. Soc.} \textbf{78}, 385--405 (1955),
+doi:10.1090/S0002-9947-1955-0069401-5.
+\bibitem{Seifert2022}
+C.~Seifert, S.~Trostorff, and M.~Waurick,
+\textit{Evolutionary Equations},
+Operator Theory: Advances and Applications (Springer, Cham, 2022), Chapter~8,
+doi:10.1007/978-3-030-89397-2.
+\bibitem{Youla1959}
+D.~C.~Youla, L.~J.~Castriota, and H.~J.~Carlin,
+``Bounded real scattering matrices and the foundations of linear passive network theory,''
+\textit{IRE Trans. Circuit Theory} \textbf{6}, 102--124 (1959),
+doi:10.1109/TCT.1959.1086518.
+\bibitem{Wohlers1965}
+M.~R.~Wohlers and E.~J.~Beltrami,
+``Distribution theory as the basis of generalized passive-network analysis,''
+\textit{IEEE Trans. Circuit Theory} \textbf{12}, 164--170 (1965),
+doi:10.1109/TCT.1965.1082428.
+\end{thebibliography}
+
+\end{document}
